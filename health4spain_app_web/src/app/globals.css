@@ -1036,3 +1036,68 @@ input:focus, textarea:focus, select:focus {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* =============================================
+   FAQ / PLEGABLES (details-summary) — portada
+   ============================================= */
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+  border-top: 2px solid var(--color-gray-border);
+}
+
+.faq-item {
+  border-bottom: 2px solid var(--color-gray-border);
+}
+
+.faq-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.5rem 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-blue);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-summary::after {
+  content: '+';
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--color-accent);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] .faq-summary::after {
+  content: '−';
+}
+
+.faq-answer {
+  padding: 0 0.5rem 1.75rem;
+}
+
+/* Plegable grande (cómo funciona): sin borde de lista, título centrado */
+.faq-item-lg {
+  border: none;
+}
+
+.faq-item-lg .faq-summary {
+  justify-content: center;
+  padding: 0 0 1rem;
+}
+
+.faq-item-lg .faq-summary::after {
+  margin-left: 0.75rem;
+}
+
+.faq-item-lg .faq-answer {
+  padding: 2rem 0 0;
+}

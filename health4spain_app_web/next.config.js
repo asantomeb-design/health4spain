@@ -39,12 +39,23 @@ const nextConfig = {
   // Compresión
   compress: true,
   // Canonical: redirigir health4spain.com → www.health4spain.com
+  // Partners/profesionales sale de H4S hacia coasemed.com (decisión 16/11/2026, ver plan 19/11)
   async redirects() {
     return [
       {
         source: '/:path*',
         has: [{ type: 'host', value: 'health4spain.com' }],
         destination: 'https://www.health4spain.com/:path*',
+        permanent: true,
+      },
+      {
+        source: '/es/partners',
+        destination: 'https://coasemed.com/colaboradores-h4s.html',
+        permanent: true,
+      },
+      {
+        source: '/es/partners/acceso',
+        destination: 'https://coasemed.com/colaboradores-h4s.html',
         permanent: true,
       },
     ];
