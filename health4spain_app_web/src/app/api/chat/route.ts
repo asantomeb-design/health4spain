@@ -1,6 +1,8 @@
 import { NextRequest } from 'next/server';
 import { createServerSupabaseClient } from '@/lib/supabase';
 import OpenAI from 'openai';
+import { waitUntil } from '@vercel/functions';
+import { registrarConversacion } from '@/lib/mar-ia-crm';
 
 interface ChatRequestBody {
   message: string;
@@ -309,6 +311,16 @@ FORMAT: Use Markdown. Use **bold** for key concepts. Use bullet lists with - for
           controller.close();
 
           if (fullResponse.trim()) {
+            // Mar-IA no puede escribir en GHL por sí misma: si el cliente ya ha dejado email o
+            // WhatsApp, el servidor crea/actualiza su contacto (necesidad, zona, pidio-guia…).
+            // waitUntil: que Vercel no congele la función al cerrar la respuesta.
+            // El widget ya manda el mensaje actual dentro de history (hasta 20 turnos).
+            const turnos = history.filter((m) => m?.content);
+            const ultimo = turnos[turnos.length - 1];
+            if (!(ultimo?.role === 'user' && ultimo.content === message)) turnos.push({ role: 'user', content: message });
+            turnos.push({ role: 'assistant', content: fullResponse });
+            waitUntil(registrarConversacion(openai, turnos, resolvedLangCode));
+
             const supabase = createServerSupabaseClient();
             supabase.from('chat_messages').insert({
               session_id: session_id || 'unknown',

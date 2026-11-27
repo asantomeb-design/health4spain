@@ -1,5 +1,38 @@
 # Historial de Desarrollo - Health4Spain
 
+## Versión 3.8.0 (27 noviembre 2026)
+
+### Mar-IA crea el contacto en GHL (checklist colaboradores H4S, pasos 10 y 11)
+
+**Causa raíz:** el chat de Mar-IA no creaba ningún contacto en GoHighLevel. Probado el 27/11 con lookup-contact y search-contacts-advanced: cero coincidencias. Tres cosas a la vez:
+
+1. `/api/chat` solo habla con OpenAI y guarda el turno en `chat_messages`. No tiene ninguna llamada a GHL. El prompt v12 (secciones 10 y 12) le dice al modelo «crea/actualiza el contacto y aplica la etiqueta pidio-guia», pero el modelo no tiene ninguna herramienta para hacerlo. La orden se queda en texto.
+2. `/api/chat/handoff` sí llama a GHL (`createGHLContact`), pero ningún componente lo llama: `AIChatWidget.tsx` solo hace `fetch('/api/chat')`.
+3. El proyecto de Vercel `health4spain` no tiene `GHL_PRIVATE_TOKEN` ni `GHL_LOCATION_ID`. Aunque alguien llamara a handoff, `createGHLContact` diría «Saltando integración» y no haría nada.
+
+**Arreglo:** `src/lib/mar-ia-crm.ts`. Después de cada turno, y solo si el cliente ha escrito un email o un teléfono, el servidor:
+- extrae una ficha en JSON con gpt-4o-mini: país, ciudad, perfil, fase, necesidades, si pidió la guía o un asesor, y si no quiere que se guarde nada;
+- hace el upsert del contacto en la location Health4Spain (`PGVSSbUitHl5FBptB7r6`);
+- pone los tags en una llamada aparte.
+
+Custom fields que rellena: `h4s_categoria_necesidad` (multi, las 11 claves; nunca `seguros_salud`), `h4s_necesidad` (resumen), `h4s_ciudad` y `donde` (zona para el match de colaboradores), `h4s_idioma`, `h4s_pais_origen`, `h4s_perfil_cliente` y `h4s_situacion`.
+
+Tags:
+- `origen-chat` y `mar-ia-web`, siempre;
+- `pidio-guia`, solo con email;
+- `bot-handoff-humano`, si pidió un asesor;
+- `servicio-seguros`, si necesita seguro.
+
+El email y el teléfono solo se aceptan si aparecen en lo que escribió el cliente: el modelo no puede inventar un contacto. Si el cliente pidió que no se guarde la conversación, no se envía nada. Va con `waitUntil` (`@vercel/functions`), así no retrasa la respuesta del chat ni la corta Vercel. Nunca rompe el chat: los errores van al log como `[Mar-IA→GHL]`.
+
+**Variable nueva en Vercel:** `H4S_GHL_TOKEN`, el mismo Private Integration token de la location Health4Spain que usa coasemed-web. Si falta, se usa `GHL_PRIVATE_TOKEN`; si faltan las dos, el log dice `Falta H4S_GHL_TOKEN`.
+
+**Pruebas:** `npx tsx --test scripts/pruebas/mar-ia-crm.test.ts` (9 pruebas, OpenAI y GHL simulados). `tsc --noEmit` sin errores.
+
+**Pendiente fuera del código:** el workflow de GHL que envía la guía al añadirse `pidio-guia`; la oportunidad en «B2C Derivación» que dispara el match (W1); y si `/api/chat/handoff` se conecta al widget o se retira.
+
+---
+
 ## Versión 3.7.0 (27 noviembre 2026)
 
 ### Retirada del sistema antiguo de partners + arreglo del 404 de /es/partners
