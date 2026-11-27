@@ -177,7 +177,10 @@ export async function extraerFicha(openai: OpenAI, turnos: Turno[]): Promise<Fic
     ],
   });
   try {
-    return normalizarFicha(JSON.parse(r.choices[0]?.message?.content || '{}'), turnos);
+    const raw = JSON.parse(r.choices[0]?.message?.content || '{}');
+    // Diagnóstico: lo que devuelve el modelo ANTES de filtrar por las claves de NECESIDADES.
+    console.log('[Mar-IA→GHL] necesidades crudas del modelo', JSON.stringify(raw?.necesidades ?? null));
+    return normalizarFicha(raw, turnos);
   } catch {
     return null;
   }
@@ -294,7 +297,11 @@ export async function abrirOportunidad(
   cabeceras: Record<string, string>,
   doFetch: Fetch
 ): Promise<string | null> {
-  if (!pideDerivacion(f)) return null;
+  if (!pideDerivacion(f)) {
+    const motivo = [!f.necesidades.length && 'necesidades vacío', !f.ciudad && 'sin ciudad'].filter(Boolean).join(' y ');
+    console.log('[Mar-IA→GHL] No se abre oportunidad:', motivo, contactId);
+    return null;
+  }
   const get = async (ruta: string) => (await doFetch(`${GHL_API}${ruta}`, { headers: cabeceras })).json().catch(() => ({}));
 
   const contacto = (await get(`/contacts/${contactId}`))?.contact;

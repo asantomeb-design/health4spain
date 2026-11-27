@@ -1,5 +1,15 @@
 # Historial de Desarrollo - Health4Spain
 
+## Versión 3.8.1 (27 noviembre 2026)
+
+### Mar-IA → GHL: logs de diagnóstico de necesidades y oportunidad
+
+Prueba real en el Preview: contacto creado con tags y ciudad, pero sin `h4s_categoria_necesidad` y sin oportunidad en B2C Derivación. El único log fue «Contacto sincronizado». Por el código, `abrirOportunidad` salió en `pideDerivacion` (salida sin log) con `necesidades = []`. Falta saber si el modelo devolvió `[]` o claves que no coinciden exactamente y que `normalizarFicha` descarta.
+
+- `extraerFicha` registra `[Mar-IA→GHL] necesidades crudas del modelo <json>` antes de normalizar. Solo el array, sin datos personales.
+- `abrirOportunidad` registra `[Mar-IA→GHL] No se abre oportunidad: necesidades vacío | sin ciudad <contactId>`.
+- El mapeo no se toca hasta ver qué sale en el siguiente test.
+
 ## Versión 3.8.0 (27 noviembre 2026)
 
 ### Mar-IA crea el contacto en GHL (checklist colaboradores H4S, pasos 10 y 11)
