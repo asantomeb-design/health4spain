@@ -1,5 +1,73 @@
 # Historial de Desarrollo - Health4Spain
 
+## Versión 3.8.2 (27 noviembre 2026)
+
+### Mar-IA → GHL: las necesidades llegaban como objeto y se descartaban
+
+El log de la 3.8.1 lo confirmó: gpt-4o-mini devolvió `necesidades` como objeto (`{"cuenta_bancaria":true,"gestorias":[],…}`) en vez de array. `normalizarFicha` solo aceptaba arrays, así que dejaba `[]`. Por eso el contacto no tenía `h4s_categoria_necesidad` y `pideDerivacion` no abría la oportunidad.
+
+- **Prompt** (`INSTRUCCIONES`): formato exacto con ejemplo literal: `["cuenta_bancaria","gestorias"]`, nunca un objeto, `[]` si no hay.
+- **`normalizarFicha`**: si llega un objeto, toma las claves con `true` o con un array no vacío. Después filtra igual que antes por `NECESIDADES`. Así no depende solo de que el prompt se cumpla.
+- Prueba nueva con el objeto real del log. Los logs de diagnóstico de la 3.8.1 se mantienen.
+
+## Versión 3.8.1 (27 noviembre 2026)
+
+### Mar-IA → GHL: logs de diagnóstico de necesidades y oportunidad
+
+Prueba real en el Preview: contacto creado con tags y ciudad, pero sin `h4s_categoria_necesidad` y sin oportunidad en B2C Derivación. El único log fue «Contacto sincronizado». Por el código, `abrirOportunidad` salió en `pideDerivacion` (salida sin log) con `necesidades = []`. Falta saber si el modelo devolvió `[]` o claves que no coinciden exactamente y que `normalizarFicha` descarta.
+
+- `extraerFicha` registra `[Mar-IA→GHL] necesidades crudas del modelo <json>` antes de normalizar. Solo el array, sin datos personales.
+- `abrirOportunidad` registra `[Mar-IA→GHL] No se abre oportunidad: necesidades vacío | sin ciudad <contactId>`.
+- El mapeo no se toca hasta ver qué sale en el siguiente test.
+
+## Versión 3.8.0 (27 noviembre 2026)
+
+### Mar-IA crea el contacto en GHL (checklist colaboradores H4S, pasos 10 y 11)
+
+**Causa raíz:** el chat de Mar-IA no creaba ningún contacto en GoHighLevel. Probado el 27/11 con lookup-contact y search-contacts-advanced: cero coincidencias. Tres cosas a la vez:
+
+1. `/api/chat` solo habla con OpenAI y guarda el turno en `chat_messages`. No tiene ninguna llamada a GHL. El prompt v12 (secciones 10 y 12) le dice al modelo «crea/actualiza el contacto y aplica la etiqueta pidio-guia», pero el modelo no tiene ninguna herramienta para hacerlo. La orden se queda en texto.
+2. `/api/chat/handoff` sí llama a GHL (`createGHLContact`), pero ningún componente lo llama: `AIChatWidget.tsx` solo hace `fetch('/api/chat')`.
+3. El proyecto de Vercel `health4spain` no tiene `GHL_PRIVATE_TOKEN` ni `GHL_LOCATION_ID`. Aunque alguien llamara a handoff, `createGHLContact` diría «Saltando integración» y no haría nada.
+
+**Arreglo:** `src/lib/mar-ia-crm.ts`. Después de cada turno, y solo si el cliente ha escrito un email o un teléfono, el servidor:
+- extrae una ficha en JSON con gpt-4o-mini: país, ciudad, perfil, fase, necesidades, si pidió la guía o un asesor, y si no quiere que se guarde nada;
+- hace el upsert del contacto en la location Health4Spain (`PGVSSbUitHl5FBptB7r6`);
+- pone los tags en una llamada aparte.
+
+Custom fields que rellena: `h4s_categoria_necesidad` (multi, las 11 claves; nunca `seguros_salud`), `h4s_necesidad` (resumen), `h4s_ciudad` y `donde` (zona para el match de colaboradores), `h4s_idioma`, `h4s_pais_origen`, `h4s_perfil_cliente` y `h4s_situacion`.
+
+Tags:
+- `origen-chat` y `mar-ia-web`, siempre;
+- `pidio-guia`, solo con email;
+- `bot-handoff-humano`, si pidió un asesor;
+- `servicio-seguros`, si necesita seguro.
+
+El email y el teléfono solo se aceptan si aparecen en lo que escribió el cliente: el modelo no puede inventar un contacto. Si el cliente pidió que no se guarde la conversación, no se envía nada. Va con `waitUntil` (`@vercel/functions`), así no retrasa la respuesta del chat ni la corta Vercel. Nunca rompe el chat: los errores van al log como `[Mar-IA→GHL]`.
+
+**Variable nueva en Vercel:** `H4S_GHL_TOKEN`, el mismo Private Integration token de la location Health4Spain que usa coasemed-web. Si falta, se usa `GHL_PRIVATE_TOKEN`; si faltan las dos, el log dice `Falta H4S_GHL_TOKEN`.
+
+**Pruebas:** `npx tsx --test scripts/pruebas/mar-ia-crm.test.ts` (9 pruebas, OpenAI y GHL simulados). `tsc --noEmit` sin errores.
+
+**Oportunidad para el match:** W1 salta cuando una *oportunidad* entra en «Cualificado» en «B2C Derivación». Crear o actualizar el contacto no basta.
+
+Revisado el 27/11:
+- Ningún código abre oportunidades en ese pipeline. health4spain solo las lee (Hub) y coasemed-web solo las mueve (`h4s-match.js`).
+- Las 5 que tiene vienen todas del bot de WhatsApp (anuncios de Meta, tags `bot-categoria-a` y `bot-cualificado`). La última es del 06/08 y ninguna viene de la web.
+
+Ahora, cuando la ficha trae al menos una necesidad de colaborador y una ciudad, el chat:
+- abre **una** oportunidad en «Nuevo Lead» y la mueve a «Cualificado». Así hay un cambio de etapa real que dispara W1, aunque «Pipeline Stage Changed» no salte al crear. El match lee las necesidades y la ciudad del contacto y reparte todas desde esa oportunidad;
+- antes pone el tag `chat-derivacion`, para no abrir una segunda en el turno siguiente;
+- no abre otra si el contacto ya tiene una abierta en ese pipeline (por ejemplo, del bot), ni toca las que ya existen.
+
+**Pendiente fuera del código:**
+- el workflow de GHL que envía la guía al añadirse `pidio-guia` (hay «H4S - Guía (entrega WhatsApp)» y «H4S - Nutrir guía», pero la API no deja leer sus disparadores);
+- decidir si `/api/chat/handoff` se conecta al widget o se retira.
+
+Limitación v1: si el cliente menciona una necesidad nueva después de abierta la oportunidad, se guarda en el contacto pero no relanza el match.
+
+---
+
 ## Versión 3.7.0 (27 noviembre 2026)
 
 ### Retirada del sistema antiguo de partners + arreglo del 404 de /es/partners
