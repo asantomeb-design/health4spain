@@ -1,5 +1,29 @@
 # Historial de Desarrollo - Health4Spain
 
+## Versión 3.7.0 (27 noviembre 2026)
+
+### Retirada del sistema antiguo de partners + arreglo del 404 de /es/partners
+
+Decisión 0 del checklist de lanzamiento de Colaboradores H4S (26/11/2026): el panel `administrator/partners` tenía cero solicitudes y cero profesionales, así que no hay nada que migrar. El único punto de entrada de colaboradores pasa a ser la landing de coasemed.com (`colaboradores.html`) y su gestión va en GoHighLevel (location Health4Spain, tag `h4s-partners`, pipeline «B2C Derivación»).
+
+**Retirado (21 ficheros, ~3.700 líneas):**
+
+- **Panel:** `src/app/administrator/partners/page.tsx` y la entrada «Partners» del menú lateral (`administrator/layout.tsx`).
+- **Páginas públicas:** `src/app/es/partners/` (formulario, gracias, acceso, acceso/contrato y sus clientes).
+- **API:** `src/app/api/partners/` (`leads`, `qualify`, `contract-request`, `access/[token]`).
+- **Código compartido:** `src/lib/partners.ts` y, en `src/lib/types.ts`, `Partner`, `PartnerLead` y sus tipos (`PartnerService`, `PartnerPlan`, `PartnerTier`, `PartnerCarteraPct`, `PartnerLeadStage`, `PartnerCualificacionTipo`, `PartnerLeadFormPayload`, `PartnerAccessPublicData`).
+- **Enlaces:** los 3 de `Navigation.tsx` (menú de escritorio, menú móvil y botón «Partners →» del móvil), «Hazte partner» del pie (`Footer.tsx`), la ruta `partners` de `ROUTES` en los 5 idiomas (es, en, fr, de, pt; las de en, fr, de y pt ya daban 404 porque solo existía la página en español) y, en `dictionaries.ts`, `nav.partners`, `footer.forPartners`, `stickyCta.partners` y `stickyCta.partnersDesc` en los 5 idiomas (las de `stickyCta` no las usaba ningún componente).
+- **Contacto (`es/contacto`):** el punto «Partners: únete a nuestro directorio», la columna «Si eres profesional» y el bloque final «¿Eres profesional? · Solicitar acceso partner →». La columna de clientes queda sola y centrada.
+- **`messages/es.json`:** `hero.stats.partners` («Partners Verificados»), sin uso.
+
+**Sin tocar:** la tabla `partner_leads` de Supabase (`supabase/16-partner-leads.sql`) queda como está. Tampoco el `mailto:` «¿Eres profesional?» de las páginas de contacto en, fr, de y pt (es un correo, no el sistema antiguo), ni las menciones a «partners» en textos (`profesionales`, `about`) ni en la guía `public/guia-vivir-espana.html`.
+
+**Arreglo del 404:** el commit `ff00956` (20/11/2026, portada estilo KUBEO, sin entrada en este historial) redirigía `/es/partners` y `/es/partners/acceso` a `https://coasemed.com/colaboradores-h4s.html`, que no existe. Comprobado en producción: el menú «Partners» acababa en un 404. El destino pasa a `https://coasemed.com/colaboradores.html`, y una regla nueva `/es/partners/:path*` cubre las páginas retiradas que no tenían redirección (`gracias`, `acceso/contrato`). Ojo: `colaboradores.html` solo existe cuando se fusione con main la rama `colaboradores-h4s-stripe` de coasemed-web. Hasta entonces el destino sigue dando 404.
+
+**Verificación:** `tsc --noEmit` sin errores en esta rama ni en `main`, y ninguna referencia a lo retirado en `src/`.
+
+---
+
 ## Versión 3.6.1 (30 junio 2026)
 
 ### Guía interactiva «Vivir en España» — corrección de enlaces + documentación

@@ -50,12 +50,19 @@ const nextConfig = {
       },
       {
         source: '/es/partners',
-        destination: 'https://coasemed.com/colaboradores-h4s.html',
+        destination: 'https://coasemed.com/colaboradores.html',
         permanent: true,
       },
       {
         source: '/es/partners/acceso',
-        destination: 'https://coasemed.com/colaboradores-h4s.html',
+        destination: 'https://coasemed.com/colaboradores.html',
+        permanent: true,
+      },
+      {
+        // El resto de páginas del sistema antiguo de partners (gracias, acceso/contrato…),
+        // retirado el 27/11/2026: el alta de colaboradores vive en coasemed.com.
+        source: '/es/partners/:path*',
+        destination: 'https://coasemed.com/colaboradores.html',
         permanent: true,
       },
     ];
