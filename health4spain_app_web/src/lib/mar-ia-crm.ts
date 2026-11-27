@@ -265,7 +265,74 @@ export async function sincronizarConGhl(
     body: JSON.stringify({ tags: tagsDeFicha(f) }),
   });
   if (!t.ok) console.error('[Mar-IA→GHL] No se pudieron poner los tags', t.status, id);
+  await abrirOportunidad(f, id, locationId, cabeceras, doFetch);
   return id;
+}
+
+/** Pipeline «B2C Derivación»: el match de colaboradores (W1) salta cuando una oportunidad entra en Cualificado. */
+export const PIPELINE_DERIVACION = 'AW7kzjI20HS0cn3omnqc';
+export const ETAPA = { NUEVO: '1e786756-9c12-4774-9edd-246f7cfe4585', CUALIFICADO: 'a396aefb-eafd-4908-8e7b-9b0f595d830b' } as const;
+/** Marca en el contacto de que el chat ya le abrió su oportunidad de derivación (una sola vez). */
+export const TAG_DERIVACION = 'chat-derivacion';
+
+/** El chat abre la oportunidad solo con algo que derivar a un colaborador y una zona. */
+export function pideDerivacion(f: FichaChat): boolean {
+  return f.necesidades.length > 0 && !!f.ciudad;
+}
+
+/**
+ * Abre UNA oportunidad en B2C Derivación y la pasa a Cualificado → dispara W1 → /api/colaboradores/match,
+ * que lee h4s_categoria_necesidad y h4s_ciudad/donde del contacto y reparte todas las necesidades.
+ * Se crea en «Nuevo Lead» y se mueve después: el disparador de W1 es «Pipeline Stage Changed»,
+ * que no está garantizado al crear. No toca oportunidades que ya tuviera el contacto (p. ej. las del
+ * bot de WhatsApp) ni abre otra si el chat ya abrió una (tag chat-derivacion).
+ */
+export async function abrirOportunidad(
+  f: FichaChat,
+  contactId: string,
+  locationId: string,
+  cabeceras: Record<string, string>,
+  doFetch: Fetch
+): Promise<string | null> {
+  if (!pideDerivacion(f)) return null;
+  const get = async (ruta: string) => (await doFetch(`${GHL_API}${ruta}`, { headers: cabeceras })).json().catch(() => ({}));
+
+  const contacto = (await get(`/contacts/${contactId}`))?.contact;
+  if ((contacto?.tags || []).includes(TAG_DERIVACION)) return null;
+  const qs = new URLSearchParams({ location_id: locationId, pipeline_id: PIPELINE_DERIVACION, contact_id: contactId, status: 'open' });
+  const abiertas = (await get(`/opportunities/search?${qs}`))?.opportunities || [];
+  if (abiertas.length) {
+    console.log('[Mar-IA→GHL] El contacto ya tiene oportunidad abierta en B2C Derivación; no se abre otra', contactId);
+    return null;
+  }
+
+  // Primero la marca: si el cliente contesta rápido y llega otro turno, no se abre una segunda.
+  await doFetch(`${GHL_API}/contacts/${contactId}/tags`, { method: 'POST', headers: cabeceras, body: JSON.stringify({ tags: [TAG_DERIVACION] }) });
+  const r = await doFetch(`${GHL_API}/opportunities/`, {
+    method: 'POST',
+    headers: cabeceras,
+    body: JSON.stringify({
+      locationId,
+      pipelineId: PIPELINE_DERIVACION,
+      pipelineStageId: ETAPA.NUEVO,
+      status: 'open',
+      contactId,
+      name: `${f.nombre || f.email || f.telefono} · chat Mar-IA`,
+      source: 'chat Mar-IA web',
+    }),
+  });
+  const oppId: string | undefined = (await r.json().catch(() => ({})))?.opportunity?.id;
+  if (!r.ok || !oppId) {
+    console.error('[Mar-IA→GHL] No se pudo abrir la oportunidad en B2C Derivación', r.status, contactId);
+    return null;
+  }
+  const m = await doFetch(`${GHL_API}/opportunities/${oppId}`, {
+    method: 'PUT',
+    headers: cabeceras,
+    body: JSON.stringify({ pipelineStageId: ETAPA.CUALIFICADO }),
+  });
+  if (!m.ok) console.error('[Mar-IA→GHL] Oportunidad abierta pero no movida a Cualificado', m.status, oppId);
+  return oppId;
 }
 
 /** Todo el paso de después de cada turno. Nunca lanza. */

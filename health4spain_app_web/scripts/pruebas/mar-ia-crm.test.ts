@@ -27,7 +27,7 @@ const BRUTO = {
 function dobleFetch(respuestas: Record<string, { status: number; json: unknown }[]>) {
   const llamadas: { url: string; cuerpo: any; cabeceras: any }[] = [];
   const f = (async (url: string, op: any = {}) => {
-    llamadas.push({ url, cuerpo: JSON.parse(op.body), cabeceras: op.headers });
+    llamadas.push({ url, cuerpo: op.body ? JSON.parse(op.body) : null, cabeceras: op.headers });
     const clave = Object.keys(respuestas).find((k) => url.endsWith(k))!;
     const r = respuestas[clave]?.shift() || { status: 200, json: {} };
     return { ok: r.status < 300, status: r.status, json: async () => r.json };
@@ -99,6 +99,46 @@ test('sincronizar: upsert + tags con el token de H4S; reintenta sin teléfono si
   assert.equal(llamadas[0].cuerpo.phone, '+573001234567');
   assert.equal(llamadas[1].cuerpo.phone, undefined);
   assert.deepEqual(llamadas[2].cuerpo.tags, ['origen-chat', 'mar-ia-web', 'pidio-guia', 'servicio-seguros']);
+});
+
+test('oportunidad: con necesidad y zona abre una en Nuevo Lead y la pasa a Cualificado (dispara W1)', async () => {
+  const { f, llamadas } = dobleFetch({
+    '/contacts/upsert': [{ status: 200, json: { contact: { id: 'c1' } } }],
+    '/contacts/c1/tags': [{ status: 201, json: {} }, { status: 201, json: {} }],
+    '/contacts/c1': [{ status: 200, json: { contact: { id: 'c1', tags: ['origen-chat'] } } }],
+    'status=open': [{ status: 200, json: { opportunities: [] } }],
+    '/opportunities/': [{ status: 201, json: { opportunity: { id: 'opp1' } } }],
+    '/opportunities/opp1': [{ status: 200, json: {} }],
+  });
+  await sincronizarConGhl(normalizarFicha(BRUTO, CONV), 'es', { H4S_GHL_TOKEN: 'x' }, f);
+  const rutas = llamadas.map((l) => l.url.replace('https://services.leadconnectorhq.com', '').split('?')[0]);
+  assert.deepEqual(rutas, ['/contacts/upsert', '/contacts/c1/tags', '/contacts/c1', '/opportunities/search', '/contacts/c1/tags', '/opportunities/', '/opportunities/opp1']);
+  assert.match(llamadas[3].url, /pipeline_id=AW7kzjI20HS0cn3omnqc/);
+  assert.deepEqual(llamadas[4].cuerpo.tags, ['chat-derivacion']);
+  const crear = llamadas[5].cuerpo;
+  assert.equal(crear.pipelineId, 'AW7kzjI20HS0cn3omnqc');
+  assert.equal(crear.pipelineStageId, '1e786756-9c12-4774-9edd-246f7cfe4585');
+  assert.equal(crear.contactId, 'c1');
+  assert.equal(llamadas[6].cuerpo.pipelineStageId, 'a396aefb-eafd-4908-8e7b-9b0f595d830b');
+});
+
+test('oportunidad: no se abre sin necesidad, sin zona, si ya la abrió el chat o si ya tiene una abierta', async () => {
+  const base = () => ({
+    '/contacts/upsert': [{ status: 200, json: { contact: { id: 'c1' } } }],
+    '/contacts/c1/tags': [{ status: 201, json: {} }],
+  });
+  const abre = (llamadas: { url: string }[]) => llamadas.some((l) => l.url.endsWith('/opportunities/'));
+  for (const ficha of [{ ...BRUTO, necesidades: [] }, { ...BRUTO, ciudad: null }]) {
+    const { f, llamadas } = dobleFetch(base());
+    await sincronizarConGhl(normalizarFicha(ficha, CONV), 'es', { H4S_GHL_TOKEN: 'x' }, f);
+    assert.equal(llamadas.length, 2);
+  }
+  const yaMarcado = dobleFetch({ ...base(), '/contacts/c1': [{ status: 200, json: { contact: { tags: ['chat-derivacion'] } } }] });
+  await sincronizarConGhl(normalizarFicha(BRUTO, CONV), 'es', { H4S_GHL_TOKEN: 'x' }, yaMarcado.f);
+  assert.equal(abre(yaMarcado.llamadas), false);
+  const yaAbierta = dobleFetch({ ...base(), '/contacts/c1': [{ status: 200, json: { contact: { tags: [] } } }], 'status=open': [{ status: 200, json: { opportunities: [{ id: 'bot1' }] } }] });
+  await sincronizarConGhl(normalizarFicha(BRUTO, CONV), 'es', { H4S_GHL_TOKEN: 'x' }, yaAbierta.f);
+  assert.equal(abre(yaAbierta.llamadas), false);
 });
 
 test('no se guarda nada si el cliente lo pidió o si falta el token', async () => {

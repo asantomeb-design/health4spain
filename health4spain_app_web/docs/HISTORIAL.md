@@ -29,7 +29,22 @@ El email y el teléfono solo se aceptan si aparecen en lo que escribió el clien
 
 **Pruebas:** `npx tsx --test scripts/pruebas/mar-ia-crm.test.ts` (9 pruebas, OpenAI y GHL simulados). `tsc --noEmit` sin errores.
 
-**Pendiente fuera del código:** el workflow de GHL que envía la guía al añadirse `pidio-guia`; la oportunidad en «B2C Derivación» que dispara el match (W1); y si `/api/chat/handoff` se conecta al widget o se retira.
+**Oportunidad para el match:** W1 salta cuando una *oportunidad* entra en «Cualificado» en «B2C Derivación». Crear o actualizar el contacto no basta.
+
+Revisado el 27/11:
+- Ningún código abre oportunidades en ese pipeline. health4spain solo las lee (Hub) y coasemed-web solo las mueve (`h4s-match.js`).
+- Las 5 que tiene vienen todas del bot de WhatsApp (anuncios de Meta, tags `bot-categoria-a` y `bot-cualificado`). La última es del 06/08 y ninguna viene de la web.
+
+Ahora, cuando la ficha trae al menos una necesidad de colaborador y una ciudad, el chat:
+- abre **una** oportunidad en «Nuevo Lead» y la mueve a «Cualificado». Así hay un cambio de etapa real que dispara W1, aunque «Pipeline Stage Changed» no salte al crear. El match lee las necesidades y la ciudad del contacto y reparte todas desde esa oportunidad;
+- antes pone el tag `chat-derivacion`, para no abrir una segunda en el turno siguiente;
+- no abre otra si el contacto ya tiene una abierta en ese pipeline (por ejemplo, del bot), ni toca las que ya existen.
+
+**Pendiente fuera del código:**
+- el workflow de GHL que envía la guía al añadirse `pidio-guia` (hay «H4S - Guía (entrega WhatsApp)» y «H4S - Nutrir guía», pero la API no deja leer sus disparadores);
+- decidir si `/api/chat/handoff` se conecta al widget o se retira.
+
+Limitación v1: si el cliente menciona una necesidad nueva después de abierta la oportunidad, se guarda en el contacto pero no relanza el match.
 
 ---
 
