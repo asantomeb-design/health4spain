@@ -1,5 +1,9 @@
 # Historial de Desarrollo - Health4Spain
 
+## Versión 3.8.3 (27 noviembre 2026)
+
+- Se retiran los dos logs de diagnóstico de la 3.8.1 («necesidades crudas del modelo» en `extraerFicha` y «No se abre oportunidad» en `abrirOportunidad`). El flujo Mar-IA → contacto GHL → oportunidad B2C Derivación está verificado en producción. La lógica no cambia.
+
 ## Versión 3.8.2 (27 noviembre 2026)
 
 ### Mar-IA → GHL: las necesidades llegaban como objeto y se descartaban
