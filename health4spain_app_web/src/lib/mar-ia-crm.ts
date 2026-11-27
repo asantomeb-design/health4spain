@@ -120,9 +120,15 @@ export function normalizarFicha(raw: Record<string, unknown>, turnos: Turno[]): 
   const email = texto(raw.email, 200)?.toLowerCase() || null;
   const telefono = normalizarTelefono(texto(raw.telefono, 40));
   const digitosEscritos = escrito.replace(/\D/g, '');
-  const necesidades = Array.isArray(raw.necesidades)
-    ? [...new Set(raw.necesidades.filter((n): n is string => (NECESIDADES as readonly string[]).includes(n as string)))]
-    : [];
+  // El modelo a veces devuelve {"cuenta_bancaria": true, "gestorias": [], ...} en vez del array:
+  // de un objeto valen las claves con true o con un array no vacío.
+  const n = raw.necesidades;
+  const lista: unknown[] = Array.isArray(n)
+    ? n
+    : n && typeof n === 'object'
+      ? Object.entries(n).filter(([, v]) => v === true || (Array.isArray(v) && v.length > 0)).map(([k]) => k)
+      : [];
+  const necesidades = [...new Set(lista.filter((x): x is string => (NECESIDADES as readonly string[]).includes(x as string)))];
   return {
     nombre: texto(raw.nombre, 80),
     email: email && RE_EMAIL.test(email) && escrito.toLowerCase().includes(email) ? email : null,
@@ -152,7 +158,7 @@ Usa solo lo que el CLIENTE dijo o eligió (un número de una lista de opciones e
  "ubicacion": "en_espana" | "en_su_pais",
  "perfil": "estudiante" | "cuenta_ajena" | "autonomo" | "nomada_digital" | "jubilacion" | "arraigo" | "reagrupacion" | "ley_nietos" | "otro",
  "fase": "preparando" (ya lo prepara / tiene fecha o cita) | "sin_fecha" | "informandose",
- "necesidades": lista con TODAS las que pidió o mencionó, solo estas claves: "abogados_extranjeria" (abogado/extranjería/visado), "gestorias", "inmobiliarias" (vivienda), "cuenta_bancaria", "telefonia_sim", "alquiler_coches", "traslados_aeropuerto", "mantenimiento_hogar", "guarda_llaves", "guardacoches" (plaza de garaje), "agencias_viaje". El seguro de salud NO va aquí,
+ "necesidades": lista con TODAS las que pidió o mencionó, solo estas claves: "abogados_extranjeria" (abogado/extranjería/visado), "gestorias", "inmobiliarias" (vivienda), "cuenta_bancaria", "telefonia_sim", "alquiler_coches", "traslados_aeropuerto", "mantenimiento_hogar", "guarda_llaves", "guardacoches" (plaza de garaje), "agencias_viaje". El seguro de salud NO va aquí. Formato exacto: array de strings, ej. ["cuenta_bancaria","gestorias"]. Nunca un objeto. Si no pidió ninguna, [],
  "quiere_seguro": true si pidió o necesita seguro de salud,
  "pidio_guia": true si aceptó o pidió la guía/itinerario,
  "pidio_asesor": true si pidió hablar con una persona/asesor,

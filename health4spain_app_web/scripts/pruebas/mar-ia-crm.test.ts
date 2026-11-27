@@ -52,6 +52,16 @@ test('ficha: solo claves válidas, sin seguros_salud, sin duplicados; contacto s
   assert.equal(inventado.telefono, null);
 });
 
+test('ficha: necesidades como objeto {clave: true|[]} (forma real de gpt-4o-mini) también vale', () => {
+  const real = {
+    abogados_extranjeria: [], gestorias: [], inmobiliarias: [], cuenta_bancaria: true, telefonia_sim: [],
+    alquiler_coches: [], traslados_aeropuerto: [], mantenimiento_hogar: [], guarda_llaves: [], guardacoches: [], agencias_viaje: [],
+  };
+  assert.deepEqual(normalizarFicha({ ...BRUTO, necesidades: real }, CONV).necesidades, ['cuenta_bancaria']);
+  assert.deepEqual(normalizarFicha({ ...BRUTO, necesidades: { gestorias: ['sí'], seguros_salud: true, inmobiliarias: false } }, CONV).necesidades, ['gestorias']);
+  assert.deepEqual(normalizarFicha({ ...BRUTO, necesidades: 'cuenta_bancaria' }, CONV).necesidades, []);
+});
+
 test('zona: ciudad libre a los picklists h4s_ciudad y donde', () => {
   assert.equal(ciudadGhl('Murcia'), 'murcia capital');
   assert.equal(ciudadGhl('Torre-Pacheco'), 'torre pacheco');

@@ -1,5 +1,15 @@
 # Historial de Desarrollo - Health4Spain
 
+## Versión 3.8.2 (27 noviembre 2026)
+
+### Mar-IA → GHL: las necesidades llegaban como objeto y se descartaban
+
+El log de la 3.8.1 lo confirmó: gpt-4o-mini devolvió `necesidades` como objeto (`{"cuenta_bancaria":true,"gestorias":[],…}`) en vez de array. `normalizarFicha` solo aceptaba arrays, así que dejaba `[]`. Por eso el contacto no tenía `h4s_categoria_necesidad` y `pideDerivacion` no abría la oportunidad.
+
+- **Prompt** (`INSTRUCCIONES`): formato exacto con ejemplo literal: `["cuenta_bancaria","gestorias"]`, nunca un objeto, `[]` si no hay.
+- **`normalizarFicha`**: si llega un objeto, toma las claves con `true` o con un array no vacío. Después filtra igual que antes por `NECESIDADES`. Así no depende solo de que el prompt se cumpla.
+- Prueba nueva con el objeto real del log. Los logs de diagnóstico de la 3.8.1 se mantienen.
+
 ## Versión 3.8.1 (27 noviembre 2026)
 
 ### Mar-IA → GHL: logs de diagnóstico de necesidades y oportunidad
