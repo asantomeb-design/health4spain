@@ -83,12 +83,6 @@ export default function ContactoPage() {
                 </svg>
                 <span><strong>Clientes:</strong> Dudas sobre servicios, trámites, profesionales</span>
               </div>
-              <div className="flex items-center gap-2">
-                <svg className="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-                <span><strong>Partners:</strong> Únete a nuestro directorio de profesionales</span>
-              </div>
             </div>
           </div>
 
@@ -147,9 +141,8 @@ export default function ContactoPage() {
             </p>
           </div>
 
-          {/* Grid 2 columnas: Clientes y Partners */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            {/* Para Clientes */}
+          {/* Para Clientes (la columna «Para Partners» se retiró el 27/11/2026: los colaboradores se dan de alta en coasemed.com/colaboradores.html) */}
+          <div className="max-w-2xl mx-auto">
             <div>
               <div className="flex items-center gap-3 mb-8">
                 <svg className="w-12 h-12 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -178,50 +171,6 @@ export default function ContactoPage() {
                     num: '04',
                     title: 'Seguimiento',
                     desc: 'Hacemos seguimiento para asegurarnos de que estás recibiendo un servicio excepcional.'
-                  }
-                ].map((step) => (
-                  <div key={step.num} className="flex items-start gap-4">
-                    <div className="text-3xl font-bold text-[#293f92] shrink-0" style={{ lineHeight: '1' }}>
-                      {step.num}
-                    </div>
-                    <div>
-                      <h4 className="font-bold mb-1">{step.title}</h4>
-                      <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Para Partners */}
-            <div>
-              <div className="flex items-center gap-3 mb-8">
-                <svg className="w-12 h-12 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-                <h3 className="text-2xl font-bold">Si Eres Profesional</h3>
-              </div>
-              <div className="space-y-6">
-                {[
-                  {
-                    num: '01',
-                    title: 'Revisamos Tu Perfil',
-                    desc: 'Analizamos tu especialidad, experiencia con clientes internacionales y servicios que ofreces.'
-                  },
-                  {
-                    num: '02',
-                    title: 'Proceso de Verificación',
-                    desc: 'Verificamos licencias profesionales, referencias y capacidad de trabajar con extranjeros.'
-                  },
-                  {
-                    num: '03',
-                    title: 'Alta en el Directorio',
-                    desc: 'Una vez aprobado, te damos de alta y empezamos a enviarte leads cualificados de tu zona.'
-                  },
-                  {
-                    num: '04',
-                    title: 'Pago por Éxito',
-                    desc: 'Solo pagas cuando hay conversión real. Sin cuotas mensuales, sin permanencia.'
                   }
                 ].map((step) => (
                   <div key={step.num} className="flex items-start gap-4">
@@ -290,7 +239,7 @@ export default function ContactoPage() {
       </section>
 
       {/* CTA Clientes - Azul oscuro */}
-      <section className="section-blue-dark pb-0">
+      <section className="section-blue-dark">
         <div className="container-narrow pb-8 md:pb-12">
           <div className="text-center">
             <h2 className="mb-6" style={{ color: 'white' }}>¿Necesitas Ayuda Para Vivir en España?</h2>
@@ -309,36 +258,6 @@ export default function ContactoPage() {
                 className="inline-flex items-center justify-center px-8 py-3 text-white border border-white/30 hover:bg-white/10 transition-all text-sm uppercase tracking-widest"
               >
                 Enviar Email
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Profesionales - Fondo gris para contraste */}
-      <section className="section-alt pt-0">
-        <div className="container-narrow py-8 md:py-12">
-          <div className="text-center max-w-3xl mx-auto">
-            <span className="inline-block text-xs uppercase tracking-widest font-bold text-accent mb-3">
-              Modo Implantación · 10 founding
-            </span>
-            <h3 className="text-2xl md:text-3xl font-bold mb-4">¿Eres Profesional?</h3>
-            <p className="text-lg text-gray-600 mb-8">
-              Captamos extranjeros, los cualificamos con IA y te entregamos la cita con briefing.
-              Tú solo cierras. Plazas limitadas en cada ciudad y servicio.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/es/partners"
-                className="inline-flex items-center justify-center px-8 py-3 bg-[#293f92] text-white border-2 border-[#293f92] hover:bg-[#1e2d6b] hover:border-[#1e2d6b] transition-all text-sm uppercase tracking-widest font-semibold"
-              >
-                Solicitar acceso partner →
-              </Link>
-              <a
-                href={`mailto:${CONTACT_INFO.email}?subject=Consulta Partners - Health4Spain`}
-                className="inline-flex items-center justify-center px-8 py-3 border-2 border-gray-300 text-gray-700 hover:border-[#293f92] hover:text-[#293f92] transition-all text-sm uppercase tracking-widest font-semibold"
-              >
-                Hablar con un closer
               </a>
             </div>
           </div>

@@ -8,7 +8,6 @@ const es = {
     about: 'Nosotros',
     blog: 'Blog',
     contact: 'Contacto',
-    partners: 'Partners',
     language: 'Idioma',
     followUs: 'Síguenos',
   },
@@ -98,7 +97,6 @@ const es = {
     rights: 'Todos los derechos reservados.',
     copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.',
     madeIn: 'Hecho con ❤️ en España',
-    forPartners: 'Hazte partner',
   },
   stickyCta: {
     text: 'Solicitar información gratuita',
@@ -116,8 +114,6 @@ const es = {
     howContactDesc: 'Elige el método que mejor se adapte a tus necesidades. Te responderemos en menos de 24 horas.',
     clients: 'Clientes',
     clientsDesc: 'Dudas sobre servicios, trámites, profesionales',
-    partners: 'Partners',
-    partnersDesc: 'Únete a nuestro directorio de profesionales',
     email: 'Email',
     emailDesc: 'Escríbenos directamente. Perfecto si quieres adjuntar documentos o explicar tu caso con detalle.',
     sendEmail: 'Enviar email',
@@ -478,7 +474,6 @@ const en: typeof es = {
     about: 'About Us',
     blog: 'Blog',
     contact: 'Contact',
-    partners: 'Partners',
     language: 'Language',
     followUs: 'Follow Us',
   },
@@ -568,7 +563,6 @@ const en: typeof es = {
     rights: 'All rights reserved.',
     copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.',
     madeIn: 'Made with ❤️ in Spain',
-    forPartners: 'Become a partner',
   },
   stickyCta: {
     text: 'Request free information',
@@ -586,8 +580,6 @@ const en: typeof es = {
     howContactDesc: 'Choose the method that suits you best. We will respond within 24 hours.',
     clients: 'Clients',
     clientsDesc: 'Questions about services, procedures, professionals',
-    partners: 'Partners',
-    partnersDesc: 'Join our directory of professionals',
     email: 'Email',
     emailDesc: 'Write to us directly. Perfect if you want to attach documents or explain your case in detail.',
     sendEmail: 'Send email',
@@ -941,7 +933,7 @@ const en: typeof es = {
 };
 
 const fr: typeof es = {
-  nav: { home: 'Accueil', destinations: 'Destinations', services: 'Services', about: 'À propos', blog: 'Blog', contact: 'Contact', partners: 'Partenaires', language: 'Langue', followUs: 'Suivez-nous' },
+  nav: { home: 'Accueil', destinations: 'Destinations', services: 'Services', about: 'À propos', blog: 'Blog', contact: 'Contact', language: 'Langue', followUs: 'Suivez-nous' },
   home: {
     metaTitle: 'Health4Spain — Assurance, Avocats et Services pour Étrangers en Espagne',
     metaDesc: 'Nous connectons les étrangers avec des professionnels vérifiés : avocats, assurances, immobilier et services administratifs. 150+ professionnels dans 19 villes.',
@@ -969,7 +961,7 @@ const fr: typeof es = {
   },
   services: { insurance: 'Assurance Santé', insuranceDesc: 'Polices obligatoires pour visas et permis de séjour', lawyers: 'Avocats', lawyersDesc: 'Famille, civil, travail, immigration et plus', realEstate: 'Immobilier', realEstateDesc: 'Agents spécialisés pour les étrangers', admin: 'Services Administratifs', adminDesc: 'Enregistrement et gestion administrative' },
   audiences: { retirees: 'Retraités', retireesDesc: 'Retraite sur la Costa Blanca/Sol. Visa non lucratif, assurance maladie.', workers: 'Travailleurs', workersDesc: 'Emploi dans l\'agro/industrie. Permis de travail et regroupement familial.', investors: 'Investisseurs', investorsDesc: 'Golden Visa. Investissement immobilier dans des zones premium.', students: 'Étudiants', studentsDesc: 'Visa étudiant. Validation de diplômes.' },
-  footer: { description: 'Votre pont vers les services essentiels pour votre vie en Espagne. Nous connectons les personnes avec des professionnels vérifiés : assurances, avocats, immobilier et services administratifs.', services: 'Services', mainDestinations: 'Destinations Principales', viewAllDestinations: 'Voir toutes les destinations', company: 'Entreprise', aboutUs: 'À propos', legal: 'Légal', privacy: 'Confidentialité', terms: 'Conditions', cookies: 'Cookies', followUs: 'Suivez-nous', rights: 'Tous droits réservés.', copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.', madeIn: 'Fait avec ❤️ en Espagne', forPartners: 'Devenir partenaire' },
+  footer: { description: 'Votre pont vers les services essentiels pour votre vie en Espagne. Nous connectons les personnes avec des professionnels vérifiés : assurances, avocats, immobilier et services administratifs.', services: 'Services', mainDestinations: 'Destinations Principales', viewAllDestinations: 'Voir toutes les destinations', company: 'Entreprise', aboutUs: 'À propos', legal: 'Légal', privacy: 'Confidentialité', terms: 'Conditions', cookies: 'Cookies', followUs: 'Suivez-nous', rights: 'Tous droits réservés.', copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.', madeIn: 'Fait avec ❤️ en Espagne' },
   stickyCta: { text: 'Demander des informations gratuites', subtext: 'Sans engagement · Réponse en 24h' },
   contact: {
     metaTitle: 'Contact | Health4Spain', metaDesc: 'Contactez Health4Spain.',
@@ -977,7 +969,7 @@ const fr: typeof es = {
     subtitle: 'Nous sommes là pour vous aider. Dites-nous ce dont vous avez besoin et nous vous mettons en relation avec les bons professionnels.',
     response: 'Réponse', verified: 'Vérifiés',
     howContact: 'Comment Préférez-Vous Nous Contacter ?', howContactDesc: 'Choisissez la méthode qui vous convient le mieux. Nous répondrons sous 24 heures.',
-    clients: 'Clients', clientsDesc: 'Questions sur les services, procédures, professionnels', partners: 'Partenaires', partnersDesc: 'Rejoignez notre répertoire de professionnels',
+    clients: 'Clients', clientsDesc: 'Questions sur les services, procédures, professionnels',
     email: 'Email', emailDesc: 'Écrivez-nous directement.', sendEmail: 'Envoyer un email',
     phone: 'Téléphone', phoneDesc: 'Appelez-nous si vous préférez parler directement.', callNow: 'Appeler maintenant',
     whatsapp: 'WhatsApp', whatsappDesc: 'Discutez avec nous. Réponses rapides.', openChat: 'Ouvrir le chat',
@@ -1117,7 +1109,7 @@ const fr: typeof es = {
 };
 
 const de: typeof es = {
-  nav: { home: 'Startseite', destinations: 'Reiseziele', services: 'Dienstleistungen', about: 'Über uns', blog: 'Blog', contact: 'Kontakt', partners: 'Partner', language: 'Sprache', followUs: 'Folgen Sie uns' },
+  nav: { home: 'Startseite', destinations: 'Reiseziele', services: 'Dienstleistungen', about: 'Über uns', blog: 'Blog', contact: 'Kontakt', language: 'Sprache', followUs: 'Folgen Sie uns' },
   home: {
     metaTitle: 'Health4Spain — Versicherung, Anwälte und Dienstleistungen für Ausländer in Spanien',
     metaDesc: 'Wir verbinden Ausländer mit verifizierten Fachleuten: Anwälte, Versicherungen, Immobilien und Verwaltungsdienstleistungen. 150+ Fachleute in 19 Städten.',
@@ -1145,7 +1137,7 @@ const de: typeof es = {
   },
   services: { insurance: 'Krankenversicherung', insuranceDesc: 'Pflichtversicherungen für Visa und Aufenthaltsgenehmigungen', lawyers: 'Anwälte', lawyersDesc: 'Familien-, Zivil-, Arbeits- und Ausländerrecht', realEstate: 'Immobilien', realEstateDesc: 'Auf Ausländer spezialisierte Makler', admin: 'Verwaltungsdienste', adminDesc: 'Anmeldung und Verwaltung' },
   audiences: { retirees: 'Rentner', retireesDesc: 'Ruhestand an der Costa Blanca/Sol. Nicht-lukratives Visum, Krankenversicherung.', workers: 'Arbeitnehmer', workersDesc: 'Beschäftigung in der Landwirtschaft/Industrie. Arbeitserlaubnis und Familienzusammenführung.', investors: 'Investoren', investorsDesc: 'Golden Visa. Immobilieninvestition in Premium-Gebieten.', students: 'Studenten', studentsDesc: 'Studentenvisum. Anerkennung von Abschlüssen.' },
-  footer: { description: 'Ihre Brücke zu wesentlichen Dienstleistungen für Ihr Leben in Spanien.', services: 'Dienstleistungen', mainDestinations: 'Hauptreiseziele', viewAllDestinations: 'Alle Reiseziele anzeigen', company: 'Unternehmen', aboutUs: 'Über uns', legal: 'Rechtliches', privacy: 'Datenschutz', terms: 'AGB', cookies: 'Cookies', followUs: 'Folgen Sie uns', rights: 'Alle Rechte vorbehalten.', copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.', madeIn: 'Mit ❤️ in Spanien gemacht', forPartners: 'Partner werden' },
+  footer: { description: 'Ihre Brücke zu wesentlichen Dienstleistungen für Ihr Leben in Spanien.', services: 'Dienstleistungen', mainDestinations: 'Hauptreiseziele', viewAllDestinations: 'Alle Reiseziele anzeigen', company: 'Unternehmen', aboutUs: 'Über uns', legal: 'Rechtliches', privacy: 'Datenschutz', terms: 'AGB', cookies: 'Cookies', followUs: 'Folgen Sie uns', rights: 'Alle Rechte vorbehalten.', copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.', madeIn: 'Mit ❤️ in Spanien gemacht' },
   stickyCta: { text: 'Kostenlose Informationen anfordern', subtext: 'Ohne Verpflichtung · Antwort in 24h' },
   contact: {
     metaTitle: 'Kontakt | Health4Spain', metaDesc: 'Kontaktieren Sie Health4Spain.',
@@ -1153,7 +1145,7 @@ const de: typeof es = {
     subtitle: 'Wir sind hier, um Ihnen zu helfen. Erzählen Sie uns, was Sie brauchen.',
     response: 'Antwort', verified: 'Verifiziert',
     howContact: 'Wie Möchten Sie Uns Kontaktieren?', howContactDesc: 'Wählen Sie die Methode, die am besten zu Ihnen passt.',
-    clients: 'Kunden', clientsDesc: 'Fragen zu Dienstleistungen, Verfahren, Fachleuten', partners: 'Partner', partnersDesc: 'Treten Sie unserem Verzeichnis bei',
+    clients: 'Kunden', clientsDesc: 'Fragen zu Dienstleistungen, Verfahren, Fachleuten',
     email: 'E-Mail', emailDesc: 'Schreiben Sie uns direkt.', sendEmail: 'E-Mail senden',
     phone: 'Telefon', phoneDesc: 'Rufen Sie uns an.', callNow: 'Jetzt anrufen',
     whatsapp: 'WhatsApp', whatsappDesc: 'Chatten Sie mit uns.', openChat: 'Chat öffnen',
@@ -1293,7 +1285,7 @@ const de: typeof es = {
 };
 
 const pt: typeof es = {
-  nav: { home: 'Início', destinations: 'Destinos', services: 'Serviços', about: 'Sobre Nós', blog: 'Blog', contact: 'Contacto', partners: 'Parceiros', language: 'Idioma', followUs: 'Siga-nos' },
+  nav: { home: 'Início', destinations: 'Destinos', services: 'Serviços', about: 'Sobre Nós', blog: 'Blog', contact: 'Contacto', language: 'Idioma', followUs: 'Siga-nos' },
   home: {
     metaTitle: 'Health4Spain — Seguros, Advogados e Serviços para Estrangeiros em Espanha',
     metaDesc: 'Conectamos estrangeiros com profissionais verificados: advogados, seguros, imobiliário e serviços administrativos. 150+ profissionais em 19 cidades.',
@@ -1321,7 +1313,7 @@ const pt: typeof es = {
   },
   services: { insurance: 'Seguro de Saúde', insuranceDesc: 'Apólices obrigatórias para vistos e autorizações de residência', lawyers: 'Advogados', lawyersDesc: 'Família, civil, trabalho, imigração e mais', realEstate: 'Imobiliárias', realEstateDesc: 'Agentes especializados em estrangeiros', admin: 'Assessorias', adminDesc: 'Registo e gestão administrativa' },
   audiences: { retirees: 'Reformados', retireesDesc: 'Reforma na Costa Blanca/Sol. Visto não lucrativo, seguro de saúde.', workers: 'Trabalhadores', workersDesc: 'Emprego na agro/indústria. Autorização de trabalho e reagrupamento familiar.', investors: 'Investidores', investorsDesc: 'Golden Visa. Investimento imobiliário em zonas premium.', students: 'Estudantes', studentsDesc: 'Visto de estudante. Validação de diplomas.' },
-  footer: { description: 'A sua ponte para os serviços essenciais para a sua vida em Espanha.', services: 'Serviços', mainDestinations: 'Destinos Principais', viewAllDestinations: 'Ver todos os destinos', company: 'Empresa', aboutUs: 'Sobre Nós', legal: 'Legal', privacy: 'Privacidade', terms: 'Termos', cookies: 'Cookies', followUs: 'Siga-nos', rights: 'Todos os direitos reservados.', copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.', madeIn: 'Feito com ❤️ em Espanha', forPartners: 'Torne-se parceiro' },
+  footer: { description: 'A sua ponte para os serviços essenciais para a sua vida em Espanha.', services: 'Serviços', mainDestinations: 'Destinos Principais', viewAllDestinations: 'Ver todos os destinos', company: 'Empresa', aboutUs: 'Sobre Nós', legal: 'Legal', privacy: 'Privacidade', terms: 'Termos', cookies: 'Cookies', followUs: 'Siga-nos', rights: 'Todos os direitos reservados.', copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.', madeIn: 'Feito com ❤️ em Espanha' },
   stickyCta: { text: 'Solicitar informação gratuita', subtext: 'Sem compromisso · Resposta em 24h' },
   contact: {
     metaTitle: 'Contacto | Health4Spain', metaDesc: 'Contacte a Health4Spain.',
@@ -1329,7 +1321,7 @@ const pt: typeof es = {
     subtitle: 'Estamos aqui para ajudá-lo. Diga-nos o que precisa e conectamos com os profissionais adequados.',
     response: 'Resposta', verified: 'Verificados',
     howContact: 'Como Prefere Contactar-nos?', howContactDesc: 'Escolha o método mais adequado. Respondemos em 24 horas.',
-    clients: 'Clientes', clientsDesc: 'Dúvidas sobre serviços, trâmites, profissionais', partners: 'Parceiros', partnersDesc: 'Junte-se ao nosso diretório de profissionais',
+    clients: 'Clientes', clientsDesc: 'Dúvidas sobre serviços, trâmites, profissionais',
     email: 'Email', emailDesc: 'Escreva-nos diretamente.', sendEmail: 'Enviar email',
     phone: 'Telefone', phoneDesc: 'Ligue-nos se preferir falar diretamente.', callNow: 'Ligar agora',
     whatsapp: 'WhatsApp', whatsappDesc: 'Converse connosco. Respostas rápidas.', openChat: 'Abrir chat',
