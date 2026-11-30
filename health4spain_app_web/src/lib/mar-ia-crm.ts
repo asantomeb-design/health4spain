@@ -35,6 +35,8 @@ export const NECESIDADES = [
   'abogados_extranjeria', 'gestorias', 'inmobiliarias', 'guarda_llaves', 'cuenta_bancaria',
   'agencias_viaje', 'telefonia_sim', 'alquiler_coches', 'traslados_aeropuerto',
   'mantenimiento_hogar', 'guardacoches',
+  'clinica_dental', 'fisioterapia', 'peluqueria_estetica', 'optica', 'veterinario',
+  'gimnasios', 'clubs_deportivos', 'campos_golf', 'senderismo', 'yoga', 'alpinismo',
 ] as const;
 
 const OPCIONES_H4S_CIUDAD = [
@@ -158,7 +160,7 @@ Usa solo lo que el CLIENTE dijo o eligió (un número de una lista de opciones e
  "ubicacion": "en_espana" | "en_su_pais",
  "perfil": "estudiante" | "cuenta_ajena" | "autonomo" | "nomada_digital" | "jubilacion" | "arraigo" | "reagrupacion" | "ley_nietos" | "otro",
  "fase": "preparando" (ya lo prepara / tiene fecha o cita) | "sin_fecha" | "informandose",
- "necesidades": lista con TODAS las que pidió o mencionó, solo estas claves: "abogados_extranjeria" (abogado/extranjería/visado), "gestorias", "inmobiliarias" (vivienda), "cuenta_bancaria", "telefonia_sim", "alquiler_coches", "traslados_aeropuerto", "mantenimiento_hogar", "guarda_llaves", "guardacoches" (plaza de garaje), "agencias_viaje". El seguro de salud NO va aquí. Formato exacto: array de strings, ej. ["cuenta_bancaria","gestorias"]. Nunca un objeto. Si no pidió ninguna, [],
+ "necesidades": lista con TODAS las que pidió o mencionó, solo estas claves: "abogados_extranjeria" (abogado/extranjería/visado), "gestorias", "inmobiliarias" (vivienda), "cuenta_bancaria", "telefonia_sim", "alquiler_coches", "traslados_aeropuerto", "mantenimiento_hogar", "guarda_llaves", "guardacoches" (plaza de garaje), "agencias_viaje", "clinica_dental", "fisioterapia", "peluqueria_estetica", "optica", "veterinario", "gimnasios", "clubs_deportivos", "campos_golf" (golf), "senderismo", "yoga", "alpinismo". El seguro de salud NO va aquí. Formato exacto: array de strings, ej. ["cuenta_bancaria","gestorias"]. Nunca un objeto. Si no pidió ninguna, [],
  "quiere_seguro": true si pidió o necesita seguro de salud,
  "pidio_guia": true si aceptó o pidió la guía/itinerario,
  "pidio_asesor": true si pidió hablar con una persona/asesor,
