@@ -682,7 +682,13 @@
 
   if ($('btnSiguiente')) $('btnSiguiente').addEventListener('click', function () {
     var data = RUTAS[ubi + '-' + eje];
-    if (pasoActual < data.length - 1) { pasoActual++; render(); }
+    if (pasoActual < data.length - 1) {
+      var clave = ubi + '-' + eje;
+      if (!carpeta[clave]) carpeta[clave] = {};
+      carpeta[clave][pasoActual] = true;
+      pasoActual++;
+      render();
+    }
   });
   if ($('btnAnterior')) $('btnAnterior').addEventListener('click', function () { if (pasoActual > 0) { pasoActual--; render(); } });
 
