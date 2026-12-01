@@ -9,7 +9,7 @@ const LOCALE = 'es' as const;
 // puertas de entrada duplicadas — confuso para quien navegaba la web.
 // /es/itinerario ahora redirige aquí (ver next.config.js).
 export const metadata: Metadata = {
-  title: 'Tu itinerario a España: visado, seguro y kit | Health4Spain',
+  title: 'Tu itinerario a España: visado, seguro y kit',
   description:
     'España concedió 108.253 autorizaciones de estudios en 2025 (OPI). Tu ruta completa paso a paso: visado, seguro de salud, NIE y kit de llegada.',
   keywords: 'itinerario visado españa, seguro de salud para visado, kit de llegada españa, residencia españa extranjeros',
