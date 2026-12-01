@@ -65,6 +65,13 @@ const nextConfig = {
         destination: 'https://coasemed.com/colaboradores.html',
         permanent: true,
       },
+      {
+        // El itinerario pasa a ser la home (01/12/2026): ya no es una página aparte,
+        // evita las dos puertas de entrada duplicadas que generaban confusión.
+        source: '/es/itinerario',
+        destination: '/es',
+        permanent: true,
+      },
     ];
   },
   // Headers de seguridad y caché
