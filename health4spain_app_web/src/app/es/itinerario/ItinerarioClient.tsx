@@ -9,20 +9,6 @@ import { useEffect } from 'react';
 // navegador — el chat real de la web (AIChatWidget) ya viene incluido por el layout de
 // este locale y aparece solo en esta página, sin tocar nada aquí.
 const BODY_HTML = `
-  <header class="site-header">
-    <div class="container">
-      <a href="/es"><img src="/itinerario/h4s-logo.png" alt="Health4Spain" width="709" height="109" /></a>
-      <nav id="navPrincipal">
-        <a href="#zona" data-sec="zona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>tu zona</span></a>
-        <a href="#itinerario" data-sec="itinerario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 6-6 2 2-6z"/></svg><span>tu ruta</span></a>
-        <a href="#carpetaBox" data-sec="itinerario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7z"/></svg><span>tu carpeta</span></a>
-        <a href="#kit" data-sec="kit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span>una vez aquí</span></a>
-        <a href="#carrera" data-sec="carrera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11.5V17c0 1.5 2.5 3 6 3s6-1.5 6-3v-5.5"/></svg><span>tu carrera</span></a>
-        <a href="#blog" data-sec="blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 11h8M8 15h8M8 7h4"/></svg><span>blog</span></a>
-      </nav>
-    </div>
-  </header>
-
   <section class="hero">
     <div class="container">
       <div class="hero-grid">
@@ -401,51 +387,6 @@ const BODY_HTML = `
     </div>
   </section>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <span class="footer-wordmark"><img src="/itinerario/h4s-logo.png" alt="Health4Spain" width="709" height="109" /></span>
-        <p class="footer-tagline">Tu puente hacia los servicios esenciales para tu vida en España. Conectamos personas con profesionales verificados — rápido, transparente y sin coste por el contacto.</p>
-        <ul class="footer-contact">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:info@health4spain.com">info@health4spain.com</a></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 14c-.3-.15-1.75-.86-2-.96-.27-.1-.47-.15-.66.15-.2.3-.76.95-.93 1.15-.17.2-.34.22-.63.07-.3-.15-1.24-.46-2.37-1.47-.87-.78-1.47-1.74-1.64-2.03-.17-.3-.02-.46.13-.6.13-.14.3-.34.44-.5.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.66-1.6-.9-2.18-.24-.58-.48-.5-.66-.5-.17 0-.37 0-.56 0-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.2 5.08 4.5.71.3 1.26.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.75-.72 2-1.4.24-.7.24-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M20.5 3.5A10 10 0 0 0 4.7 16.3L3 21l4.8-1.7A10 10 0 1 0 20.5 3.5z"/></svg><a href="https://wa.me/34614404562" target="_blank" rel="noopener">WhatsApp</a></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>lun–jue 9:00–20:00 · vie 9:00–15:00 (hora de Madrid)</span></li>
-        </ul>
-        <p class="footer-social-label">síguenos</p>
-        <div class="footer-social">
-          <a href="https://linkedin.com/company/health4spain" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4.5a2 2 0 0 1 4 0V17M11 11v1"/></svg></a>
-          <a href="https://www.facebook.com/profile.php?id=61570810870426" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9h3V5h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4v-2a1 1 0 0 1 1-1z"/></svg></a>
-          <a href="https://instagram.com/health4spain" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4>servicios</h4>
-        <ul><li><a href="#cierre">seguro de salud</a></li><li><a href="#kit">kit de supervivencia</a></li><li><a href="#carrera">homologar tu carrera</a></li><li><a href="https://coasemed.com/colaboradores.html" target="_blank" rel="noopener">red de colaboradores</a></li></ul>
-      </div>
-      <div class="footer-col">
-        <h4>destinos principales</h4>
-        <ul><li><a href="?ciudad=Madrid#zona">Madrid</a></li><li><a href="?ciudad=Barcelona#zona">Barcelona</a></li><li><a href="?ciudad=Valencia#zona">Valencia</a></li><li><a href="?ciudad=Alicante#zona">Alicante</a></li><li><a href="?ciudad=Málaga#zona">Málaga</a></li><li><a href="?ciudad=Murcia#zona">Murcia</a></li></ul>
-      </div>
-      <div class="footer-col">
-        <h4>empresa</h4>
-        <ul><li><a href="#blog">blog</a></li><li><a href="https://coasemed.com/colaboradores.html" target="_blank" rel="noopener">hazte colaborador</a></li><li><a href="mailto:info@health4spain.com">contacto</a></li></ul>
-      </div>
-      <div class="footer-legal-note">
-        <p>COASEMED, S.L. es una empresa de tecnología y marketing digital. No es aseguradora ni mediadora de seguros, no presta asesoramiento jurídico, inmobiliario ni administrativo y no es un organismo oficial. Cada profesional presta sus servicios en su propio nombre y bajo su responsabilidad.</p>
-        <p class="footer-fineprint">COASEMED, S.L. · CIF B-26891572 · Calle Emilio Castelar, 45 — 30740 San Pedro del Pinatar (Murcia) · Registro Mercantil de Murcia, Hoja MU-119811</p>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <span>© 2026 Health4Spain — por COASEMED S.L.</span>
-      <nav class="footer-links">
-        <a href="https://coasemed.com" target="_blank" rel="noopener">Aviso legal</a>
-        <a href="https://coasemed.com" target="_blank" rel="noopener">Privacidad</a>
-        <a href="https://coasemed.com" target="_blank" rel="noopener">Términos</a>
-        <a href="https://coasemed.com" target="_blank" rel="noopener">Cookies</a>
-      </nav>
-      <span>Hecho con ❤️ en España</span>
-    </div>
-  </footer>
 `;
 
 export default function ItinerarioClient() {
