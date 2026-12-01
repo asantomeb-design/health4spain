@@ -241,7 +241,7 @@
 
   // ---------- kit de supervivencia por familias (5 familias, 26 servicios) ----------
   var FAMILIAS = [
-    { id: 'movilidad', label: 'movilidad', sub: 'moverte por tu zona, con o sin coche propio', icono: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>', items: [
+    { id: 'movilidad', label: 'movilidad', sub: 'moverte por tu zona, con o sin coche propio', icono: '<path d="M8 3 4 21"/><path d="M16 3l4 18"/><path d="M12 8v2M11.3 13v2M10.6 18v2"/>', items: [
       { id: 'traslados_aeropuerto', label: 'traslado desde el aeropuerto', icono: '<path d="M21 3 3 10.5l7 2.5M21 3l-9.5 18-2.5-7M21 3l-11 8"/>', extra: { label: 'fecha y hora de tu vuelo', type: 'text', placeholder: 'ej. 14/12, 18:40' } },
       { id: 'agencias_viaje', label: 'agencias de viaje especializadas', icono: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/>', extra: { label: 'qué viaje o trámite buscas', type: 'text', placeholder: 'ej. vuelo + visado de estudios' } },
       { id: 'uber_taxi', label: 'uber y taxi', icono: '<circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17h-1a1 1 0 0 1-1-1v-3l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v3a1 1 0 0 1-1 1h-1"/>', extra: { label: '¿lo necesitas de forma puntual o habitual?', type: 'select', options: ['puntual', 'habitual'] } },
