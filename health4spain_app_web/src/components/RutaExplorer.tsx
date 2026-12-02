@@ -46,6 +46,81 @@ const PERFILES: { v: string; eje: 'estudios' | 'residencia'; label: string }[] =
   { v: 'empresario', eje: 'residencia', label: 'a montar un negocio' },
 ];
 
+// 02/12/2026 (Adol): "a qué vienes" no para en estudios/residencia — dentro de
+// estudios, la carrera concreta decide la ciudad (ej. ingeniería agrónoma está
+// en Orihuela y Cartagena, no en Murcia). Solo entran aquí carreras con
+// ciudad(es) confirmadas por fuente pública (universidad, BOE/BORM) dentro de
+// las ciudades ya en nuestro catálogo (Murcia, Cartagena, Lorca, Alicante,
+// Elche, Orihuela). Lo que no está confirmado no se inventa: se deriva a un
+// asesor. Fuente de cada fila en el campo `fuente`.
+const CARRERAS: { id: string; label: string; ciudades: string[]; fuente: string }[] = [
+  { id: 'medicina', label: 'medicina', ciudades: ['Murcia'], fuente: 'Facultad de Medicina, Universidad de Murcia (campus de Espinardo / El Palmar)' },
+  { id: 'enfermeria', label: 'enfermería', ciudades: ['Murcia', 'Cartagena', 'Lorca'], fuente: 'Universidad de Murcia — grado impartido en los 3 campus' },
+  { id: 'ing_agronoma', label: 'ingeniería agrónoma / agroalimentaria', ciudades: ['Cartagena', 'Orihuela'], fuente: 'UPCT (Escuela Técnica Superior de Ingeniería Agronómica, Cartagena) y UMH (Escuela Politécnica Superior de Orihuela)' },
+  { id: 'ing_industrial', label: 'ingeniería industrial, eléctrica o mecánica', ciudades: ['Cartagena', 'Elche'], fuente: 'UPCT (Cartagena) y UMH (campus de Elche)' },
+  { id: 'ing_informatica', label: 'ingeniería informática o inteligencia artificial', ciudades: ['Elche', 'Alicante'], fuente: 'UMH (campus de Elche) y UA (Escuela Politécnica Superior, San Vicente del Raspeig — Alicante)' },
+  { id: 'ing_naval_telecom', label: 'ingeniería naval o de telecomunicación', ciudades: ['Cartagena'], fuente: 'UPCT — Escuelas de Ingeniería Naval y Oceánica / Telecomunicación' },
+  { id: 'derecho', label: 'derecho', ciudades: ['Elche', 'Alicante'], fuente: 'UMH (Elche) y UA (Alicante)' },
+  { id: 'nutricion', label: 'nutrición humana y dietética', ciudades: ['Lorca'], fuente: 'Universidad de Murcia — campus de Lorca' },
+  { id: 'master_profesorado', label: 'máster de profesorado', ciudades: ['Orihuela'], fuente: 'UMH — máster, campus de Orihuela' },
+];
+
+function CarreraFinder({ ciudad, requestUrl }: { ciudad: string; requestUrl: string }) {
+  const [sel, setSel] = useState<string | null>(null);
+  const [otra, setOtra] = useState(false);
+  const carrera = CARRERAS.find((c) => c.id === sel) ?? null;
+
+  function elegir(id: string) {
+    setOtra(false);
+    setSel(id);
+  }
+
+  return (
+    <div className="fam-card abierto" style={{ marginBottom: '1.5rem' }}>
+      <div className="fam-body" style={{ display: 'block' }}>
+        <div className="fam-items" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
+          <strong style={{ display: 'block', marginBottom: '0.5rem' }}>¿qué quieres estudiar? te decimos en qué ciudad se da</strong>
+          <div className="fam-items">
+            {CARRERAS.map((c) => (
+              <button key={c.id} type="button" className="item-chip" onClick={() => elegir(c.id)} style={{ cursor: 'pointer', fontWeight: sel === c.id ? 600 : 400 }}>
+                {c.label}
+              </button>
+            ))}
+            <button type="button" className="item-chip" onClick={() => { setOtra(true); setSel(null); }} style={{ cursor: 'pointer' }}>
+              otra / no la veo aquí
+            </button>
+          </div>
+
+          {carrera && (
+            <p style={{ margin: '0.75rem 0 0' }}>
+              {carrera.ciudades.length === 1
+                ? `esa se estudia en ${carrera.ciudades[0]}.`
+                : `esa se estudia en ${carrera.ciudades.join(' y ')} — no en otras ciudades de la zona.`}{' '}
+              {carrera.ciudades.includes(ciudad) ? (
+                <span>vas bien, {ciudad} es una de ellas.</span>
+              ) : (
+                carrera.ciudades.map((c, i) => (
+                  <span key={c}>
+                    {i > 0 ? ' · ' : ''}
+                    <Link href={`/es/ruta?ciudad=${encodeURIComponent(c)}&perfil=estudiante`}>ver mi ruta en {c} →</Link>
+                  </span>
+                ))
+              )}
+            </p>
+          )}
+
+          {otra && (
+            <p style={{ margin: '0.75rem 0 0' }}>
+              esa todavía no la tenemos confirmada por ciudad — cuéntanoslo y te lo decimos con certeza, sin suponer nada.{' '}
+              <Link href={`${requestUrl}?desde=ruta&motivo=carrera`}>hablar con un asesor →</Link>
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function RutaExplorer({ ciudad, requestUrl, servicesUrl }: { ciudad: string; requestUrl: string; servicesUrl: string }) {
   const [perfil, setPerfil] = useState<string>('estudiante');
   const [ubi, setUbi] = useState<'fuera' | 'dentro'>('fuera');
@@ -72,6 +147,8 @@ export default function RutaExplorer({ ciudad, requestUrl, servicesUrl }: { ciud
           <button type="button" className={ubi === 'dentro' ? 'on' : ''} onClick={() => setUbi('dentro')}>ya estás en España</button>
         </div>
       </div>
+
+      {eje === 'estudios' && <CarreraFinder ciudad={ciudad} requestUrl={requestUrl} />}
 
       <div className="ruta-header">
         <div className="ruta-path">
