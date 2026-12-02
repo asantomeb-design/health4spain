@@ -28,7 +28,7 @@ export default function NotFoundES() {
           </Link>
           <Link
             href="/es/solicitar"
-            className="inline-block border-2 border-[#293f92] text-[#293f92] py-3 px-8 no-underline font-medium uppercase tracking-wider text-[0.85rem] transition-all hover:bg-[#293f92] hover:text-white"
+            className="inline-block border-2 border-[#2C3F91] text-[#2C3F91] py-3 px-8 no-underline font-medium uppercase tracking-wider text-[0.85rem] transition-all hover:bg-[#2C3F91] hover:text-white"
           >
             Contactar
           </Link>

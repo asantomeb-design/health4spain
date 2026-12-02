@@ -126,9 +126,9 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm font-medium transition-colors hover:text-[#3bbdda] ${
+                className={`text-sm font-medium transition-colors hover:text-[#00AEDB] ${
                   pathname === item.href
-                    ? 'text-[#293f92]'
+                    ? 'text-[#2C3F91]'
                     : 'text-gray-700'
                 }`}
               >
@@ -143,7 +143,7 @@ export default function Header() {
             <div className="relative">
               <button
                 onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
-                className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 hover:text-[#3bbdda] transition-colors"
+                className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 hover:text-[#00AEDB] transition-colors"
               >
                 {LANGUAGES.find(l => l.code === currentLang)?.flag}
                 <span className="hidden sm:inline ml-1">{currentLang.toUpperCase()}</span>
@@ -165,7 +165,7 @@ export default function Header() {
                         href={switchLanguage(lang.code)}
                         onClick={() => setIsLangMenuOpen(false)}
                         className={`flex items-center gap-2 px-4 py-2 text-sm hover:bg-gray-50 transition-colors ${
-                          currentLang === lang.code ? 'text-[#293f92] bg-blue-50' : 'text-gray-700'
+                          currentLang === lang.code ? 'text-[#2C3F91] bg-blue-50' : 'text-gray-700'
                         }`}
                       >
                         <span>{lang.flag}</span>
@@ -180,7 +180,7 @@ export default function Header() {
             {/* CTA Button */}
             <Link
               href={`/${currentLang}/contacto`}
-              className="hidden sm:inline-flex items-center gap-2 bg-[#293f92] text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-[#3bbdda] transition-all shadow-md hover:shadow-lg"
+              className="hidden sm:inline-flex items-center gap-2 bg-[#2C3F91] text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-[#00AEDB] transition-all shadow-md hover:shadow-lg"
             >
               {currentLang === 'es' ? 'Contacto' : 'Contact'}
               <span>→</span>
@@ -189,7 +189,7 @@ export default function Header() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 text-gray-700 hover:text-[#3bbdda]"
+              className="lg:hidden p-2 text-gray-700 hover:text-[#00AEDB]"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? (
@@ -219,8 +219,8 @@ export default function Header() {
               href={item.href}
               className={`block px-4 py-3 rounded-lg font-medium transition-colors ${
                 pathname === item.href
-                  ? 'bg-blue-50 text-[#293f92]'
-                  : 'text-gray-700 hover:bg-gray-50 hover:text-[#3bbdda]'
+                  ? 'bg-blue-50 text-[#2C3F91]'
+                  : 'text-gray-700 hover:bg-gray-50 hover:text-[#00AEDB]'
               }`}
             >
               {item.label}
@@ -228,7 +228,7 @@ export default function Header() {
           ))}
           <Link
             href={`/${currentLang}/contacto`}
-            className="block mt-4 bg-[#293f92] text-white text-center px-4 py-3 rounded-lg font-semibold hover:bg-[#3bbdda] transition-colors"
+            className="block mt-4 bg-[#2C3F91] text-white text-center px-4 py-3 rounded-lg font-semibold hover:bg-[#00AEDB] transition-colors"
           >
             {currentLang === 'es' ? 'Contacto' : 'Contact'}
           </Link>

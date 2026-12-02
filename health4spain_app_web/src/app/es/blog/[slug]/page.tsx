@@ -175,7 +175,7 @@ export default async function BlogPostPage({
 
           {/* Author */}
           <div className="flex items-center gap-4 mb-12 pb-8 border-b border-gray-200">
-            <div className="w-12 h-12 bg-[#293f92] flex items-center justify-center text-white font-bold">
+            <div className="w-12 h-12 bg-[#2C3F91] flex items-center justify-center text-white font-bold">
               H4S
             </div>
             <div>

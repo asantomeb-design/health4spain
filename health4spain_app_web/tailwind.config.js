@@ -8,38 +8,39 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        // Títulos: Roboto Slab
-        heading: ['var(--font-heading)', 'Roboto Slab', 'Georgia', 'serif'],
+        // Títulos: Ubuntu Condensed (brand kit H4S, 20/11/2026)
+        heading: ['var(--font-heading)', 'Ubuntu Condensed', 'Ubuntu', '-apple-system', 'sans-serif'],
         // Body: Ubuntu
         body: ['var(--font-body)', 'Ubuntu', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
       },
       colors: {
-        // Colores principales Health4Spain
+        // Colores principales Health4Spain — brand kit real (doc Drive 1x80rZZv..., 21/10/2026)
+        // OJO: #43beda/#2b3e92 eran valores antiguos de la web, el doc fuente dice explícitamente no usarlos
         primary: {
-          DEFAULT: '#43beda',
-          50: '#eefbfd',
-          100: '#d5f4f9',
-          200: '#b0eaf4',
-          300: '#79dbec',
-          400: '#43beda', // Principal
-          500: '#1ea7c7',
-          600: '#1985a7',
-          700: '#1b6c89',
-          800: '#1e5970',
-          900: '#1d4a5f',
+          DEFAULT: '#00AEDB',
+          50: '#eafaff',
+          100: '#d0f1fc',
+          200: '#a3e3f7',
+          300: '#6ed1f0',
+          400: '#00AEDB', // Principal (cian de acento)
+          500: '#0098bf',
+          600: '#007a9a',
+          700: '#036079',
+          800: '#0a4e62',
+          900: '#0d4254',
         },
         secondary: {
-          DEFAULT: '#2b3e92',
-          50: '#eef1ff',
-          100: '#e0e5ff',
-          200: '#c7cefe',
-          300: '#a5acfc',
-          400: '#8281f7',
-          500: '#6a5eef',
-          600: '#5b41e3',
-          700: '#4d34c8',
-          800: '#3f2da2',
-          900: '#2b3e92', // Secundario
+          DEFAULT: '#2C3F91',
+          50: '#eef0fb',
+          100: '#dde1f7',
+          200: '#bac3ef',
+          300: '#95a1e3',
+          400: '#6f7fd4',
+          500: '#4c5fc0',
+          600: '#3849a5',
+          700: '#2C3F91', // Secundario (azul de marca)
+          800: '#263580',
+          900: '#1f2b68',
         },
         // Grises personalizados
         gray: {
@@ -54,21 +55,21 @@ module.exports = {
           800: '#1f2937',
           900: '#111827',
         },
-        // Acento (reemplaza rojo): azul claro
+        // Acento = cian de marca H4S
         accent: {
-          DEFAULT: '#3bbdda',
-          50: '#ecfbfe',
-          100: '#d5f5fa',
-          200: '#b0eaf4',
-          400: '#4dc9e3',
-          500: '#3bbdda',
-          600: '#2dacc7',
-          700: '#1e9cb8',
+          DEFAULT: '#00AEDB',
+          50: '#eafaff',
+          100: '#d0f1fc',
+          200: '#a3e3f7',
+          400: '#1ebfe8',
+          500: '#00AEDB',
+          600: '#0098bf',
+          700: '#007a9a',
         },
         // Semánticos
         success: '#10b981',
         warning: '#f59e0b',
-        error: '#3bbdda',
+        error: '#00AEDB',
         info: '#3b82f6',
       },
       spacing: {

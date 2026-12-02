@@ -97,7 +97,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <h1 className="leading-[1.2] mb-6">{post.title}</h1>
         <p className="text-[1.3rem] text-gray-600 leading-relaxed mb-8 border-l-4 border-accent pl-6">{post.excerpt}</p>
         <div className="flex items-center gap-4 mb-12 pb-8 border-b border-gray-200">
-          <div className="w-12 h-12 bg-[#293f92] flex items-center justify-center text-white font-bold">H4S</div>
+          <div className="w-12 h-12 bg-[#2C3F91] flex items-center justify-center text-white font-bold">H4S</div>
           <div><div className="font-semibold">{post.author_name || 'Health4Spain Team'}</div><div className="text-sm text-gray-500">{t.blog.editorialTeam}</div></div>
         </div>
       </div>

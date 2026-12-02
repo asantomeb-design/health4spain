@@ -66,7 +66,7 @@ CÓMO RESPONDER
 - Si no tienes certeza, derivar siempre al especialista H4S`,
   agent_name: 'Asistente Health4Spain',
   agent_avatar: '🏥',
-  primary_color: '#293f92',
+  primary_color: '#2C3F91',
   welcome_message: {
     es: '¡Hola! 👋 Soy el asistente virtual de Health4Spain. ¿En qué puedo ayudarte?',
     en: "Hello! 👋 I'm the Health4Spain virtual assistant. How can I help you?",
@@ -430,7 +430,7 @@ export default function ChatIAConfigPage() {
                 value={config.primary_color}
                 onChange={e => updateField('primary_color', e.target.value)}
                 className="w-32 px-4 py-3 border border-gray-300 bg-white text-sm font-mono focus:border-black focus:ring-1 focus:ring-black outline-none"
-                placeholder="#293f92"
+                placeholder="#2C3F91"
               />
             </div>
           </div>

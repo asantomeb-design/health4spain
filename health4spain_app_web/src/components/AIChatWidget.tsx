@@ -387,7 +387,7 @@ export default function AIChatWidget({ lang = 'es' }: AIChatWidgetProps) {
 
   if (!configLoaded || !config?.enabled) return null;
 
-  const primaryColor = config.primary_color || '#293f92';
+  const primaryColor = config.primary_color || '#2C3F91';
   const welcomeMsg = config.welcome_message?.[lang] || config.welcome_message?.es || '';
   const suggestions = config.suggested_questions?.[lang] || config.suggested_questions?.es || [];
 

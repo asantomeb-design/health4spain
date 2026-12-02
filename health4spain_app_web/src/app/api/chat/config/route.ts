@@ -15,7 +15,7 @@ export async function GET() {
 
     if (error || !data) {
       return NextResponse.json(
-        { enabled: false, agent_name: 'Asistente', agent_avatar: '🏥', primary_color: '#293f92', welcome_message: {}, suggested_questions: {} },
+        { enabled: false, agent_name: 'Asistente', agent_avatar: '🏥', primary_color: '#2C3F91', welcome_message: {}, suggested_questions: {} },
         { status: 200, headers: { 'Cache-Control': 'no-store, no-cache, must-revalidate' } }
       );
     }
@@ -29,7 +29,7 @@ export async function GET() {
   } catch (error) {
     console.error('Chat config API error:', error);
     return NextResponse.json(
-      { enabled: false, agent_name: 'Asistente', agent_avatar: '🏥', primary_color: '#293f92', welcome_message: {}, suggested_questions: {} },
+      { enabled: false, agent_name: 'Asistente', agent_avatar: '🏥', primary_color: '#2C3F91', welcome_message: {}, suggested_questions: {} },
       { status: 200, headers: { 'Cache-Control': 'no-store, no-cache, must-revalidate' } }
     );
   }

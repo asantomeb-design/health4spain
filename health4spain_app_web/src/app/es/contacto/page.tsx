@@ -174,7 +174,7 @@ export default function ContactoPage() {
                   }
                 ].map((step) => (
                   <div key={step.num} className="flex items-start gap-4">
-                    <div className="text-3xl font-bold text-[#293f92] shrink-0" style={{ lineHeight: '1' }}>
+                    <div className="text-3xl font-bold text-[#2C3F91] shrink-0" style={{ lineHeight: '1' }}>
                       {step.num}
                     </div>
                     <div>

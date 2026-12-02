@@ -278,7 +278,7 @@ export default function LandingFormEmbed({
 
             <button
               type="submit"
-              className="w-full py-3 px-6 bg-[#293f92] text-white font-bold hover:bg-[#1e2d6b] transition-colors rounded-sm"
+              className="w-full py-3 px-6 bg-[#2C3F91] text-white font-bold hover:bg-[#1e2d6b] transition-colors rounded-sm"
             >
               {tLanding.formContinue}
             </button>
@@ -335,7 +335,7 @@ export default function LandingFormEmbed({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 px-6 bg-[#293f92] text-white font-bold hover:bg-[#1e2d6b] transition-colors rounded-sm disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-3 px-6 bg-[#2C3F91] text-white font-bold hover:bg-[#1e2d6b] transition-colors rounded-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? t.enviando : t.enviarSolicitud}
             </button>
