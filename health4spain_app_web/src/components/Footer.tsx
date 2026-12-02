@@ -2,6 +2,7 @@ import { LEGAL_LINK_LABEL } from './LegalNotice';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getServicios } from '@/lib/services';
+import { getCiudadesDestacadas } from '@/lib/ciudades';
 import { LOGO_PATHS } from '@/lib/constants';
 import { ROUTES, type Locale } from '@/lib/routes';
 import { getDictionary } from '@/lib/dictionaries';
@@ -37,15 +38,19 @@ interface FooterProps {
 
 export default async function Footer({ locale = 'es' }: FooterProps) {
   const servicios = await getServicios();
+  // 02/12/2026 (Adol): el pie llevaba Torrevieja/Alicante/Lorca/Murcia fijos a
+  // mano — se quedó desactualizado (Lorca ya no es destacada; Benidorm y
+  // Cartagena sí lo son y no salían). Una sola verdad por dato: se lee
+  // "destacada" de ciudades_catalogo, igual que hace /es/destinos — así el
+  // pie se actualiza solo cuando se cambia esa marca en el catálogo.
+  const ciudadesDestacadas = await getCiudadesDestacadas();
   const t = getDictionary(locale);
   const r = ROUTES[locale];
 
-  const destinos = [
-    { href: `/${locale}/${r.destinations}/torrevieja`, label: 'Torrevieja' },
-    { href: `/${locale}/${r.destinations}/alicante`, label: 'Alicante' },
-    { href: `/${locale}/${r.destinations}/lorca`, label: 'Lorca' },
-    { href: `/${locale}/${r.destinations}/murcia`, label: 'Murcia' },
-  ];
+  const destinos = ciudadesDestacadas.map((c) => ({
+    href: `/${locale}/${r.destinations}/${c.slug}`,
+    label: c.nombre,
+  }));
 
   const empresa = [
     { href: `/${locale}/${r.about}`, label: t.footer.aboutUs },
