@@ -296,6 +296,101 @@ function CarreraFinder({ ciudad, requestUrl }: { ciudad: string; requestUrl: str
   );
 }
 
+// 02/12/2026 (Adol): mismo patrón de entrada de dos caminos que miratuzona.com
+// ("¿aún no sabes dónde vivir?" vs "¿ya tienes un piso en mente?"), pero con
+// lo que vendemos de verdad: seguro (ASISA/KUBEO vía un mediador inscrito) o
+// match (te conectamos con quien resuelve). Nunca un informe de zona/vivienda
+// — eso no es nuestro producto. El camino rápido no pide ciudad del catálogo
+// (texto libre, igual que NacionalidadFinder) para no inventar coincidencias.
+function EntradaDual({ ciudad, requestUrl, servicesUrl }: { ciudad: string; requestUrl: string; servicesUrl: string }) {
+  const [ciudadRapida, setCiudadRapida] = useState(ciudad || '');
+  const [perfilRapido, setPerfilRapido] = useState<string | null>(null);
+  const [necesidad, setNecesidad] = useState<'seguro' | 'servicio' | null>(null);
+
+  const ejeRapido = PERFILES.find((p) => p.v === perfilRapido)?.eje ?? null;
+  const qCiudad = ciudadRapida ? `&ciudad=${encodeURIComponent(ciudadRapida)}` : '';
+  const qPerfil = perfilRapido ? `&perfil=${perfilRapido}` : '';
+
+  return (
+    <div className="fam-card abierto" style={{ marginBottom: '1.5rem' }}>
+      <div className="fam-body" style={{ display: 'block' }}>
+        <div style={{ display: 'grid', gap: '1.25rem', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+          <div>
+            <strong style={{ display: 'block', marginBottom: '0.35rem' }}>¿aún no lo tienes claro?</strong>
+            <p style={{ margin: '0 0 0.75rem' }}>responde abajo a qué vienes y te armamos tu ruta paso a paso.</p>
+            <a href="#elegir-perfil" className="btn-outline">empezar por el principio →</a>
+          </div>
+          <div>
+            <strong style={{ display: 'block', marginBottom: '0.35rem' }}>¿ya sabes qué necesitas? vamos directo</strong>
+            <div className="fam-items" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.6rem' }}>
+              <input
+                type="text"
+                value={ciudadRapida}
+                onChange={(e) => setCiudadRapida(e.target.value)}
+                placeholder="tu ciudad (o dónde vas a estar)"
+                style={{ padding: '0.5rem 0.75rem', border: '1px solid #ccc', borderRadius: '8px', width: '100%', maxWidth: '280px' }}
+              />
+              <div className="fam-items">
+                {PERFILES.map((p) => (
+                  <button key={p.v} type="button" className="item-chip" onClick={() => setPerfilRapido(p.v)} style={{ cursor: 'pointer', fontWeight: perfilRapido === p.v ? 600 : 400 }}>
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+              {ejeRapido && (
+                <div className="fam-items">
+                  <button type="button" className="item-chip" onClick={() => setNecesidad('seguro')} style={{ cursor: 'pointer', fontWeight: necesidad === 'seguro' ? 600 : 400 }}>
+                    {ejeRapido === 'estudios' ? 'mi seguro para el visado' : 'mi seguro de salud'}
+                  </button>
+                  <button type="button" className="item-chip" onClick={() => setNecesidad('servicio')} style={{ cursor: 'pointer', fontWeight: necesidad === 'servicio' ? 600 : 400 }}>
+                    otro trámite o servicio (gestoría, alojamiento, abogado...)
+                  </button>
+                </div>
+              )}
+              {necesidad === 'seguro' && (
+                <Link href={`${requestUrl}?desde=ruta-directo${qCiudad}${qPerfil}`} className="btn">
+                  hablar con un asesor de tu seguro →
+                </Link>
+              )}
+              {necesidad === 'servicio' && (
+                <Link href={`${servicesUrl}?desde=ruta-directo${qCiudad}${qPerfil}`} className="btn-outline">
+                  ver con quién te conectamos →
+                </Link>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// 02/12/2026 (Adol): bloque "esto es lo que tienes que saber antes de decidir",
+// mismo mecanismo visual que las 4 tarjetas de miratuzona.com, pero con lo que
+// es verdad de nuestro negocio (líneas rojas del Taller, sección 8) — no se
+// promete precio ni aceptación, no se media directamente, y no se vende piso.
+const ANTES_DE_DECIDIR: { titulo: string; texto: string }[] = [
+  { titulo: '¿seguro o visado?', texto: 'el consulado o tu renovación piden un seguro de salud vigente, sin copagos ni carencias. si no lo tienes así, te lo rechazan.' },
+  { titulo: 'no vendemos piso ni gestoría', texto: 'eso lo resuelve quien lo hace de verdad — abogado, gestoría, inmobiliaria u otro colaborador de la red. nosotros te conectamos con esa persona, no lo hacemos nosotros.' },
+  { titulo: '¿quién te atiende?', texto: 'COASEMED es tecnología y marketing: no media, no asesora ni compara. quien revisa tu seguro es un mediador inscrito en la DGSFP (ASISA o KUBEO), nunca COASEMED directamente.' },
+  { titulo: 'sin promesas de precio ni de aceptación', texto: 'tu expediente lo revisa un consultor antes de prometerte nada. aquí no se fija precio ni se garantiza cobertura sin verlo primero.' },
+];
+
+function AntesDeDecidir() {
+  return (
+    <div style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', margin: '0 0 1.5rem' }}>
+      {ANTES_DE_DECIDIR.map((a) => (
+        <div className="fam-card abierto" key={a.titulo}>
+          <div className="fam-body" style={{ display: 'block' }}>
+            <strong style={{ display: 'block', marginBottom: '0.35rem' }}>{a.titulo}</strong>
+            <p style={{ margin: 0 }}>{a.texto}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function RutaExplorer({ ciudad, requestUrl, servicesUrl }: { ciudad: string; requestUrl: string; servicesUrl: string }) {
   const [perfil, setPerfil] = useState<string>('estudiante');
   const [ubi, setUbi] = useState<'fuera' | 'dentro'>('fuera');
@@ -307,7 +402,10 @@ export default function RutaExplorer({ ciudad, requestUrl, servicesUrl }: { ciud
 
   return (
     <div id="itin-root">
-      <p className="perfil-label">¿a qué vienes?</p>
+      <EntradaDual ciudad={ciudad} requestUrl={requestUrl} servicesUrl={servicesUrl} />
+      <AntesDeDecidir />
+
+      <p className="perfil-label" id="elegir-perfil">¿a qué vienes?</p>
       <div className="toggle-group toggle-group-perfil">
         {PERFILES.map((p) => (
           <button key={p.v} type="button" className={perfil === p.v ? 'on' : ''} onClick={() => setPerfil(p.v)}>
