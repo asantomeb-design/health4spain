@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { getServicios } from '@/lib/services';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import SegurosCTA from '@/components/SegurosCTA';
 import { getDictionary } from '@/lib/dictionaries';
 import { ROUTES, type Locale } from '@/lib/routes';
 import { buildAlternates } from '@/lib/seo';
@@ -46,8 +47,23 @@ const BENEFICIOS_POR_SERVICIO: Record<string, string[]> = {
   ],
 };
 
-export default async function ServiciosPage() {
+// 02/12/2026 (Adol): no todos los servicios se resuelven igual en cualquier
+// ciudad. Transversal = se vende y se gestiona a distancia (un agente en
+// Murcia le vende a uno en Almería); local = necesita a alguien físicamente
+// en esa ciudad (enseñar un piso, por ejemplo). Solo lo local lleva el aviso
+// de "lo buscamos, si no hay te lo decimos" — lo transversal se muestra igual
+// en cualquier ciudad, sin matiz ni promesa de más.
+const COBERTURA_POR_SERVICIO: Record<string, 'transversal' | 'local'> = {
+  seguros: 'transversal',
+  abogados: 'transversal',
+  gestorias: 'transversal',
+  inmobiliarias: 'local',
+};
+
+export default async function ServiciosPage({ searchParams }: { searchParams: { ciudad?: string } }) {
   const servicios = await getServicios(LOCALE);
+  const ciudad = searchParams?.ciudad || '';
+  const qCiudad = ciudad ? `?ciudad=${encodeURIComponent(ciudad)}` : '';
 
   return (
     <div id="itin-root">
@@ -57,11 +73,13 @@ export default async function ServiciosPage() {
       <section className="hero">
         <div className="container">
           <div className="hero-copy">
-            <span className="eyebrow">servicios</span>
+            <span className="eyebrow">servicios{ciudad ? ` · ${ciudad}` : ''}</span>
             <h1>{t.servicesPage.title}</h1>
-            <p className="lead">{t.home.servicesSubtitle}</p>
+            <p className="lead">
+              {ciudad ? `el kit de servicios de siempre, para quien llega a ${ciudad}.` : t.home.servicesSubtitle}
+            </p>
             <div className="hero-ctas">
-              <Link href={`/${LOCALE}/${r.request}`} className="btn">{t.home.requestInfo}</Link>
+              <Link href={`/${LOCALE}/${r.request}${qCiudad}`} className="btn">{t.home.requestInfo}</Link>
             </div>
             <div className="stat-strip">
               <div className="stat">
@@ -91,8 +109,10 @@ export default async function ServiciosPage() {
         </div>
       </section>
 
-      {/* Lista de servicios — solo lo real de H4S hoy (seguros). Abogados/Inmobiliarias/
-          Gestorías viven en la Red de colaboradores de coasemed.com desde el 16/11. */}
+      {/* Lista de servicios — Seguros siempre primero (transversal, obligatorio,
+          negocio real) con su propio CTA de 3 caminos. Abogados/Gestorías son
+          transversales también: se muestran con la misma confianza en cualquier
+          ciudad. Inmobiliarias es la única que depende de colaborador local. */}
       <section className="section-alt">
         <div className="container">
           <Breadcrumbs items={[
@@ -102,19 +122,39 @@ export default async function ServiciosPage() {
           <div className="fam-grid" style={{ marginTop: '1.5rem' }}>
             {servicios.map((servicio, index) => {
               const beneficios = BENEFICIOS_POR_SERVICIO[servicio.slug] || [];
+              const cobertura = COBERTURA_POR_SERVICIO[servicio.slug] || 'transversal';
+              const esSeguros = servicio.slug === 'seguros';
+              const esLocal = cobertura === 'local';
               const numero = String(index + 1).padStart(2, '0');
+              const requestHref = `/${LOCALE}/${r.request}?servicio=${servicio.slug}${ciudad ? `&ciudad=${encodeURIComponent(ciudad)}` : ''}`;
 
               return (
-                <div className="fam-card abierto" key={servicio.slug}>
-                  <Link href={`/${LOCALE}/${r.request}?servicio=${servicio.slug}`} className="fam-head" style={{ textDecoration: 'none' }}>
-                    <span className="fam-ico" aria-hidden="true">{numero}</span>
-                    <span>
-                      <span className="fam-tt">{servicio.nombre_plural || servicio.nombre}</span>
-                      <span className="fam-sub">{servicio.descripcion_corta}</span>
-                    </span>
-                  </Link>
-                  {beneficios.length > 0 && (
-                    <div className="fam-body" style={{ display: 'block' }}>
+                <div className="fam-card abierto" key={servicio.slug} id={index === 1 ? 'resto-del-kit' : undefined}>
+                  {esSeguros ? (
+                    <div className="fam-head" style={{ cursor: 'default' }}>
+                      <span className="fam-ico" aria-hidden="true">{numero}</span>
+                      <span>
+                        <span className="fam-tt">{servicio.nombre_plural || servicio.nombre}</span>
+                        <span className="fam-sub">{servicio.descripcion_corta}</span>
+                      </span>
+                    </div>
+                  ) : (
+                    <Link href={requestHref} className="fam-head" style={{ textDecoration: 'none' }}>
+                      <span className="fam-ico" aria-hidden="true">{numero}</span>
+                      <span>
+                        <span className="fam-tt">{servicio.nombre_plural || servicio.nombre}</span>
+                        <span className="fam-sub">{servicio.descripcion_corta}</span>
+                      </span>
+                    </Link>
+                  )}
+                  <div className="fam-body" style={{ display: 'block' }}>
+                    {esLocal ? (
+                      <p className="fam-sub" style={{ marginTop: '0.5rem' }}>
+                        {ciudad
+                          ? `en ${ciudad} lo resolvemos con nuestra red de colaboradores — si no tenemos uno cerca, te lo decimos, sin vueltas.`
+                          : 'lo resolvemos con nuestra red de colaboradores en tu zona — si no tenemos uno cerca, te lo decimos, sin vueltas.'}
+                      </p>
+                    ) : beneficios.length > 0 ? (
                       <div className="fam-items">
                         {beneficios.map((beneficio, idx) => (
                           <span className="item-chip" key={idx} style={{ cursor: 'default' }}>
@@ -123,8 +163,9 @@ export default async function ServiciosPage() {
                           </span>
                         ))}
                       </div>
-                    </div>
-                  )}
+                    ) : null}
+                    {esSeguros && <SegurosCTA requestUrl={requestHref} ciudad={ciudad} />}
+                  </div>
                 </div>
               );
             })}
@@ -139,7 +180,7 @@ export default async function ServiciosPage() {
           <p className="lead" style={{ color: 'rgba(255,255,255,0.8)', margin: '0 auto 1.5rem' }}>
             {t.servicesPage.dontKnowDesc}
           </p>
-          <Link href={`/${LOCALE}/${r.request}`} className="btn-outline-white">{t.home.requestInfoNow}</Link>
+          <Link href={`/${LOCALE}/${r.request}${qCiudad}`} className="btn-outline-white">{t.home.requestInfoNow}</Link>
         </div>
       </section>
     </div>

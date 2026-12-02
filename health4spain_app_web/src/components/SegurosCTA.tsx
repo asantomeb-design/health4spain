@@ -1,0 +1,47 @@
+'use client';
+
+// 02/12/2026 (Adol): Seguros es lo único obligatorio y transversal (se vende
+// desde cualquier sitio — un agente en Murcia le vende a uno en Almería) y lo
+// único que es negocio real garantizado (ASISA, código de Claudia). Por eso
+// va siempre primero en Servicios y con 3 caminos, no un único botón:
+// hablar con un agente ahora, guardarlo para más tarde (sin dato de cliente,
+// solo interés — no hay backend aquí, ver regla 2 del Taller), o seguir
+// mirando el resto del kit antes de decidir.
+import { useState } from 'react';
+import Link from 'next/link';
+
+interface SegurosCTAProps {
+  requestUrl: string;
+  ciudad: string;
+}
+
+export default function SegurosCTA({ requestUrl, ciudad }: SegurosCTAProps) {
+  const [guardado, setGuardado] = useState(false);
+
+  function guardarInteres() {
+    try {
+      const raw = localStorage.getItem('h4s_interes_seguro');
+      const lista = raw ? JSON.parse(raw) : [];
+      lista.push({ ciudad: ciudad || null, ts: Date.now() });
+      localStorage.setItem('h4s_interes_seguro', JSON.stringify(lista.slice(-5)));
+    } catch {
+      // localStorage puede fallar (modo privado, cuota) — no es crítico, seguimos sin romper la página
+    }
+    setGuardado(true);
+  }
+
+  return (
+    <div className="fam-cta-group" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '1rem' }}>
+      <Link href={requestUrl} className="btn">hablar con un agente ahora</Link>
+      {guardado ? (
+        <span className="item-chip" style={{ cursor: 'default' }}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l4 4L19 7" /></svg>
+          guardado — te contactamos para seguirlo
+        </span>
+      ) : (
+        <button type="button" onClick={guardarInteres} className="btn-outline">guardarlo para más tarde</button>
+      )}
+      <a href="#resto-del-kit" className="btn-outline">seguir mirando el resto</a>
+    </div>
+  );
+}

@@ -7,6 +7,7 @@ export const ROUTES: Record<Locale, Record<string, string>> = {
     home: '',
     destinations: 'destinos',
     services: 'servicios',
+    route: 'ruta',
     about: 'sobre-nosotros',
     contact: 'contacto',
     request: 'solicitar',

@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { getCiudades } from '@/lib/ciudades';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import DestinosDropdown from '@/components/DestinosDropdown';
+import ZonaMapPicker from '@/components/ZonaMapPicker';
 import { getDictionary } from '@/lib/dictionaries';
 import { ROUTES, type Locale } from '@/lib/routes';
 import { buildAlternates } from '@/lib/seo';
@@ -81,19 +82,30 @@ export default async function DestinosPage() {
         </div>
       </section>
 
-      {/* Destinos por Región/Provincia — sin el dato de % población, ya no vende nada aquí */}
+      {/* Tu zona — el mapa real del itinerario (mismo componente, mismas ciudades).
+          Elegir aquí lleva a /es/ruta?ciudad=... — primer paso del embudo. */}
       <section className="section-alt">
         <div className="container">
           <Breadcrumbs items={[
             { label: t.common.breadcrumbHome, href: `/${LOCALE}` },
             { label: t.destinations.title }
           ]} />
+          <h2 style={{ margin: '1.5rem 0 1rem' }}>¿a qué zona vienes?</h2>
+          <ZonaMapPicker />
+        </div>
+      </section>
+
+      {/* Todas las ciudades con red de colaboradores — se mantiene indexable por SEO.
+          Cada ciudad entra también en la ruta, no directo al formulario. */}
+      <section className="section">
+        <div className="container">
+          <h2 style={{ marginBottom: '1.25rem' }}>o elige tu ciudad directamente</h2>
           <DestinosDropdown
             regiones={regiones}
-            requestUrl={`/${LOCALE}/${r.request}`}
+            requestUrl={`/${LOCALE}/${ROUTES[LOCALE].route ?? 'ruta'}`}
             selectPlaceholder={t.destinations.selectPlaceholder}
             foreignPopLabel={t.destinations.foreignPop}
-            requestLabel={t.home.request}
+            requestLabel="Ver mi ruta"
           />
           <p className="aviso-bloqueo" style={{ marginTop: '2.5rem', textAlign: 'center' }}>
             {t.destinations.cantFindCity}{' '}
