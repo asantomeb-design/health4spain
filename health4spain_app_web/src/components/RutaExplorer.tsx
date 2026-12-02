@@ -42,9 +42,115 @@ const RUTAS: Record<string, Parada[]> = {
 const PERFILES: { v: string; eje: 'estudios' | 'residencia'; label: string }[] = [
   { v: 'estudiante', eje: 'estudios', label: 'a estudiar' },
   { v: 'trabajador', eje: 'residencia', label: 'a trabajar' },
+  { v: 'reagrupacion', eje: 'residencia', label: 'a reagruparme con mi familia' },
   { v: 'jubilado', eje: 'residencia', label: 'a jubilarme' },
   { v: 'empresario', eje: 'residencia', label: 'a montar un negocio' },
 ];
+
+// 02/12/2026 (Adol): "trabajo" también se resuelve por sector — pon tu sector
+// y te decimos en qué ciudades del catálogo pesa de verdad, no en todas por
+// igual. Solo sectores con fuente real verificada (prensa económica, Consejo
+// Regulador, ayuntamiento) para una ciudad ya catalogada — nada de inventar
+// un polo industrial que no está confirmado.
+const SECTORES: { id: string; label: string; ciudades: string[]; fuente: string }[] = [
+  { id: 'naval_industria', label: 'naval / industria pesada / energía', ciudades: ['Cartagena'], fuente: 'Navantia (astillero), refinería de Repsol y el polo petroquímico del Valle de Escombreras, en Cartagena' },
+  { id: 'calzado', label: 'calzado', ciudades: ['Elche'], fuente: 'Elche, "capital del calzado" — el principal sector exportador de la provincia de Alicante' },
+  { id: 'mueble', label: 'mueble', ciudades: ['Yecla'], fuente: 'Yecla — Feria del Mueble, la más antigua de España en este sector' },
+  { id: 'vino', label: 'vino / agroalimentario', ciudades: ['Jumilla', 'Yecla'], fuente: 'D.O.P. Jumilla y D.O.P. Yecla' },
+];
+
+function SectorFinder({ ciudad }: { ciudad: string }) {
+  const [sel, setSel] = useState<string | null>(null);
+  const [otro, setOtro] = useState(false);
+  const sector = SECTORES.find((s) => s.id === sel) ?? null;
+
+  return (
+    <div className="fam-card abierto" style={{ marginBottom: '1.5rem' }}>
+      <div className="fam-body" style={{ display: 'block' }}>
+        <div className="fam-items" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
+          <strong style={{ display: 'block', marginBottom: '0.5rem' }}>¿en qué sector trabajas? no todas las ciudades pesan igual</strong>
+          <div className="fam-items">
+            {SECTORES.map((s) => (
+              <button key={s.id} type="button" className="item-chip" onClick={() => { setSel(s.id); setOtro(false); }} style={{ cursor: 'pointer', fontWeight: sel === s.id ? 600 : 400 }}>
+                {s.label}
+              </button>
+            ))}
+            <button type="button" className="item-chip" onClick={() => { setOtro(true); setSel(null); }} style={{ cursor: 'pointer' }}>
+              otro sector
+            </button>
+          </div>
+          {sector && (
+            <p style={{ margin: '0.75rem 0 0' }}>
+              {sector.ciudades.includes(ciudad) ? (
+                <span>vas bien, {ciudad} tiene peso real en ese sector. </span>
+              ) : (
+                <span>ese sector pesa de verdad en {sector.ciudades.join(' y ')}, no igual en el resto. </span>
+              )}
+              {sector.ciudades.filter((c) => c !== ciudad).map((c, i) => (
+                <span key={c}>
+                  {i > 0 ? ' · ' : ''}
+                  <Link href={`/es/ruta?ciudad=${encodeURIComponent(c)}&perfil=trabajador`}>ver mi ruta en {c} →</Link>
+                </span>
+              ))}
+            </p>
+          )}
+          {otro && (
+            <p style={{ margin: '0.75rem 0 0' }}>
+              de ese sector todavía no tenemos el dato por ciudad confirmado — no te lo inventamos. cuéntanoslo y lo revisamos contigo antes de decirte dónde pesa de verdad.
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// 02/12/2026 (Adol): si el cliente da su país de origen, indicar asociaciones
+// culturales o cuánta población de su misma nacionalidad hay en la zona.
+// Lo único que tenemos confirmado hoy es el dato OPI de nacionalidades del
+// visado de ESTUDIOS a nivel nacional (06/07/2026) — no por ciudad, y sin
+// asociaciones verificadas todavía. Se muestra tal cual, sin inventar ni el
+// desglose por ciudad ni nombres de asociaciones.
+const NACIONALIDADES_OPI: Record<string, string> = {
+  colombia: '14.784 autorizaciones de estancia por estudios en 2025 en toda España — la nacionalidad más numerosa de ese visado',
+  peru: '10.270 autorizaciones de estancia por estudios en 2025 en toda España',
+  marruecos: '8.885 autorizaciones de estancia por estudios en 2025 en toda España',
+  'estados unidos': '7.986 autorizaciones de estancia por estudios en 2025 en toda España',
+  china: '7.771 autorizaciones de estancia por estudios en 2025 en toda España',
+};
+
+function NacionalidadFinder() {
+  const [pais, setPais] = useState('');
+  const key = pais.trim().toLowerCase();
+  const dato = NACIONALIDADES_OPI[key];
+
+  return (
+    <div className="fam-card abierto" style={{ marginBottom: '1.5rem' }}>
+      <div className="fam-body" style={{ display: 'block' }}>
+        <div className="fam-items" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
+          <strong style={{ display: 'block', marginBottom: '0.5rem' }}>¿de qué país vienes?</strong>
+          <input
+            type="text"
+            value={pais}
+            onChange={(e) => setPais(e.target.value)}
+            placeholder="ej. Colombia"
+            style={{ padding: '0.5rem 0.75rem', border: '1px solid #ccc', borderRadius: '8px', minWidth: '220px' }}
+          />
+          {key && dato && (
+            <p style={{ margin: '0.75rem 0 0' }}>
+              dato real que tenemos (OPI, a nivel nacional, solo visado de estudios): {dato}. por ciudad y asociaciones culturales de {pais.trim()} en tu zona todavía no tenemos el dato confirmado — se lo pedimos a un asesor en vez de suponerlo.
+            </p>
+          )}
+          {key && !dato && (
+            <p style={{ margin: '0.75rem 0 0' }}>
+              de {pais.trim()} todavía no tenemos un dato confirmado (ni de población ni de asociaciones) — no te lo inventamos. coméntaselo a tu asesor y lo buscamos contigo.
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 // 02/12/2026 (Adol): "a qué vienes" no para en estudios/residencia — dentro de
 // estudios, la carrera concreta decide la ciudad (ej. ingeniería agrónoma está
@@ -219,6 +325,8 @@ export default function RutaExplorer({ ciudad, requestUrl, servicesUrl }: { ciud
 
       {eje === 'estudios' && <CarreraFinder ciudad={ciudad} requestUrl={requestUrl} />}
       {eje === 'residencia' && <ZonaFinder ciudad={ciudad} perfil={perfil} />}
+      {perfil === 'trabajador' && <SectorFinder ciudad={ciudad} />}
+      <NacionalidadFinder />
 
       <div className="ruta-header">
         <div className="ruta-path">
