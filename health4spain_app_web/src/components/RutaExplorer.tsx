@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 
 // Contenido real de "tu ruta, parada a parada", portado 1:1 desde el itinerario
@@ -296,6 +296,128 @@ function CarreraFinder({ ciudad, requestUrl }: { ciudad: string; requestUrl: str
   );
 }
 
+// 02/12/2026 (Adol): "carpeta" migrada de inicio (public/itinerario/app.js) a
+// React — reutiliza 1:1 las clases ya existentes en public/itinerario/styles.css
+// (carpeta-box, carpeta-list, carpeta-citas...), cero CSS nuevo. Vive solo en
+// este navegador (localStorage), clave propia 'h4s_carpeta_ruta' — distinta de
+// la 'h4s_ruta' de inicio, porque esa guarda otra forma de datos (pasoActual,
+// crucesSeguro...) y mezclarlas sería inventar una migración que no hemos
+// hecho. Lo que SÍ queda fuera por ahora (no inventamos la conexión): los
+// bloques "tu seguro" / "servicios sueltos del kit" del kit de servicios —
+// ese kit vive hoy en /es/servicios, sin wiring a esta carpeta todavía.
+type CarpetaData = {
+  nombre: string;
+  marcados: Record<string, Record<number, boolean>>;
+  citas: { fecha: string; texto: string }[];
+};
+
+const CARPETA_KEY = 'h4s_carpeta_ruta';
+const CARPETA_VACIA: CarpetaData = { nombre: '', marcados: {}, citas: [] };
+
+function Carpeta({ clave, paradasTitulos }: { clave: string; paradasTitulos: string[] }) {
+  const [data, setData] = useState<CarpetaData>(CARPETA_VACIA);
+  const [fecha, setFecha] = useState('');
+  const [texto, setTexto] = useState('');
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(CARPETA_KEY);
+      if (raw) setData({ ...CARPETA_VACIA, ...JSON.parse(raw) });
+    } catch {
+      // localStorage puede fallar (modo privado, cuota) — la carpeta sigue
+      // funcionando en memoria para esta visita, solo no se guarda.
+    }
+  }, []);
+
+  function guardar(next: CarpetaData) {
+    setData(next);
+    try {
+      window.localStorage.setItem(CARPETA_KEY, JSON.stringify(next));
+    } catch {
+      // igual que arriba: si no se puede guardar, no se rompe la página.
+    }
+  }
+
+  const marcadosClave = data.marcados[clave] ?? {};
+  const hechos = paradasTitulos.filter((_, i) => marcadosClave[i]).length;
+  const pct = paradasTitulos.length ? Math.round((hechos / paradasTitulos.length) * 100) : 0;
+
+  function toggleParada(i: number) {
+    const marcados = { ...data.marcados, [clave]: { ...marcadosClave, [i]: !marcadosClave[i] } };
+    guardar({ ...data, marcados });
+  }
+
+  function anadirCita() {
+    if (!texto.trim()) return;
+    guardar({ ...data, citas: [...data.citas, { fecha, texto: texto.trim() }] });
+    setFecha('');
+    setTexto('');
+  }
+
+  function quitarCita(i: number) {
+    guardar({ ...data, citas: data.citas.filter((_, j) => j !== i) });
+  }
+
+  function vaciar() {
+    guardar({ ...data, marcados: {}, citas: [] });
+  }
+
+  return (
+    <div className="carpeta-box" id="carpetaBox" style={{ marginBottom: '1.5rem' }}>
+      <div className="carpeta-head">
+        <svg className="carpeta-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7z" />
+        </svg>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="carpeta-tt">{data.nombre ? `la carpeta de ${data.nombre}` : 'tu carpeta'}</div>
+          <input
+            type="text"
+            className="carpeta-nombre-input"
+            value={data.nombre}
+            onChange={(e) => guardar({ ...data, nombre: e.target.value })}
+            placeholder="ponle tu nombre (opcional) — solo para ti, no se envía a ningún sitio"
+            maxLength={40}
+          />
+          <div className="carpeta-sub">se guarda solo en este navegador — no la vemos ni la guardamos nosotros. en otro dispositivo verás una carpeta vacía.</div>
+        </div>
+        <button type="button" className="carpeta-clear" onClick={vaciar}>vaciar</button>
+      </div>
+
+      <div className="carpeta-progress"><div className="carpeta-progress-fill" style={{ width: `${pct}%` }} /></div>
+      <div className="carpeta-count">{hechos} de {paradasTitulos.length} marcados como hechos</div>
+
+      <div className="carpeta-list">
+        {paradasTitulos.map((titulo, i) => (
+          <div className={`carpeta-item${marcadosClave[i] ? ' marcado' : ''}`} key={titulo}>
+            <input type="checkbox" id={`carpeta-cb-${clave}-${i}`} checked={!!marcadosClave[i]} onChange={() => toggleParada(i)} />
+            <label htmlFor={`carpeta-cb-${clave}-${i}`}>{titulo}</label>
+            <a className="carpeta-ver" href={`#p-${clave}-${i}`}>ver</a>
+          </div>
+        ))}
+      </div>
+
+      <div className="carpeta-citas">
+        <div className="carpeta-citas-tt">mis citas</div>
+        <div className="carpeta-citas-list">
+          {data.citas.length === 0 && <p className="carpeta-citas-vacio">sin citas guardadas. añade la de extranjería, la del banco o la del agente para no perderla de vista.</p>}
+          {data.citas.map((c, i) => (
+            <div className="carpeta-cita" key={`${c.fecha}-${c.texto}-${i}`}>
+              <span className="fecha">{c.fecha || 'sin fecha'}</span>
+              <span className="texto">{c.texto}</span>
+              <button type="button" className="quitar" aria-label="quitar" onClick={() => quitarCita(i)}>×</button>
+            </div>
+          ))}
+        </div>
+        <div className="carpeta-citas-add">
+          <input type="date" value={fecha} onChange={(e) => setFecha(e.target.value)} />
+          <input type="text" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="ej. cita de extranjería en Murcia" maxLength={60} />
+          <button type="button" onClick={anadirCita}>añadir</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // 02/12/2026 (Adol): mismo patrón de entrada de dos caminos que miratuzona.com
 // ("¿aún no sabes dónde vivir?" vs "¿ya tienes un piso en mente?"), pero con
 // lo que vendemos de verdad: seguro (ASISA/KUBEO vía un mediador inscrito) o
@@ -396,7 +518,8 @@ export default function RutaExplorer({ ciudad, requestUrl, servicesUrl }: { ciud
   const [ubi, setUbi] = useState<'fuera' | 'dentro'>('fuera');
 
   const eje = PERFILES.find((p) => p.v === perfil)?.eje ?? 'estudios';
-  const paradas = useMemo(() => RUTAS[`${ubi}-${eje}`] ?? [], [ubi, eje]);
+  const clave = `${ubi}-${eje}`;
+  const paradas = useMemo(() => RUTAS[clave] ?? [], [clave]);
   const qCiudad = ciudad ? `&ciudad=${encodeURIComponent(ciudad)}` : '';
   const qPerfil = `&perfil=${perfil}`;
 
@@ -432,9 +555,11 @@ export default function RutaExplorer({ ciudad, requestUrl, servicesUrl }: { ciud
         </div>
       </div>
 
+      <Carpeta clave={clave} paradasTitulos={paradas.map(([titulo]) => titulo)} />
+
       <div className="ruta" style={{ marginTop: '1.5rem' }}>
         {paradas.map(([titulo, texto, extra], i) => (
-          <div className="parada activa" key={titulo} style={{ display: 'grid' }}>
+          <div className="parada activa" key={titulo} id={`p-${clave}-${i}`} style={{ display: 'grid' }}>
             <div className="parada-num">{i + 1}</div>
             <div>
               <h3>{titulo}</h3>
