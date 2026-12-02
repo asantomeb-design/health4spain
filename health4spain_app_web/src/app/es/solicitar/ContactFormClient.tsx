@@ -333,6 +333,9 @@ export default function ContactFormClient({ ciudades, locale = 'es' }: ContactFo
   useEffect(() => {
     let servicio = searchParams.get('servicio') || '';
     let ciudad = searchParams.get('ciudad') || '';
+    // 02/12/2026 (Adol): "mi caso es otro" en /es/ruta manda el texto libre
+    // (escrito o dictado) aquí, precargado en el campo mensaje ya existente.
+    const mensaje = searchParams.get('mensaje') || '';
     const utm_source = searchParams.get('utm_source') || '';
     const utm_medium = searchParams.get('utm_medium') || '';
     const utm_campaign = searchParams.get('utm_campaign') || '';
@@ -352,6 +355,7 @@ export default function ContactFormClient({ ciudades, locale = 'es' }: ContactFo
       ...prev,
       servicios: servicio ? [servicio] : prev.servicios,
       ciudad_interes: ciudad || prev.ciudad_interes,
+      mensaje: mensaje || prev.mensaje,
       utm_source,
       utm_medium,
       utm_campaign,

@@ -513,6 +513,83 @@ function AntesDeDecidir() {
   );
 }
 
+// 02/12/2026 (Adol): "mi caso es otro" migrado de inicio (app.js) — texto
+// libre + dictado nativo (Web Speech API, es-ES) cuando el navegador lo
+// soporta; si no, el micro se deshabilita y se dice por qué, igual que en el
+// original. En vez de abrir un modal propio (eso vivía en el lead-flow de
+// inicio, ya sustituido por /es/solicitar), el texto viaja como ?mensaje= al
+// formulario real de 4 pasos — ahí se precarga en el campo "mensaje" que ya
+// existe (ver ContactFormClient.tsx).
+function CasoOtro({ ciudad, requestUrl }: { ciudad: string; requestUrl: string }) {
+  const [texto, setTexto] = useState('');
+  const [escuchando, setEscuchando] = useState(false);
+  const [dictadoDisponible, setDictadoDisponible] = useState(true);
+
+  useEffect(() => {
+    const Reconocedor = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    setDictadoDisponible(!!Reconocedor);
+  }, []);
+
+  function dictar() {
+    const Reconocedor = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!Reconocedor) return;
+    const rec = new Reconocedor();
+    rec.lang = 'es-ES';
+    rec.interimResults = false;
+    rec.onresult = (ev: any) => {
+      const dicho = ev.results[0][0].transcript;
+      setTexto((prev) => (prev ? `${prev} ${dicho}` : dicho));
+    };
+    rec.onend = () => setEscuchando(false);
+    setEscuchando(true);
+    try {
+      rec.start();
+    } catch {
+      setEscuchando(false);
+    }
+  }
+
+  const qCiudad = ciudad ? `&ciudad=${encodeURIComponent(ciudad)}` : '';
+  const href = `${requestUrl}?desde=ruta-otro${qCiudad}&mensaje=${encodeURIComponent(texto.trim())}`;
+
+  return (
+    <div className="fam-card abierto" style={{ marginTop: '1.5rem' }}>
+      <div className="fam-body" style={{ display: 'block' }}>
+        <strong style={{ display: 'block', marginBottom: '0.35rem' }}>cuéntanos tu caso</strong>
+        <p style={{ margin: '0 0 0.75rem' }}>escríbelo o dilo en voz alta — lo leemos antes de llamarte, nadie decide nada sin verlo primero.</p>
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
+          <textarea
+            value={texto}
+            onChange={(e) => setTexto(e.target.value)}
+            placeholder="ej. vengo de México con visado de estudiante pero mi pareja se queda fuera, ¿qué hago con su seguro?"
+            rows={3}
+            style={{ flex: 1, padding: '0.6rem 0.75rem', border: '1px solid #ccc', borderRadius: '8px', fontFamily: 'inherit', fontSize: 'inherit', resize: 'vertical' }}
+          />
+          <button
+            type="button"
+            onClick={dictar}
+            disabled={!dictadoDisponible}
+            aria-label="dictar"
+            title={dictadoDisponible ? 'dictar' : 'dictado no disponible en este navegador, escribe tu caso'}
+            style={{ minWidth: 44, minHeight: 44, borderRadius: '50%', border: '1px solid #ccc', background: escuchando ? '#fde7e7' : '#fff', cursor: dictadoDisponible ? 'pointer' : 'not-allowed', fontSize: '1.1rem', flex: 'none' }}
+          >
+            🎤
+          </button>
+        </div>
+        {texto.trim() ? (
+          <Link href={href} className="btn" style={{ marginTop: '0.75rem', display: 'inline-block' }}>
+            enviar y que te llamemos →
+          </Link>
+        ) : (
+          <button type="button" className="btn" disabled style={{ marginTop: '0.75rem', opacity: 0.5, cursor: 'not-allowed' }}>
+            enviar y que te llamemos →
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function RutaExplorer({ ciudad, requestUrl, servicesUrl }: { ciudad: string; requestUrl: string; servicesUrl: string }) {
   const [perfil, setPerfil] = useState<string>('estudiante');
   const [ubi, setUbi] = useState<'fuera' | 'dentro'>('fuera');
@@ -535,57 +612,66 @@ export default function RutaExplorer({ ciudad, requestUrl, servicesUrl }: { ciud
             <span>{p.label}</span>
           </button>
         ))}
+        <button type="button" className={perfil === 'otro' ? 'on' : ''} onClick={() => setPerfil('otro')}>
+          <span>mi caso es otro</span>
+        </button>
       </div>
 
-      <div className="toggle-row" style={{ margin: '1.25rem 0' }}>
-        <div className="toggle-group">
-          <button type="button" className={ubi === 'fuera' ? 'on' : ''} onClick={() => setUbi('fuera')}>vienes desde fuera</button>
-          <button type="button" className={ubi === 'dentro' ? 'on' : ''} onClick={() => setUbi('dentro')}>ya estás en España</button>
-        </div>
-      </div>
-
-      {eje === 'estudios' && <CarreraFinder ciudad={ciudad} requestUrl={requestUrl} />}
-      {eje === 'residencia' && <ZonaFinder ciudad={ciudad} perfil={perfil} />}
-      {perfil === 'trabajador' && <SectorFinder ciudad={ciudad} />}
-      <NacionalidadFinder />
-
-      <div className="ruta-header">
-        <div className="ruta-path">
-          tu ruta{ciudad ? ` hacia ${ciudad}` : ''}: {ubi === 'fuera' ? 'fuera de España' : 'ya en España'} → {eje === 'estudios' ? 'estudios' : 'residencia'}
-        </div>
-      </div>
-
-      <Carpeta clave={clave} paradasTitulos={paradas.map(([titulo]) => titulo)} />
-
-      <div className="ruta" style={{ marginTop: '1.5rem' }}>
-        {paradas.map(([titulo, texto, extra], i) => (
-          <div className="parada activa" key={titulo} id={`p-${clave}-${i}`} style={{ display: 'grid' }}>
-            <div className="parada-num">{i + 1}</div>
-            <div>
-              <h3>{titulo}</h3>
-              <p>{texto}</p>
-              {extra && (
-                <div className="fam-card abierto" style={{ marginTop: '0.75rem' }}>
-                  <div className="fam-body" style={{ display: 'block' }}>
-                    <div className="fam-items" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
-                      <span className="eyebrow">{extra.tag}</span>
-                      <strong style={{ display: 'block', margin: '0.35rem 0' }}>{extra.titulo}</strong>
-                      <p style={{ margin: '0 0 0.75rem' }}>{extra.texto}</p>
-                      {extra.cta === 'ver el kit' ? (
-                        <Link href={`${servicesUrl}?desde=ruta${qCiudad}${qPerfil}`} className="btn">{extra.cta} →</Link>
-                      ) : extra.cta === 'ver el blog' ? (
-                        <Link href="/es/blog" className="btn-outline">{extra.cta} →</Link>
-                      ) : (
-                        <Link href={`${requestUrl}?desde=ruta${qCiudad}${qPerfil}`} className="btn">{extra.cta} →</Link>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )}
+      {perfil === 'otro' ? (
+        <CasoOtro ciudad={ciudad} requestUrl={requestUrl} />
+      ) : (
+        <>
+          <div className="toggle-row" style={{ margin: '1.25rem 0' }}>
+            <div className="toggle-group">
+              <button type="button" className={ubi === 'fuera' ? 'on' : ''} onClick={() => setUbi('fuera')}>vienes desde fuera</button>
+              <button type="button" className={ubi === 'dentro' ? 'on' : ''} onClick={() => setUbi('dentro')}>ya estás en España</button>
             </div>
           </div>
-        ))}
-      </div>
+
+          {eje === 'estudios' && <CarreraFinder ciudad={ciudad} requestUrl={requestUrl} />}
+          {eje === 'residencia' && <ZonaFinder ciudad={ciudad} perfil={perfil} />}
+          {perfil === 'trabajador' && <SectorFinder ciudad={ciudad} />}
+          <NacionalidadFinder />
+
+          <div className="ruta-header">
+            <div className="ruta-path">
+              tu ruta{ciudad ? ` hacia ${ciudad}` : ''}: {ubi === 'fuera' ? 'fuera de España' : 'ya en España'} → {eje === 'estudios' ? 'estudios' : 'residencia'}
+            </div>
+          </div>
+
+          <Carpeta clave={clave} paradasTitulos={paradas.map(([titulo]) => titulo)} />
+
+          <div className="ruta" style={{ marginTop: '1.5rem' }}>
+            {paradas.map(([titulo, texto, extra], i) => (
+              <div className="parada activa" key={titulo} id={`p-${clave}-${i}`} style={{ display: 'grid' }}>
+                <div className="parada-num">{i + 1}</div>
+                <div>
+                  <h3>{titulo}</h3>
+                  <p>{texto}</p>
+                  {extra && (
+                    <div className="fam-card abierto" style={{ marginTop: '0.75rem' }}>
+                      <div className="fam-body" style={{ display: 'block' }}>
+                        <div className="fam-items" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
+                          <span className="eyebrow">{extra.tag}</span>
+                          <strong style={{ display: 'block', margin: '0.35rem 0' }}>{extra.titulo}</strong>
+                          <p style={{ margin: '0 0 0.75rem' }}>{extra.texto}</p>
+                          {extra.cta === 'ver el kit' ? (
+                            <Link href={`${servicesUrl}?desde=ruta${qCiudad}${qPerfil}`} className="btn">{extra.cta} →</Link>
+                          ) : extra.cta === 'ver el blog' ? (
+                            <Link href="/es/blog" className="btn-outline">{extra.cta} →</Link>
+                          ) : (
+                            <Link href={`${requestUrl}?desde=ruta${qCiudad}${qPerfil}`} className="btn">{extra.cta} →</Link>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }
