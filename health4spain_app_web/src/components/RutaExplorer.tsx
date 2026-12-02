@@ -121,7 +121,9 @@ function ZonaFinder({ ciudad, perfil }: { ciudad: string; perfil: string }) {
           <div className="fam-items" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
             <strong style={{ display: 'block', marginBottom: '0.5rem' }}>dentro de Murcia, la zona también importa</strong>
             <p style={{ margin: 0 }}>
-              si tu trabajo o tu universidad está en la UCAM (Guadalupe, a unos 5 km del centro) o en el campus de Espinardo de la Universidad de Murcia, vivir en esa zona o en los pueblos de alrededor acorta el trayecto — el precio exacto del alquiler cambia mes a mes, así que para eso te recomendamos mirar un portal como Idealista o Fotocasa el día que busques piso, no una cifra que te demos aquí de memoria.
+              si tu trabajo o tu universidad está en la UCAM (Guadalupe, a unos 5 km del centro) o en el campus de Espinardo de la Universidad de Murcia, vivir en esa zona o en los pueblos de alrededor acorta el trayecto — el precio exacto del alquiler cambia mes a mes, así que para eso no te damos aquí una cifra de memoria: mira{' '}
+              <a href="https://www.miratuzona.com/" target="_blank" rel="noopener noreferrer">cómo es cada zona en miratuzona.com →</a>
+              {' '}(precios, servicios, colegios, seguridad) con los datos del día en que decidas.
             </p>
           </div>
         </div>
