@@ -19,19 +19,65 @@ const PINES = [
   { ciudad: 'Santa Cruz de Tenerife', x: 135, y: 430, r: 5 },
 ];
 
-// Fotos reales por ciudad, portadas 1:1 del itinerario (public/itinerario/zona-*.jpg,
-// mismo fichero, mismo zoom lento vía CSS .zona-foto-img / @keyframes itinZonaZoom en
-// public/itinerario/styles.css). Solo las 9 ciudades que ya tienen foto subida.
+// Fotos reales por ciudad, recortadas 16:10 y servidas en .webp (900px, ~50-170KB
+// cada una — solo se carga la de la ciudad elegida, nunca las 9 de golpe). Criterio
+// de foto fijado el 02/12/2026 (Adol): nada de monumento-postal (Cibeles, catedral,
+// Calatrava...); gente de espaldas o a distancia, nunca primeros planos de caras;
+// que se vea parte de la ciudad real y gente paseándola/viviéndola — zoom o foto
+// algo comprimida también vale. alt y leyenda (ZONA_LEYENDAS) llevan la entidad
+// geográfica para SEO/GEO (sección 7 del Taller).
 const FOTOS: Record<string, string> = {
-  'Madrid': '/itinerario/zona-madrid.jpg',
-  'Barcelona': '/itinerario/zona-barcelona.jpg',
-  'Valencia': '/itinerario/zona-valencia.jpg',
-  'Alicante': '/itinerario/zona-alicante.jpg',
-  'Murcia': '/itinerario/zona-murcia.jpg',
-  'Málaga': '/itinerario/zona-malaga.jpg',
-  'Palma de Mallorca': '/itinerario/zona-palma.jpg',
-  'Las Palmas de Gran Canaria': '/itinerario/zona-laspalmas.jpg',
-  'Santa Cruz de Tenerife': '/itinerario/zona-tenerife.jpg',
+  'Madrid': '/itinerario/zona-madrid.webp',
+  'Barcelona': '/itinerario/zona-barcelona.webp',
+  'Valencia': '/itinerario/zona-valencia.webp',
+  'Alicante': '/itinerario/zona-alicante.webp',
+  'Murcia': '/itinerario/zona-murcia.webp',
+  'Málaga': '/itinerario/zona-malaga.webp',
+  'Palma de Mallorca': '/itinerario/zona-palma.webp',
+  'Las Palmas de Gran Canaria': '/itinerario/zona-laspalmas.webp',
+  'Santa Cruz de Tenerife': '/itinerario/zona-tenerife.webp',
+};
+
+// Leyenda corta y geolocalizada bajo cada foto (SEO/GEO) + alt descriptivo de la
+// escena real (nunca el nombre del banco de imágenes). Sin cifras ni superlativos
+// (regla 10.10 del Taller): solo la ciudad, su comunidad y un rasgo de vida real.
+const ZONA_LEYENDAS: Record<string, { alt: string; leyenda: string }> = {
+  'Madrid': {
+    alt: 'Familia paseando bajo los árboles del parque de El Retiro, en Madrid',
+    leyenda: 'Madrid — paseos en el Retiro, vida de capital para profesionales y familias',
+  },
+  'Barcelona': {
+    alt: 'Gente caminando por La Rambla arbolada de Barcelona',
+    leyenda: 'Barcelona — Rambla y vida mediterránea para estudiantes y profesionales',
+  },
+  'Valencia': {
+    alt: 'Dos personas con maletas de camino a su nuevo barrio en Valencia',
+    leyenda: 'Valencia — barrios con encanto, llegada tranquila para quien se instala',
+  },
+  'Alicante': {
+    alt: 'Persona corriendo junto a una fachada de colores en Alicante',
+    leyenda: 'Alicante — luz, deporte y comunidad internacional en la costa',
+  },
+  'Murcia': {
+    alt: 'Estudiante con el portátil en un banco de un bulevar de Murcia',
+    leyenda: 'Murcia — vida de campus, ciudad universitaria del sureste',
+  },
+  'Málaga': {
+    alt: 'Calle peatonal con ambiente y gente paseando en Málaga',
+    leyenda: 'Málaga — calles con ambiente, tecnología y vida internacional',
+  },
+  'Palma de Mallorca': {
+    alt: 'Terraza con gente junto a fachadas de colores en Palma de Mallorca',
+    leyenda: 'Palma de Mallorca — terrazas y vida isleña en Baleares',
+  },
+  'Las Palmas de Gran Canaria': {
+    alt: 'Vista de la playa de Las Canteras y la ciudad de Las Palmas de Gran Canaria',
+    leyenda: 'Las Palmas de Gran Canaria — playa y ciudad, clima todo el año',
+  },
+  'Santa Cruz de Tenerife': {
+    alt: 'Mujer paseando por una avenida con palmeras en Santa Cruz de Tenerife',
+    leyenda: 'Santa Cruz de Tenerife — paseos junto al mar en Canarias',
+  },
 };
 
 const RESTO_CAPITALES = [
@@ -89,9 +135,20 @@ export default function ZonaMapPicker() {
         <div className="zona-panel">
           {ciudad && FOTOS[ciudad] && (
             <div className="zona-foto activa">
-              <div className="zona-foto-img" style={{ backgroundImage: `url('${FOTOS[ciudad]}')` }} />
+              <img
+                className="zona-foto-img"
+                src={FOTOS[ciudad]}
+                alt={ZONA_LEYENDAS[ciudad]?.alt ?? ciudad}
+                loading="lazy"
+                decoding="async"
+                width={900}
+                height={562}
+              />
               <div className="zona-foto-cont">
-                <span className="zona-foto-nombre">{ciudad}</span>
+                <div>
+                  <span className="zona-foto-nombre">{ciudad}</span>
+                  <p className="zona-foto-leyenda">{ZONA_LEYENDAS[ciudad]?.leyenda}</p>
+                </div>
               </div>
             </div>
           )}
