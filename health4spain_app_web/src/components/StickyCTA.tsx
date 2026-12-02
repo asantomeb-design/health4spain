@@ -15,10 +15,10 @@ export default function StickyCTA() {
   if (pathname === contactPath) return null;
   
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-white border-t-3 border-[#293f92] z-40 p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] md:hidden">
+    <div className="fixed bottom-0 left-0 right-0 bg-white border-t-3 border-[#2C3F91] z-40 p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] md:hidden">
       <Link 
         href={`/${locale}/${r.request}`}
-        className="block w-full bg-[#293f92] text-white font-bold text-base py-5 px-6 text-center hover:bg-[#1e2d6b] active:bg-[#1e2d6b] transition-colors rounded-sm"
+        className="block w-full bg-[#2C3F91] text-white font-bold text-base py-5 px-6 text-center hover:bg-[#1e2d6b] active:bg-[#1e2d6b] transition-colors rounded-sm"
       >
         {t.stickyCta.text}
       </Link>

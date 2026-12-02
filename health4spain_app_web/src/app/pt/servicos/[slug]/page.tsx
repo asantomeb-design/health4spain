@@ -378,7 +378,7 @@ export default async function ServicioPage({
                 </p>
                 <Link 
                   href={`/${LOCALE}/${r.request}?servicio=${slug}`}
-                  className="block w-full text-center py-4 px-6 bg-[#293f92] text-white font-bold text-base hover:bg-[#1e2d6b] transition-colors rounded-sm mb-4"
+                  className="block w-full text-center py-4 px-6 bg-[#2C3F91] text-white font-bold text-base hover:bg-[#1e2d6b] transition-colors rounded-sm mb-4"
                 >
                   {t.landingUI.startNow}
                 </Link>
@@ -640,7 +640,7 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
                 </p>
                 <Link 
                   href={`/${LOCALE}/${r.request}?servicio=${landing.servicio_slug || landing.slug}${landing.ciudad_slug ? `&ciudad=${landing.ciudad_slug}` : ''}`}
-                  className="block w-full text-center py-4 px-6 bg-[#293f92] text-white font-bold text-base hover:bg-[#1e2d6b] transition-colors rounded-sm mb-4"
+                  className="block w-full text-center py-4 px-6 bg-[#2C3F91] text-white font-bold text-base hover:bg-[#1e2d6b] transition-colors rounded-sm mb-4"
                 >
                   {t.landingUI.startNow}
                 </Link>

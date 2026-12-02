@@ -25,13 +25,15 @@ interface DestinosDropdownProps {
 export default function DestinosDropdown({
   regiones,
   requestUrl,
-  foreignPopLabel,
   requestLabel,
 }: DestinosDropdownProps) {
   const [openRegion, setOpenRegion] = useState<number>(0);
 
-  const buildUrl = (slug: string) =>
-    `${requestUrl}${requestUrl.includes('?') ? '&' : '?'}ciudad=${slug}`;
+  // El embudo (Destinos → Ruta → Servicios) hila el destino por nombre, no por
+  // slug — es como lo espera /es/ruta y como ya lo usan los chips de ciudad del
+  // itinerario (Madrid, Barcelona…), para no tener dos formatos distintos.
+  const buildUrl = (nombre: string) =>
+    `${requestUrl}${requestUrl.includes('?') ? '&' : '?'}ciudad=${encodeURIComponent(nombre)}`;
 
   return (
     <div className="space-y-4">
@@ -76,18 +78,13 @@ export default function DestinosDropdown({
                   {region.ciudades.map((ciudad) => (
                     <Link
                       key={ciudad.slug}
-                      href={buildUrl(ciudad.slug)}
+                      href={buildUrl(ciudad.nombre)}
                       className="group/card border border-gray-200 rounded-lg p-3 sm:p-4 hover:border-accent hover:bg-white transition-all duration-200"
                     >
                       <span className="block font-semibold text-sm sm:text-base text-gray-900 group-hover/card:text-black mb-1">
                         {ciudad.nombre}
                       </span>
-                      {ciudad.porcentaje_extranjeros != null && (
-                        <span className="block text-xs text-gray-400">
-                          {ciudad.porcentaje_extranjeros}% {foreignPopLabel}
-                        </span>
-                      )}
-                      <span className="block text-xs font-semibold text-gray-300 mt-2 group-hover/card:text-accent transition-colors">
+                      <span className="block text-xs font-semibold text-accent mt-2 group-hover/card:text-accent transition-colors">
                         {requestLabel} →
                       </span>
                     </Link>

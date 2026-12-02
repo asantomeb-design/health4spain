@@ -18,7 +18,10 @@ export const HERO_IMAGE_URL = HERO_IMAGES.home;
 export const LOGO_PATHS = {
   siglas: '/images/h4s siglas color_recortado.webp',  // Navbar / menú
   vertical: '/images/h4s vertical color_recortado.webp',
-  horizontal: '/images/h4s vertical color_recortado.webp',
+  // 02/12/2026 (Adol, "utiliza los logos nuevos"): horizontal apuntaba por
+  // error al archivo vertical — ya existe el recorte horizontal real
+  // (sin eslogan, misma extracción que el resto), se usa el suyo.
+  horizontal: '/images/h4s horizontal_recortado.webp',
 } as const;
 
 // Configuración del sitio

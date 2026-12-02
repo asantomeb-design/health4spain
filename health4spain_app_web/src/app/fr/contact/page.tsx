@@ -78,7 +78,7 @@ export default function ContactPage() {
               <div className="space-y-6">
                 {t.contact.clientSteps.map((step: any) => (
                   <div key={step.num} className="flex items-start gap-4">
-                    <div className="text-3xl font-bold text-[#293f92] shrink-0" style={{ lineHeight: '1' }}>{step.num}</div>
+                    <div className="text-3xl font-bold text-[#2C3F91] shrink-0" style={{ lineHeight: '1' }}>{step.num}</div>
                     <div><h4 className="font-bold mb-1">{step.title}</h4><p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p></div>
                   </div>
                 ))}
@@ -89,7 +89,7 @@ export default function ContactPage() {
               <div className="space-y-6">
                 {t.contact.professionalSteps.map((step: any) => (
                   <div key={step.num} className="flex items-start gap-4">
-                    <div className="text-3xl font-bold text-[#293f92] shrink-0" style={{ lineHeight: '1' }}>{step.num}</div>
+                    <div className="text-3xl font-bold text-[#2C3F91] shrink-0" style={{ lineHeight: '1' }}>{step.num}</div>
                     <div><h4 className="font-bold mb-1">{step.title}</h4><p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p></div>
                   </div>
                 ))}
@@ -131,7 +131,7 @@ export default function ContactPage() {
         <div className="container-narrow py-8 md:py-12 text-center">
           <h3 className="text-2xl font-bold mb-4">{t.contact.areProfessional}</h3>
           <p className="text-lg text-gray-600 mb-6 max-w-2xl mx-auto">{t.contact.areProfessionalDesc}</p>
-          <a href="mailto:contacto@health4spain.com?subject=Partner" className="inline-flex items-center justify-center px-8 py-3 bg-[#293f92] text-white border-2 border-[#293f92] hover:bg-[#1e2d6b] hover:border-[#1e2d6b] transition-all text-sm uppercase tracking-widest font-semibold">{t.contact.requestPartnerInfo}</a>
+          <a href="mailto:contacto@health4spain.com?subject=Partner" className="inline-flex items-center justify-center px-8 py-3 bg-[#2C3F91] text-white border-2 border-[#2C3F91] hover:bg-[#1e2d6b] hover:border-[#1e2d6b] transition-all text-sm uppercase tracking-widest font-semibold">{t.contact.requestPartnerInfo}</a>
         </div>
       </section>
     </>

@@ -114,7 +114,7 @@ export default function WhatsAppButton({
       >
         <div className="bg-white rounded-2xl shadow-2xl w-[calc(100vw-16px)] sm:w-[340px] max-w-[340px] overflow-hidden border border-gray-200">
           {/* Header */}
-          <div className="bg-[#293f92] text-white p-4">
+          <div className="bg-[#2C3F91] text-white p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white rounded-full flex items-center justify-center flex-shrink-0">
@@ -155,11 +155,11 @@ export default function WhatsAppButton({
                   onClick={() => handleSelectQuickMessage(msg.text)}
                   className={`w-full text-left px-3 py-2.5 rounded-lg border-2 transition-all text-sm ${
                     selectedMessage === msg.text
-                      ? 'border-[#293f92] bg-accent/10 text-[#293f92]'
-                      : 'border-gray-200 bg-white hover:border-[#293f92]/50 hover:bg-accent/5'
+                      ? 'border-[#2C3F91] bg-accent/10 text-[#2C3F91]'
+                      : 'border-gray-200 bg-white hover:border-[#2C3F91]/50 hover:bg-accent/5'
                   }`}
                 >
-                  <span className="mr-2 w-5 h-5 inline-flex shrink-0 text-[#293f92]">
+                  <span className="mr-2 w-5 h-5 inline-flex shrink-0 text-[#2C3F91]">
                     {msg.iconType === 'shield' && <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>}
                     {msg.iconType === 'scale' && <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" /></svg>}
                     {msg.iconType === 'home' && <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>}
@@ -181,7 +181,7 @@ export default function WhatsAppButton({
                   setSelectedMessage(null); // Limpiar selección si escribe
                 }}
                 placeholder={content.placeholder}
-                className="w-full px-4 py-3 pr-12 rounded-full border border-gray-200 focus:border-[#293f92] focus:ring-2 focus:ring-[#293f92]/20 outline-none text-sm"
+                className="w-full px-4 py-3 pr-12 rounded-full border border-gray-200 focus:border-[#2C3F91] focus:ring-2 focus:ring-[#2C3F91]/20 outline-none text-sm"
                 onKeyPress={(e) => e.key === 'Enter' && canSend && handleSend()}
               />
             </div>
@@ -194,7 +194,7 @@ export default function WhatsAppButton({
               disabled={!canSend}
               className={`w-full py-3 px-4 rounded-full font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-all ${
                 canSend
-                  ? 'bg-[#293f92] text-white hover:bg-[#1e2d6b] shadow-md hover:shadow-lg'
+                  ? 'bg-[#2C3F91] text-white hover:bg-[#1e2d6b] shadow-md hover:shadow-lg'
                   : 'bg-gray-200 text-gray-400 cursor-not-allowed'
               }`}
             >
@@ -211,7 +211,7 @@ export default function WhatsAppButton({
       {/* Main Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`fixed right-2 sm:right-4 bottom-2 sm:bottom-4 z-50 w-12 h-12 sm:w-14 sm:h-14 bg-[#293f92] text-white rounded-full shadow-lg flex items-center justify-center hover:bg-[#1e2d6b] transition-all hover:scale-110 ${
+        className={`fixed right-2 sm:right-4 bottom-2 sm:bottom-4 z-50 w-12 h-12 sm:w-14 sm:h-14 bg-[#2C3F91] text-white rounded-full shadow-lg flex items-center justify-center hover:bg-[#1e2d6b] transition-all hover:scale-110 ${
           isOpen ? 'rotate-0' : ''
         }`}
         aria-label="WhatsApp Chat"
@@ -229,7 +229,7 @@ export default function WhatsAppButton({
 
       {/* Pulse animation */}
       {!isOpen && (
-        <span className="fixed right-2 sm:right-4 bottom-2 sm:bottom-4 z-40 w-12 h-12 sm:w-14 sm:h-14 bg-[#293f92] rounded-full animate-ping opacity-20 pointer-events-none"></span>
+        <span className="fixed right-2 sm:right-4 bottom-2 sm:bottom-4 z-40 w-12 h-12 sm:w-14 sm:h-14 bg-[#2C3F91] rounded-full animate-ping opacity-20 pointer-events-none"></span>
       )}
     </>
   );

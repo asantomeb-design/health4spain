@@ -1,10 +1,9 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { Metadata } from 'next';
 import { getCiudades } from '@/lib/ciudades';
-import { HERO_IMAGES } from '@/lib/constants';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import DestinosDropdown from '@/components/DestinosDropdown';
+import ZonaMapPicker from '@/components/ZonaMapPicker';
 import { getDictionary } from '@/lib/dictionaries';
 import { ROUTES, type Locale } from '@/lib/routes';
 import { buildAlternates } from '@/lib/seo';
@@ -50,103 +49,83 @@ export default async function DestinosPage() {
     );
 
   return (
-    <>
-      {/* Hero - Image optimizada para LCP y WebP */}
-      <section className="hero-with-image hero-compact">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={HERO_IMAGES.destinos}
-            alt="Destinos en España para extranjeros"
-            fill
-            priority
-            fetchPriority="high"
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </div>
-        <div className="hero-content-box">
-          <h1 className="mb-4" style={{ lineHeight: '0.95' }}>
-            {t.destinations.title}
-          </h1>
-          <p className="text-lg md:text-xl text-gray-600 mb-6 max-w-2xl">
-            {ciudades.length} ciudades españolas. Profesionales verificados en cada una.
-            Elige tu destino ideal.
-          </p>
-          <div className="flex gap-6 md:gap-8 mb-6 pt-4 border-t border-gray-300">
-            <div>
-              <div className="text-3xl md:text-4xl font-bold text-accent mb-1">{ciudades.length}</div>
-              <div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.cityCount}</div>
+    <div id="itin-root">
+      <link rel="stylesheet" href="/itinerario/styles.css" />
+
+      {/* Hero — mismo patrón que /es */}
+      <section className="hero">
+        <div className="container">
+          <div className="hero-copy">
+            <span className="eyebrow">destinos</span>
+            <h1>{t.destinations.title}</h1>
+            <p className="lead">
+              {ciudades.length} ciudades españolas con red de colaboradores verificada. Monta tu ruta de residencia o estudios desde la tuya.
+            </p>
+            <div className="hero-ctas">
+              <Link href={`/${LOCALE}/${r.request}`} className="btn">{t.home.requestInfo}</Link>
             </div>
-            <div>
-              <div className="text-3xl md:text-4xl font-bold text-accent mb-1">150+</div>
-              <div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.professionals}</div>
-            </div>
-            <div>
-              <div className="text-3xl md:text-4xl font-bold text-accent mb-1">4</div>
-              <div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.servicesCount}</div>
+            <div className="stat-strip">
+              <div className="stat">
+                <div className="num">{ciudades.length}</div>
+                <div className="lbl">{t.destinations.cityCount}</div>
+              </div>
+              <div className="stat">
+                <div className="num">150+</div>
+                <div className="lbl">{t.destinations.professionals}</div>
+              </div>
+              <div className="stat">
+                <div className="num">1</div>
+                <div className="lbl">{t.destinations.servicesCount}</div>
+              </div>
             </div>
           </div>
-          <Link href={`/${LOCALE}/${r.request}`} className="btn-minimal-lg">
-            {t.home.requestInfo}
-          </Link>
         </div>
       </section>
 
-      {/* Destinos por Región/Provincia */}
+      {/* Tu zona — el mapa real del itinerario (mismo componente, mismas ciudades).
+          Elegir aquí lleva a /es/ruta?ciudad=... — primer paso del embudo. */}
       <section className="section-alt">
-        <div className="container-narrow">
+        <div className="container">
           <Breadcrumbs items={[
             { label: t.common.breadcrumbHome, href: `/${LOCALE}` },
             { label: t.destinations.title }
           ]} />
-          <DestinosDropdown
-            regiones={regiones}
-            requestUrl={`/${LOCALE}/${r.request}`}
-            selectPlaceholder={t.destinations.selectPlaceholder}
-            foreignPopLabel={t.destinations.foreignPop}
-            requestLabel={t.home.request}
-          />
-          <div className="text-center mt-10 pt-10 border-t border-gray-300">
-            <p className="text-gray-600 mb-4 text-sm">{t.destinations.cantFindCity}</p>
-            <Link href={`/${LOCALE}/${r.request}`} className="btn-minimal">
-              {t.home.requestInfo} →
-            </Link>
-          </div>
+          <h2 style={{ margin: '1.5rem 0 1rem' }}>¿a qué zona vienes?</h2>
+          <ZonaMapPicker />
         </div>
       </section>
 
-      {/* CTA Final */}
-      <section className="section text-center">
-        <div className="container-narrow">
-          <h2 className="mb-4">{t.about.readyCta}</h2>
-          <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            {t.landingUI.dontDoAlone}
+      {/* Todas las ciudades con red de colaboradores — se mantiene indexable por SEO.
+          Cada ciudad entra también en la ruta, no directo al formulario. */}
+      <section className="section">
+        <div className="container">
+          <h2 style={{ marginBottom: '1.25rem' }}>o elige tu ciudad directamente</h2>
+          <DestinosDropdown
+            regiones={regiones}
+            requestUrl={`/${LOCALE}/${ROUTES[LOCALE].route ?? 'ruta'}`}
+            selectPlaceholder={t.destinations.selectPlaceholder}
+            foreignPopLabel={t.destinations.foreignPop}
+            requestLabel="Ver mi ruta"
+          />
+          <p className="aviso-bloqueo" style={{ marginTop: '2.5rem', textAlign: 'center' }}>
+            {t.destinations.cantFindCity}{' '}
+            <Link href={`/${LOCALE}/${r.request}`} style={{ color: 'var(--color-blue)', fontWeight: 700, textDecoration: 'underline' }}>
+              {t.home.requestInfo} →
+            </Link>
           </p>
-          <Link href={`/${LOCALE}/${r.request}`} className="btn-minimal-lg">
-            {t.home.requestInfoNow}
-          </Link>
-          <div className="mt-8 flex flex-wrap justify-center gap-6 text-xs md:text-sm text-gray-600">
-            <div className="flex items-center gap-2">
-              <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
-              {t.landingUI.verifiedProf}
-            </div>
-            <div className="flex items-center gap-2">
-              <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
-              {t.landingUI.inYourLang}
-            </div>
-            <div className="flex items-center gap-2">
-              <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
-              {t.landingUI.noCommitment}
-            </div>
-          </div>
         </div>
       </section>
-    </>
+
+      {/* CTA final — mismo bloque azul de cierre que /es */}
+      <section className="section-blue text-center">
+        <div className="container" style={{ maxWidth: '34rem' }}>
+          <h2 style={{ marginBottom: '1rem' }}>{t.about.readyCta}</h2>
+          <p className="lead" style={{ color: 'rgba(255,255,255,0.8)', margin: '0 auto 1.5rem' }}>
+            {t.landingUI.dontDoAlone}
+          </p>
+          <Link href={`/${LOCALE}/${r.request}`} className="btn-outline-white">{t.home.requestInfoNow}</Link>
+        </div>
+      </section>
+    </div>
   );
 }

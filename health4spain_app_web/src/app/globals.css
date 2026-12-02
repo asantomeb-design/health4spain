@@ -5,7 +5,7 @@
 /* =============================================
    HEALTH4SPAIN - Modern Minimalist Design
    Estilo: Ultra minimalista, 80% espacio blanco
-   Colores: Negro, Blanco, Azul claro acento (#3bbdda), Azul (#293f92)
+   Colores: Negro, Blanco, cian acento H4S (#00AEDB), Azul de marca (#2C3F91)
    Tipografía: System fonts, protagonista del diseño
    ============================================= */
 
@@ -16,8 +16,8 @@
   /* Colores minimalistas */
   --color-black: #000000;
   --color-white: #ffffff;
-  --color-accent: #3bbdda;
-  --color-blue: #293f92;
+  --color-accent: #00AEDB;
+  --color-blue: #2C3F91;
   --color-blue-light: #f0f2f9;
   --color-gray-light: #fafafa;
   --color-gray-border: #e5e5e5;
@@ -80,7 +80,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   line-height: 1.1;
   /* Color principal para todos los encabezados */
-  color: #293f92;
+  color: #2C3F91;
   letter-spacing: -0.02em;
 }
 
@@ -795,7 +795,7 @@ input:focus, textarea:focus, select:focus {
    UTILITIES - MINIMALIST
    ============================================= */
 @layer utilities {
-  /* Filtro para convertir emojis a un solo color (azul corporativo #293f92) */
+  /* Filtro para convertir emojis a un solo color (azul corporativo #2C3F91) */
   .emoji-blue {
     filter: sepia(1) hue-rotate(190deg) saturate(5) brightness(0.6) contrast(1.2);
   }
@@ -835,7 +835,7 @@ input:focus, textarea:focus, select:focus {
 .blog-article-content h2 {
   font-size: 2rem;
   font-weight: 700;
-  color: #293f92;
+  color: #2C3F91;
   margin-top: 3.5rem;
   margin-bottom: 1.25rem;
   padding-bottom: 0.75rem;
@@ -846,7 +846,7 @@ input:focus, textarea:focus, select:focus {
 .blog-article-content h3 {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #293f92;
+  color: #2C3F91;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
   line-height: 1.35;
@@ -872,7 +872,7 @@ input:focus, textarea:focus, select:focus {
 }
 
 .blog-article-content a {
-  color: #3bbdda;
+  color: #00AEDB;
   text-decoration: none;
   font-weight: 500;
 }
@@ -903,11 +903,11 @@ input:focus, textarea:focus, select:focus {
 }
 
 .blog-article-content li::marker {
-  color: #3bbdda;
+  color: #00AEDB;
 }
 
 .blog-article-content blockquote {
-  border-left: 4px solid #3bbdda;
+  border-left: 4px solid #00AEDB;
   padding: 1rem 1.5rem;
   margin: 2rem 0;
   background: #f9fafb;
@@ -924,11 +924,11 @@ input:focus, textarea:focus, select:focus {
 
 .blog-article-content th {
   background: #f0f2f9;
-  color: #293f92;
+  color: #2C3F91;
   font-weight: 600;
   padding: 0.75rem 1rem;
   text-align: left;
-  border-bottom: 2px solid #293f92;
+  border-bottom: 2px solid #2C3F91;
 }
 
 .blog-article-content td {
@@ -1004,8 +1004,8 @@ input:focus, textarea:focus, select:focus {
   gap: 10px;
   width: 100%;
   text-align: left;
-  border: 1.5px solid var(--mc, #293f92);
-  color: var(--mc, #293f92);
+  border: 1.5px solid var(--mc, #2C3F91);
+  color: var(--mc, #2C3F91);
   background: #fff;
   border-radius: 14px;
   padding: 10px 14px;
@@ -1015,7 +1015,7 @@ input:focus, textarea:focus, select:focus {
   transition: all 0.15s ease;
 }
 .maria-chip:hover {
-  background: var(--mc, #293f92);
+  background: var(--mc, #2C3F91);
   color: #fff;
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
@@ -1023,7 +1023,7 @@ input:focus, textarea:focus, select:focus {
 .maria-chip.final {
   justify-content: center;
   border: none;
-  background: var(--mc, #293f92);
+  background: var(--mc, #2C3F91);
   color: #fff;
 }
 .maria-chip svg {

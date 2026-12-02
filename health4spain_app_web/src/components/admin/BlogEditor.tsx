@@ -137,7 +137,7 @@ export default function BlogEditor({
               border-radius: 4px;
               font-family: 'Fira Code', monospace;
               font-size: 0.9em;
-              color: #3bbdda;
+              color: #00AEDB;
             }
             
             img { 

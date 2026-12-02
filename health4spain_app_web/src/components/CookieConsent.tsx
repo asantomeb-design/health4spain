@@ -249,7 +249,7 @@ export default function CookieConsent({ lang = 'es' }: CookieConsentProps) {
             {content.description}{' '}
             <Link
               href={`/${lang}/cookies`}
-              className="text-[#293f92] hover:underline font-medium"
+              className="text-[#2C3F91] hover:underline font-medium"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -279,7 +279,7 @@ export default function CookieConsent({ lang = 'es' }: CookieConsentProps) {
                 <button
                   type="button"
                   onClick={handleAcceptAll}
-                  className="flex-1 px-5 py-3 text-sm font-semibold text-white bg-[#293f92] rounded-lg hover:bg-[#1e2e6b] transition-colors"
+                  className="flex-1 px-5 py-3 text-sm font-semibold text-white bg-[#2C3F91] rounded-lg hover:bg-[#1e2e6b] transition-colors"
                   aria-label={content.acceptAll}
                 >
                   {content.acceptAll}
@@ -326,7 +326,7 @@ export default function CookieConsent({ lang = 'es' }: CookieConsentProps) {
                       onChange={(e) =>
                         item.onChange?.(e.target.checked)
                       }
-                      className="mt-1 h-4 w-4 rounded border-gray-300 text-[#293f92] focus:ring-[#293f92] disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="mt-1 h-4 w-4 rounded border-gray-300 text-[#2C3F91] focus:ring-[#2C3F91] disabled:opacity-60 disabled:cursor-not-allowed"
                       aria-describedby={`${item.id}-desc`}
                     />
                     <label
@@ -359,7 +359,7 @@ export default function CookieConsent({ lang = 'es' }: CookieConsentProps) {
                 <button
                   type="button"
                   onClick={handleSavePreferences}
-                  className="flex-1 px-5 py-3 text-sm font-semibold text-white bg-[#293f92] rounded-lg hover:bg-[#1e2e6b] transition-colors"
+                  className="flex-1 px-5 py-3 text-sm font-semibold text-white bg-[#2C3F91] rounded-lg hover:bg-[#1e2e6b] transition-colors"
                   aria-label={content.save}
                 >
                   {content.save}
