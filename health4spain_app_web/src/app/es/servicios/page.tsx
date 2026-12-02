@@ -18,7 +18,12 @@ export const metadata: Metadata = {
   alternates: buildAlternates(LOCALE, '/servicios'),
 };
 
-// 4 SERVICIOS PRINCIPALES con detalles
+// Reconversión B2C (16/11/2026): H4S se centra en residencia/estudiantes.
+// Abogados, inmobiliarias y gestorías se aparcan de esta página — viven ahora
+// en la Red de colaboradores de coasemed.com, no se eliminan del catálogo
+// compartido (lo siguen usando GHL y colaboradores.html).
+const SERVICIOS_VISIBLES_H4S = ['seguros'];
+
 const BENEFICIOS_POR_SERVICIO: Record<string, string[]> = {
   seguros: [
     'Pólizas obligatorias para visados',
@@ -26,28 +31,11 @@ const BENEFICIOS_POR_SERVICIO: Record<string, string[]> = {
     'Atención en tu idioma',
     'Aprobación en 24-48 horas',
   ],
-  abogados: [
-    'Familia: divorcio, custodia, herencias',
-    'Civil: contratos, reclamaciones',
-    'Laboral: despido, conflictos',
-    'Extranjería: visados, NIE, nacionalidad',
-  ],
-  inmobiliarias: [
-    'Agentes especializados en extranjeros',
-    'Alquiler y compra',
-    'Apoyo en trámites legales',
-    'Conocimiento del mercado local',
-  ],
-  gestorias: [
-    'Empadronamiento',
-    'Trámites administrativos',
-    'Gestión de documentación',
-    'Experiencia con extranjeros',
-  ],
 };
 
 export default async function ServiciosPage() {
-  const servicios = await getServicios(LOCALE);
+  const todosLosServicios = await getServicios(LOCALE);
+  const servicios = todosLosServicios.filter((s) => SERVICIOS_VISIBLES_H4S.includes(s.slug));
   
   return (
     <>
@@ -73,7 +61,7 @@ export default async function ServiciosPage() {
           </p>
           <div className="flex gap-6 md:gap-8 mb-6 pt-4 border-t border-gray-300">
             <div>
-              <div className="text-3xl md:text-4xl font-bold text-accent mb-1">4</div>
+              <div className="text-3xl md:text-4xl font-bold text-accent mb-1">{servicios.length}</div>
               <div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.servicesCount}</div>
             </div>
             <div>

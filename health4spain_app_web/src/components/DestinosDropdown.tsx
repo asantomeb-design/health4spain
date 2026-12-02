@@ -25,7 +25,6 @@ interface DestinosDropdownProps {
 export default function DestinosDropdown({
   regiones,
   requestUrl,
-  foreignPopLabel,
   requestLabel,
 }: DestinosDropdownProps) {
   const [openRegion, setOpenRegion] = useState<number>(0);
@@ -82,12 +81,7 @@ export default function DestinosDropdown({
                       <span className="block font-semibold text-sm sm:text-base text-gray-900 group-hover/card:text-black mb-1">
                         {ciudad.nombre}
                       </span>
-                      {ciudad.porcentaje_extranjeros != null && (
-                        <span className="block text-xs text-gray-400">
-                          {ciudad.porcentaje_extranjeros}% {foreignPopLabel}
-                        </span>
-                      )}
-                      <span className="block text-xs font-semibold text-gray-300 mt-2 group-hover/card:text-accent transition-colors">
+                      <span className="block text-xs font-semibold text-accent mt-2 group-hover/card:text-accent transition-colors">
                         {requestLabel} →
                       </span>
                     </Link>

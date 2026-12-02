@@ -82,7 +82,7 @@ export default async function DestinosPage() {
               <div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.professionals}</div>
             </div>
             <div>
-              <div className="text-3xl md:text-4xl font-bold text-accent mb-1">4</div>
+              <div className="text-3xl md:text-4xl font-bold text-accent mb-1">1</div>
               <div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.servicesCount}</div>
             </div>
           </div>
