@@ -19,6 +19,21 @@ const PINES = [
   { ciudad: 'Santa Cruz de Tenerife', x: 135, y: 430, r: 5 },
 ];
 
+// Fotos reales por ciudad, portadas 1:1 del itinerario (public/itinerario/zona-*.jpg,
+// mismo fichero, mismo zoom lento vía CSS .zona-foto-img / @keyframes itinZonaZoom en
+// public/itinerario/styles.css). Solo las 9 ciudades que ya tienen foto subida.
+const FOTOS: Record<string, string> = {
+  'Madrid': '/itinerario/zona-madrid.jpg',
+  'Barcelona': '/itinerario/zona-barcelona.jpg',
+  'Valencia': '/itinerario/zona-valencia.jpg',
+  'Alicante': '/itinerario/zona-alicante.jpg',
+  'Murcia': '/itinerario/zona-murcia.jpg',
+  'Málaga': '/itinerario/zona-malaga.jpg',
+  'Palma de Mallorca': '/itinerario/zona-palma.jpg',
+  'Las Palmas de Gran Canaria': '/itinerario/zona-laspalmas.jpg',
+  'Santa Cruz de Tenerife': '/itinerario/zona-tenerife.jpg',
+};
+
 const RESTO_CAPITALES = [
   'Álava/Vitoria-Gasteiz', 'Albacete', 'Almería', 'Ávila', 'Badajoz', 'Burgos', 'Cáceres', 'Cádiz',
   'Castellón de la Plana', 'Ciudad Real', 'Córdoba', 'A Coruña', 'Cuenca', 'Girona', 'Granada',
@@ -72,6 +87,14 @@ export default function ZonaMapPicker() {
           <p className="zona-map-nota">mapa de España (esquemático, no a escala), con Baleares y Canarias.</p>
         </div>
         <div className="zona-panel">
+          {ciudad && FOTOS[ciudad] && (
+            <div className="zona-foto activa">
+              <div className="zona-foto-img" style={{ backgroundImage: `url('${FOTOS[ciudad]}')` }} />
+              <div className="zona-foto-cont">
+                <span className="zona-foto-nombre">{ciudad}</span>
+              </div>
+            </div>
+          )}
           <h3 style={{ fontSize: 'var(--fs-md)' }}>busca tu zona</h3>
           <p className="zona-panel-hint">
             {ciudad ? `has elegido ${ciudad}.` : 'pincha una ciudad del mapa, o elige tu capital de provincia.'}
