@@ -323,13 +323,6 @@ function EntradaDual({ ciudad, requestUrl, servicesUrl }: { ciudad: string; requ
           <div>
             <strong style={{ display: 'block', marginBottom: '0.35rem' }}>¿ya sabes qué necesitas? vamos directo</strong>
             <div className="fam-items" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.6rem' }}>
-              <input
-                type="text"
-                value={ciudadRapida}
-                onChange={(e) => setCiudadRapida(e.target.value)}
-                placeholder="tu ciudad (o dónde vas a estar)"
-                style={{ padding: '0.5rem 0.75rem', border: '1px solid #ccc', borderRadius: '8px', width: '100%', maxWidth: '280px' }}
-              />
               <div className="fam-items">
                 {PERFILES.map((p) => (
                   <button key={p.v} type="button" className="item-chip" onClick={() => setPerfilRapido(p.v)} style={{ cursor: 'pointer', fontWeight: perfilRapido === p.v ? 600 : 400 }}>
@@ -337,6 +330,13 @@ function EntradaDual({ ciudad, requestUrl, servicesUrl }: { ciudad: string; requ
                   </button>
                 ))}
               </div>
+              <input
+                type="text"
+                value={ciudadRapida}
+                onChange={(e) => setCiudadRapida(e.target.value)}
+                placeholder="tu ciudad (o dónde vas a estar)"
+                style={{ padding: '0.5rem 0.75rem', border: '1px solid #ccc', borderRadius: '8px', width: '100%', maxWidth: '280px' }}
+              />
               {ejeRapido && (
                 <div className="fam-items">
                   <button type="button" className="item-chip" onClick={() => setNecesidad('seguro')} style={{ cursor: 'pointer', fontWeight: necesidad === 'seguro' ? 600 : 400 }}>
