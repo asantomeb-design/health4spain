@@ -65,6 +65,73 @@ const CARRERAS: { id: string; label: string; ciudades: string[]; fuente: string 
   { id: 'master_profesorado', label: 'máster de profesorado', ciudades: ['Orihuela'], fuente: 'UMH — máster, campus de Orihuela' },
 ];
 
+// 02/12/2026 (Adol): para "residir" también se puede sugerir por lo que busca
+// el perfil — jubilación por golf/playa/servicios, trabajo por cercanía a un
+// campus/polo de empleo. Solo ciudades ya en catálogo, con el campo de golf o
+// la playa confirmados por fuente turística/federativa real — no se inventa
+// ni se amplía a pueblos fuera del catálogo (eso lo decide Adol aparte).
+const ZONAS_JUBILACION: { id: string; label: string; ciudades: string[]; fuente: string }[] = [
+  { id: 'golf', label: 'golf', ciudades: ['Torre Pacheco', 'Mazarrón', 'Águilas'], fuente: 'Torre Pacheco: Mar Menor Golf y Club de Golf Torre-Pacheco · Mazarrón: Camposol Club de Golf · Águilas: Águilas Club de Golf Isla del Fraile' },
+  { id: 'playa', label: 'playa', ciudades: ['San Javier', 'San Pedro del Pinatar', 'Mazarrón', 'Águilas', 'Torrevieja', 'Benidorm', 'Dénia', 'Rojales'], fuente: 'municipios costeros ya en el catálogo' },
+  { id: 'servicios', label: 'servicios (sanidad, comercio, vida urbana)', ciudades: ['Murcia', 'Cartagena', 'Alicante', 'Elche'], fuente: 'las 4 ciudades grandes del catálogo' },
+];
+
+function ZonaFinder({ ciudad, perfil }: { ciudad: string; perfil: string }) {
+  const [sel, setSel] = useState<string | null>(null);
+  const zona = ZONAS_JUBILACION.find((z) => z.id === sel) ?? null;
+
+  if (perfil === 'jubilado') {
+    return (
+      <div className="fam-card abierto" style={{ marginBottom: '1.5rem' }}>
+        <div className="fam-body" style={{ display: 'block' }}>
+          <div className="fam-items" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
+            <strong style={{ display: 'block', marginBottom: '0.5rem' }}>¿qué buscas para tu jubilación? te decimos dónde lo tienes</strong>
+            <div className="fam-items">
+              {ZONAS_JUBILACION.map((z) => (
+                <button key={z.id} type="button" className="item-chip" onClick={() => setSel(z.id)} style={{ cursor: 'pointer', fontWeight: sel === z.id ? 600 : 400 }}>
+                  {z.label}
+                </button>
+              ))}
+            </div>
+            {zona && (
+              <p style={{ margin: '0.75rem 0 0' }}>
+                {zona.ciudades.includes(ciudad) ? (
+                  <span>vas bien, {ciudad} es una buena opción para eso. </span>
+                ) : (
+                  <span>normalmente se busca en {zona.ciudades.join(', ')}. </span>
+                )}
+                {zona.ciudades.filter((c) => c !== ciudad).map((c, i) => (
+                  <span key={c}>
+                    {i > 0 ? ' · ' : ''}
+                    <Link href={`/es/ruta?ciudad=${encodeURIComponent(c)}&perfil=jubilado`}>ver mi ruta en {c} →</Link>
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (perfil === 'trabajador' && ciudad === 'Murcia') {
+    return (
+      <div className="fam-card abierto" style={{ marginBottom: '1.5rem' }}>
+        <div className="fam-body" style={{ display: 'block' }}>
+          <div className="fam-items" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
+            <strong style={{ display: 'block', marginBottom: '0.5rem' }}>dentro de Murcia, la zona también importa</strong>
+            <p style={{ margin: 0 }}>
+              si tu trabajo o tu universidad está en la UCAM (Guadalupe, a unos 5 km del centro) o en el campus de Espinardo de la Universidad de Murcia, vivir en esa zona o en los pueblos de alrededor acorta el trayecto — el precio exacto del alquiler cambia mes a mes, así que para eso te recomendamos mirar un portal como Idealista o Fotocasa el día que busques piso, no una cifra que te demos aquí de memoria.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+}
+
 function CarreraFinder({ ciudad, requestUrl }: { ciudad: string; requestUrl: string }) {
   const [sel, setSel] = useState<string | null>(null);
   const [otra, setOtra] = useState(false);
@@ -149,6 +216,7 @@ export default function RutaExplorer({ ciudad, requestUrl, servicesUrl }: { ciud
       </div>
 
       {eje === 'estudios' && <CarreraFinder ciudad={ciudad} requestUrl={requestUrl} />}
+      {eje === 'residencia' && <ZonaFinder ciudad={ciudad} perfil={perfil} />}
 
       <div className="ruta-header">
         <div className="ruta-path">
