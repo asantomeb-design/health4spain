@@ -72,6 +72,31 @@ const nextConfig = {
         destination: '/es',
         permanent: true,
       },
+      {
+        // Parche temporal (02/12/2026): /ruta solo existe en español (roadmap
+        // migración opción A). En en/fr/de/pt el selector de idioma intentaba
+        // enlazar a /ruta y daba 404 — hasta que se traduzca, cae en destinos,
+        // su puerta de entrada de siempre. No permanente: quitar en cuanto
+        // /ruta tenga versión real en estos 4 idiomas (ver skills-propuestas).
+        source: '/en/ruta',
+        destination: '/en/destinations',
+        permanent: false,
+      },
+      {
+        source: '/fr/ruta',
+        destination: '/fr/destinations',
+        permanent: false,
+      },
+      {
+        source: '/de/ruta',
+        destination: '/de/reiseziele',
+        permanent: false,
+      },
+      {
+        source: '/pt/ruta',
+        destination: '/pt/destinos',
+        permanent: false,
+      },
     ];
   },
   // Headers de seguridad y caché
