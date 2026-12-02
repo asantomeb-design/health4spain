@@ -1,27 +1,83 @@
+import Link from 'next/link';
 import { Metadata } from 'next';
 import { organizationJsonLd, websiteJsonLd, JsonLd, buildAlternates } from '@/lib/seo';
-import ItinerarioClient from './itinerario/ItinerarioClient';
+import { ROUTES, type Locale } from '@/lib/routes';
 
-const LOCALE = 'es' as const;
+const LOCALE: Locale = 'es';
+const r = ROUTES[LOCALE];
 
-// 01/12/2026: el itinerario pasa a ser la home. Antes convivían dos páginas
-// (home simple en /es + itinerario real en /es/itinerario) y eso generaba dos
-// puertas de entrada duplicadas — confuso para quien navegaba la web.
-// /es/itinerario ahora redirige aquí (ver next.config.js).
+// 02/12/2026 (fase 4 del roadmap de migración opción A): la home deja de ser
+// el itinerario entero portado 1:1 en HTML/app.js — eso duplicaba, con peor
+// tecnología, lo que /es/ruta ya hace en React (zona, carpeta, "mi caso es
+// otro" con voz — fases 1-3). La home pasa a ser hero + UN solo CTA hacia
+// /es/ruta, sin acordeón ni lead-flow propio aquí. Prioridad del hero: captar
+// (seguro/match), no vender España como destino — nada de fotos ni lenguaje
+// de folleto turístico, solo el dato real (OPI) y la propuesta de valor.
 export const metadata: Metadata = {
-  title: 'Tu itinerario a España: visado, seguro y kit',
+  title: 'Tu ruta a España: visado, seguro y kit, paso a paso',
   description:
-    'España concedió 108.253 autorizaciones de estudios en 2025 (OPI). Tu ruta completa paso a paso: visado, seguro de salud, NIE y kit de llegada.',
+    'España concedió 108.253 autorizaciones de estudios en 2025 (OPI). Elige a qué vienes y te mostramos tu ruta completa: visado, seguro de salud y kit de llegada.',
   keywords: 'itinerario visado españa, seguro de salud para visado, kit de llegada españa, residencia españa extranjeros',
   alternates: buildAlternates(LOCALE, ''),
 };
 
 export default function HomePage() {
   return (
-    <>
+    <div id="itin-root">
       <JsonLd data={organizationJsonLd()} />
       <JsonLd data={websiteJsonLd(LOCALE)} />
-      <ItinerarioClient />
-    </>
+      <link rel="stylesheet" href="/itinerario/styles.css" />
+
+      <section className="hero">
+        <div className="container">
+          <div className="hero-copy">
+            <h1>de dónde llegas. dónde te quedas.</h1>
+            <p className="lead">
+              residencia o estudios: elige a qué vienes y te mostramos la ruta completa, papel a papel —
+              y solo entramos donde de verdad resolvemos algo: tu seguro de salud.
+            </p>
+            <div className="hero-ctas">
+              <Link href={`/${LOCALE}/${r.route}`} className="btn">ver mi ruta →</Link>
+            </div>
+            <div className="stat-strip">
+              <div className="stat">
+                <div className="num">108.253</div>
+                <div className="lbl">autorizaciones de estancia por estudios en España en 2025</div>
+                <div className="src">fuente: Observatorio Permanente de la Inmigración (OPI), 06/07/2026</div>
+              </div>
+              <div className="stat">
+                <div className="num">94.465</div>
+                <div className="lbl">personas con autorización de estudios en vigor a 30/06/2026</div>
+                <div className="src">fuente: OPI</div>
+              </div>
+            </div>
+            <div className="trust-strip">
+              <span className="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></svg>
+                <span>red de colaboradores verificada</span>
+              </span>
+              <span className="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>
+                <span>respuesta en menos de 24h laborables</span>
+              </span>
+              <span className="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+                <span>tus datos, protegidos (RGPD)</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-blue text-center">
+        <div className="container" style={{ maxWidth: '34rem' }}>
+          <h2 style={{ marginBottom: '1rem' }}>el seguro te lo resuelve un agente</h2>
+          <p className="lead" style={{ color: 'rgba(255,255,255,0.8)', margin: '0 auto 1.5rem' }}>
+            de toda la ruta, el seguro de salud es lo único que resolvemos nosotros — sin coste por el contacto, respuesta en 24h.
+          </p>
+          <Link href={`/${LOCALE}/${r.route}`} className="btn-outline-white">empezar mi ruta →</Link>
+        </div>
+      </section>
+    </div>
   );
 }
