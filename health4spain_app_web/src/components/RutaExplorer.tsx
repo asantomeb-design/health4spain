@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import ZonaMapPicker from './ZonaMapPicker';
 
 // Contenido real de "tu ruta, parada a parada", portado 1:1 desde el itinerario
 // (public/itinerario/app.js, objeto RUTAS) — mismo texto, mismas 4 combinaciones
@@ -591,18 +592,41 @@ function CasoOtro({ ciudad, requestUrl }: { ciudad: string; requestUrl: string }
 }
 
 export default function RutaExplorer({ ciudad, requestUrl, servicesUrl }: { ciudad: string; requestUrl: string; servicesUrl: string }) {
+  // 02/12/2026 (Adol, fase 3): la zona ya no vive solo en /es/destinos — el
+  // mapa+foto+finder de ZonaMapPicker se fusiona aquí. Arranca con la ciudad
+  // que venga por ?ciudad= (si se llegó desde /es/destinos o un enlace viejo)
+  // pero, a partir de ahí, elegir o cambiar de zona es local a la página, sin
+  // navegar. ciudadSel sustituye a la prop `ciudad` en todo lo de abajo.
+  const [ciudadSel, setCiudadSel] = useState(ciudad);
   const [perfil, setPerfil] = useState<string>('estudiante');
   const [ubi, setUbi] = useState<'fuera' | 'dentro'>('fuera');
 
   const eje = PERFILES.find((p) => p.v === perfil)?.eje ?? 'estudios';
   const clave = `${ubi}-${eje}`;
   const paradas = useMemo(() => RUTAS[clave] ?? [], [clave]);
-  const qCiudad = ciudad ? `&ciudad=${encodeURIComponent(ciudad)}` : '';
+  const qCiudad = ciudadSel ? `&ciudad=${encodeURIComponent(ciudadSel)}` : '';
   const qPerfil = `&perfil=${perfil}`;
 
   return (
     <div id="itin-root">
-      <EntradaDual ciudad={ciudad} requestUrl={requestUrl} servicesUrl={servicesUrl} />
+      {!ciudadSel ? (
+        <div style={{ marginBottom: '1.5rem' }}>
+          <p className="perfil-label">¿a qué zona vienes?</p>
+          <ZonaMapPicker onElegir={setCiudadSel} />
+        </div>
+      ) : (
+        <p className="zona-panel-hint" style={{ margin: '0 0 1rem' }}>
+          zona: <strong>{ciudadSel}</strong>{' '}
+          <button
+            type="button"
+            onClick={() => setCiudadSel('')}
+            style={{ background: 'none', border: 'none', color: 'var(--color-blue)', textDecoration: 'underline', cursor: 'pointer', padding: 0, font: 'inherit' }}
+          >
+            cambiar
+          </button>
+        </p>
+      )}
+      <EntradaDual ciudad={ciudadSel} requestUrl={requestUrl} servicesUrl={servicesUrl} />
       <AntesDeDecidir />
 
       <p className="perfil-label" id="elegir-perfil">¿a qué vienes?</p>
@@ -618,7 +642,7 @@ export default function RutaExplorer({ ciudad, requestUrl, servicesUrl }: { ciud
       </div>
 
       {perfil === 'otro' ? (
-        <CasoOtro ciudad={ciudad} requestUrl={requestUrl} />
+        <CasoOtro ciudad={ciudadSel} requestUrl={requestUrl} />
       ) : (
         <>
           <div className="toggle-row" style={{ margin: '1.25rem 0' }}>
@@ -628,14 +652,14 @@ export default function RutaExplorer({ ciudad, requestUrl, servicesUrl }: { ciud
             </div>
           </div>
 
-          {eje === 'estudios' && <CarreraFinder ciudad={ciudad} requestUrl={requestUrl} />}
-          {eje === 'residencia' && <ZonaFinder ciudad={ciudad} perfil={perfil} />}
-          {perfil === 'trabajador' && <SectorFinder ciudad={ciudad} />}
+          {eje === 'estudios' && <CarreraFinder ciudad={ciudadSel} requestUrl={requestUrl} />}
+          {eje === 'residencia' && <ZonaFinder ciudad={ciudadSel} perfil={perfil} />}
+          {perfil === 'trabajador' && <SectorFinder ciudad={ciudadSel} />}
           <NacionalidadFinder />
 
           <div className="ruta-header">
             <div className="ruta-path">
-              tu ruta{ciudad ? ` hacia ${ciudad}` : ''}: {ubi === 'fuera' ? 'fuera de España' : 'ya en España'} → {eje === 'estudios' ? 'estudios' : 'residencia'}
+              tu ruta{ciudadSel ? ` hacia ${ciudadSel}` : ''}: {ubi === 'fuera' ? 'fuera de España' : 'ya en España'} → {eje === 'estudios' ? 'estudios' : 'residencia'}
             </div>
           </div>
 

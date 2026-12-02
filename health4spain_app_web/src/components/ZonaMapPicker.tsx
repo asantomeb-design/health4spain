@@ -89,12 +89,17 @@ const RESTO_CAPITALES = [
   'Valladolid', 'Bizkaia/Bilbao', 'Zamora', 'Zaragoza',
 ];
 
-export default function ZonaMapPicker() {
+// onElegir (02/12/2026, fase 3): cuando el picker vive dentro de /es/ruta
+// (RutaExplorer), elegir ciudad no debe navegar — ya estamos ahí. Si se pasa
+// onElegir, se usa en vez del router.push; /es/destinos no lo pasa y sigue
+// navegando igual que siempre.
+export default function ZonaMapPicker({ onElegir }: { onElegir?: (ciudad: string) => void }) {
   const router = useRouter();
   const [ciudad, setCiudad] = useState('');
 
   const irARuta = (c: string) => {
     if (!c) return;
+    if (onElegir) { onElegir(c); return; }
     router.push(`/es/ruta?ciudad=${encodeURIComponent(c)}`);
   };
 
