@@ -16,12 +16,9 @@ export const metadata: Metadata = {
   alternates: buildAlternates(LOCALE, '/servicios'),
 };
 
-// Reconversión B2C (16/11/2026): H4S se centra en residencia/estudiantes.
-// Abogados, inmobiliarias y gestorías se aparcan de esta página — viven ahora
-// en la Red de colaboradores de coasemed.com, no se eliminan del catálogo
-// compartido (lo siguen usando GHL y colaboradores.html).
-const SERVICIOS_VISIBLES_H4S = ['seguros'];
-
+// 02/12/2026 (Adol): Abogados vuelve, agrupado con el resto de servicios por
+// familias — el mismo kit de supervivencia del itinerario ("tu kit"), no una
+// lista plana. Se muestra el catálogo completo que ya sirve getServicios().
 const BENEFICIOS_POR_SERVICIO: Record<string, string[]> = {
   seguros: [
     'Pólizas obligatorias para visados',
@@ -29,11 +26,28 @@ const BENEFICIOS_POR_SERVICIO: Record<string, string[]> = {
     'Atención en tu idioma',
     'Aprobación en 24-48 horas',
   ],
+  abogados: [
+    'Familia: divorcio, custodia, herencias',
+    'Civil: contratos, reclamaciones',
+    'Laboral: despido, conflictos',
+    'Extranjería: visados, NIE, nacionalidad',
+  ],
+  inmobiliarias: [
+    'Agentes especializados en extranjeros',
+    'Alquiler y compra',
+    'Apoyo en trámites legales',
+    'Conocimiento del mercado local',
+  ],
+  gestorias: [
+    'Empadronamiento',
+    'Trámites administrativos',
+    'Gestión de documentación',
+    'Experiencia con extranjeros',
+  ],
 };
 
 export default async function ServiciosPage() {
-  const todosLosServicios = await getServicios(LOCALE);
-  const servicios = todosLosServicios.filter((s) => SERVICIOS_VISIBLES_H4S.includes(s.slug));
+  const servicios = await getServicios(LOCALE);
 
   return (
     <div id="itin-root">
