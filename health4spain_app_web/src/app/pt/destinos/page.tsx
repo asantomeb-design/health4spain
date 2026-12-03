@@ -23,6 +23,7 @@ const PROVINCIA_LABELS: Record<string, (t: ReturnType<typeof getDictionary>) => 
   Baleares: (t) => t.home.provinceBaleares,
   'Las Palmas': (t) => t.home.provinceLasPalmas,
   'Santa Cruz de Tenerife': (t) => t.home.provinceTenerife,
+  Girona: (t) => t.home.provinceGirona,
 };
 
 export const metadata: Metadata = {
@@ -43,7 +44,7 @@ export default async function DestinationsPage() {
     },
     {}
   );
-  const ordenLabels = [t.home.regionMurcia, t.home.provinceAlicante, t.home.provinceMalaga, t.home.provinceValencia, t.home.provinceBarcelona, t.home.provinceMadrid, t.home.provinceSevilla, t.home.provinceBaleares, t.home.provinceLasPalmas, t.home.provinceTenerife];
+  const ordenLabels = [t.home.regionMurcia, t.home.provinceAlicante, t.home.provinceMalaga, t.home.provinceValencia, t.home.provinceBarcelona, t.home.provinceMadrid, t.home.provinceSevilla, t.home.provinceBaleares, t.home.provinceLasPalmas, t.home.provinceTenerife, t.home.provinceGirona];
   const regiones = ordenLabels
     .filter((label) => porRegion[label]?.length)
     .map((label) => ({ label, ciudades: porRegion[label] }))
