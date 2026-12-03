@@ -67,7 +67,10 @@ export default function DestinosMapaYListado({
   listContainerClassName = 'container',
 }: Props) {
   const listadoRef = useRef<HTMLHeadingElement>(null);
-  const [openRegion, setOpenRegion] = useState<number>(0);
+  // -1 = ninguna región abierta por defecto; solo se abre una al pinchar su
+  // pin en el mapa o su cabecera en el desplegable (antes abría siempre la
+  // primera del array, que resultaba ser Murcia).
+  const [openRegion, setOpenRegion] = useState<number>(-1);
 
   const irARegion = (ciudad: string) => {
     const label = pinToLabel[ciudad];

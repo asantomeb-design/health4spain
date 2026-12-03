@@ -35,7 +35,7 @@ export default function DestinosDropdown({
   openRegion: openRegionProp,
   onOpenRegionChange,
 }: DestinosDropdownProps) {
-  const [openRegionState, setOpenRegionState] = useState<number>(0);
+  const [openRegionState, setOpenRegionState] = useState<number>(-1);
   const openRegion = openRegionProp ?? openRegionState;
   const setOpenRegion = onOpenRegionChange ?? setOpenRegionState;
 
