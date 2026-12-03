@@ -28,9 +28,19 @@ interface Props {
   // Nombre del pin del mapa (ej. "Granada") → label ya traducido de la
   // provincia tal y como aparece en `regiones` (ej. "Provincia de Granada").
   pinToLabel: Record<string, string>;
-  cantFindCityText: string;
-  requestInfoLabel: string;
-  requestInfoHref: string;
+  cantFindCityText?: string;
+  requestInfoLabel?: string;
+  requestInfoHref?: string;
+  // Si se pasa, sustituye por completo al aviso "¿no encuentras tu ciudad?"
+  // de por defecto (pensado para en/fr/de/pt, que usan su propio estilo de
+  // bloque final en vez del aviso-bloqueo de /es/destinos).
+  footer?: ReactNode;
+  // Clases de sección/contenedor — por defecto las de /es/destinos; en/fr/de/pt
+  // pasan 'container-narrow' para no cambiar su maquetación ya publicada.
+  mapSectionClassName?: string;
+  mapContainerClassName?: string;
+  listSectionClassName?: string;
+  listContainerClassName?: string;
 }
 
 // Une el mapa de "tu zona" con el listado de provincias de Destinos: pinchar
@@ -50,6 +60,11 @@ export default function DestinosMapaYListado({
   cantFindCityText,
   requestInfoLabel,
   requestInfoHref,
+  footer,
+  mapSectionClassName = 'section-alt',
+  mapContainerClassName = 'container',
+  listSectionClassName = 'section',
+  listContainerClassName = 'container',
 }: Props) {
   const listadoRef = useRef<HTMLHeadingElement>(null);
   const [openRegion, setOpenRegion] = useState<number>(0);
@@ -66,16 +81,16 @@ export default function DestinosMapaYListado({
 
   return (
     <>
-      <section className="section-alt">
-        <div className="container">
+      <section className={mapSectionClassName}>
+        <div className={mapContainerClassName}>
           {breadcrumbs}
           <h2 style={{ margin: '1.5rem 0 1rem' }}>{zonaHeading}</h2>
           <ZonaMapPicker onElegir={irARegion} />
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
+      <section className={listSectionClassName}>
+        <div className={listContainerClassName}>
           <h2 ref={listadoRef} style={{ marginBottom: '1.25rem' }}>{listadoHeading}</h2>
           <DestinosDropdown
             regiones={regiones}
@@ -86,12 +101,14 @@ export default function DestinosMapaYListado({
             openRegion={openRegion}
             onOpenRegionChange={setOpenRegion}
           />
-          <p className="aviso-bloqueo" style={{ marginTop: '2.5rem', textAlign: 'center' }}>
-            {cantFindCityText}{' '}
-            <Link href={requestInfoHref} style={{ color: 'var(--color-blue)', fontWeight: 700, textDecoration: 'underline' }}>
-              {requestInfoLabel} →
-            </Link>
-          </p>
+          {footer ?? (
+            <p className="aviso-bloqueo" style={{ marginTop: '2.5rem', textAlign: 'center' }}>
+              {cantFindCityText}{' '}
+              <Link href={requestInfoHref ?? '#'} style={{ color: 'var(--color-blue)', fontWeight: 700, textDecoration: 'underline' }}>
+                {requestInfoLabel} →
+              </Link>
+            </p>
+          )}
         </div>
       </section>
     </>
