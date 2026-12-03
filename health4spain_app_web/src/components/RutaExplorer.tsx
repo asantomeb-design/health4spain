@@ -163,7 +163,7 @@ function ZonaFinder({ ciudad, perfil, t, locale }: { ciudad: string; perfil: str
             <strong style={{ display: 'block', marginBottom: '0.5rem' }}>{t.zonaFinder.murciaTitulo}</strong>
             <p style={{ margin: 0 }}>
               {t.zonaFinder.murciaTexto}{' '}
-              <a href="https://www.miratuzona.com/" target="_blank" rel="noopener noreferrer">{t.zonaFinder.murciaLinkTexto}</a>
+              <a href={`https://miratuzona.com/buscar?q=${encodeURIComponent(ciudad)}`} target="_blank" rel="noopener noreferrer">{t.zonaFinder.murciaLinkTexto}</a>
               {' '}{t.zonaFinder.murciaTextoFinal}
             </p>
           </div>
@@ -554,6 +554,15 @@ export default function RutaExplorer({ ciudad, requestUrl, servicesUrl, t, local
           >
             {t.zonaCambiar}
           </button>
+          {' · '}
+          <a
+            href={`https://miratuzona.com/buscar?q=${encodeURIComponent(ciudadSel)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: 'var(--color-blue)', textDecoration: 'underline' }}
+          >
+            {t.zonaMiratuzona} ↗
+          </a>
         </p>
       )}
       <EntradaDual ciudad={ciudadSel} requestUrl={requestUrl} servicesUrl={servicesUrl} t={t} />

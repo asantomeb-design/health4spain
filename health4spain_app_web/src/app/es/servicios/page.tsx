@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { getServicios } from '@/lib/services';
+import { getCiudades } from '@/lib/ciudades';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import SegurosCTA from '@/components/SegurosCTA';
 import { getDictionary } from '@/lib/dictionaries';
@@ -216,6 +217,7 @@ export default async function ServiciosPage({ searchParams }: { searchParams: { 
     if (ib === -1) return -1;
     return ia - ib;
   });
+  const ciudades = await getCiudades();
   const ciudad = searchParams?.ciudad || '';
   const qCiudad = ciudad ? `?ciudad=${encodeURIComponent(ciudad)}` : '';
 
@@ -245,7 +247,7 @@ export default async function ServiciosPage({ searchParams }: { searchParams: { 
                 <div className="lbl">{t.destinations.professionals}</div>
               </div>
               <div className="stat">
-                <div className="num">19</div>
+                <div className="num">{ciudades.length}</div>
                 <div className="lbl">{t.destinations.cityCount}</div>
               </div>
             </div>

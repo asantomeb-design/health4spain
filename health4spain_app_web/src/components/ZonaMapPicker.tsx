@@ -18,6 +18,11 @@ const PINES = [
   { ciudad: 'Granada', x: 180, y: 338, r: 5 },
   { ciudad: 'Almería', x: 218, y: 345, r: 5 },
   { ciudad: 'Girona', x: 368, y: 98, r: 5 },
+  { ciudad: 'Zaragoza', x: 258, y: 108, r: 6 },
+  { ciudad: 'Salamanca', x: 95, y: 148, r: 5 },
+  { ciudad: 'Bilbao', x: 213, y: 40, r: 6 },
+  { ciudad: 'A Coruña', x: 22, y: 48, r: 5 },
+  { ciudad: 'Vigo', x: 38, y: 92, r: 5 },
   { ciudad: 'Palma de Mallorca', x: 365, y: 213, r: 5 },
   { ciudad: 'Las Palmas de Gran Canaria', x: 60, y: 430, r: 5 },
   { ciudad: 'Santa Cruz de Tenerife', x: 135, y: 430, r: 5 },
@@ -37,6 +42,15 @@ const FOTOS: Record<string, string> = {
   'Alicante': '/itinerario/zona-alicante.webp',
   'Murcia': '/itinerario/zona-murcia.webp',
   'Málaga': '/itinerario/zona-malaga.webp',
+  'Sevilla': '/itinerario/zona-sevilla.webp',
+  'Granada': '/itinerario/zona-granada.webp',
+  'Almería': '/itinerario/zona-almeria.webp',
+  'Girona': '/itinerario/zona-girona.webp',
+  'Zaragoza': '/itinerario/zona-zaragoza.webp',
+  'Salamanca': '/itinerario/zona-salamanca.webp',
+  'Bilbao': '/itinerario/zona-bilbao.webp',
+  'A Coruña': '/itinerario/zona-acoruna.webp',
+  'Vigo': '/itinerario/zona-vigo.webp',
   'Palma de Mallorca': '/itinerario/zona-palma.webp',
   'Las Palmas de Gran Canaria': '/itinerario/zona-laspalmas.webp',
   'Santa Cruz de Tenerife': '/itinerario/zona-tenerife.webp',
@@ -55,8 +69,8 @@ const ZONA_LEYENDAS: Record<string, { alt: string; leyenda: string }> = {
     leyenda: 'Barcelona — Rambla y vida mediterránea para estudiantes y profesionales',
   },
   'Valencia': {
-    alt: 'Dos personas con maletas de camino a su nuevo barrio en Valencia',
-    leyenda: 'Valencia — barrios con encanto, llegada tranquila para quien se instala',
+    alt: 'Mujer caminando de espaldas por una calle del casco histórico de Valencia',
+    leyenda: 'Valencia — callejeando por el casco histórico, llegada tranquila para quien se instala',
   },
   'Alicante': {
     alt: 'Persona corriendo junto a una fachada de colores en Alicante',
@@ -69,6 +83,42 @@ const ZONA_LEYENDAS: Record<string, { alt: string; leyenda: string }> = {
   'Málaga': {
     alt: 'Calle peatonal con ambiente y gente paseando en Málaga',
     leyenda: 'Málaga — calles con ambiente, tecnología y vida internacional',
+  },
+  'Sevilla': {
+    alt: 'Mujer cruzando una calle del centro de Sevilla, con la muralla del Alcázar al fondo',
+    leyenda: 'Sevilla — casco histórico y luz andaluza, vida de barrio en el centro',
+  },
+  'Granada': {
+    alt: 'Gente en las terrazas de la Plaza de la Universidad de Granada',
+    leyenda: 'Granada — terrazas junto a la universidad, ciudad de estudiantes',
+  },
+  'Almería': {
+    alt: 'Callejón con palmeras entre casas encaladas en Almería',
+    leyenda: 'Almería — casco encalado y luz mediterránea en la costa',
+  },
+  'Girona': {
+    alt: 'Fachadas de colores sobre el río Onyar, en Girona',
+    leyenda: 'Girona — casco histórico junto al río, a un paso de Barcelona',
+  },
+  'Zaragoza': {
+    alt: 'Gente paseando por una calle comercial del centro de Zaragoza',
+    leyenda: 'Zaragoza — calles comerciales y vida de barrio en el Ebro',
+  },
+  'Salamanca': {
+    alt: 'Hombre caminando por una calle empedrada del casco histórico de Salamanca',
+    leyenda: 'Salamanca — piedra dorada y ciudad universitaria por excelencia',
+  },
+  'Bilbao': {
+    alt: 'Persona paseando junto a la ría de Bilbao, con el puente de San Antón al fondo',
+    leyenda: 'Bilbao — paseos junto a la ría, vida urbana en el norte',
+  },
+  'A Coruña': {
+    alt: 'Pareja caminando por una calle con galerías acristaladas en A Coruña',
+    leyenda: 'A Coruña — galerías de cristal y vida de barrio frente al Atlántico',
+  },
+  'Vigo': {
+    alt: 'Mujer caminando por una calle soleada del casco antiguo de Vigo',
+    leyenda: 'Vigo — casco antiguo y ciudad atlántica con vida propia',
   },
   'Palma de Mallorca': {
     alt: 'Terraza con gente junto a fachadas de colores en Palma de Mallorca',
@@ -86,11 +136,11 @@ const ZONA_LEYENDAS: Record<string, { alt: string; leyenda: string }> = {
 
 const RESTO_CAPITALES = [
   'Álava/Vitoria-Gasteiz', 'Albacete', 'Ávila', 'Badajoz', 'Burgos', 'Cáceres', 'Cádiz',
-  'Castellón de la Plana', 'Ciudad Real', 'Córdoba', 'A Coruña', 'Cuenca',
+  'Castellón de la Plana', 'Ciudad Real', 'Córdoba', 'Cuenca',
   'Guadalajara', 'Gipuzkoa/San Sebastián', 'Huelva', 'Huesca', 'Jaén', 'León', 'Lleida', 'Lugo',
   'Navarra/Pamplona', 'Ourense', 'Asturias/Oviedo', 'Palencia', 'Pontevedra', 'La Rioja/Logroño',
-  'Salamanca', 'Cantabria/Santander', 'Segovia', 'Soria', 'Tarragona', 'Teruel', 'Toledo',
-  'Valladolid', 'Bizkaia/Bilbao', 'Zamora', 'Zaragoza',
+  'Cantabria/Santander', 'Segovia', 'Soria', 'Tarragona', 'Teruel', 'Toledo',
+  'Valladolid', 'Zamora',
 ];
 
 // onElegir (02/12/2026, fase 3; extendido 03/12/2026 para Destinos): cuando el
@@ -178,7 +228,7 @@ export default function ZonaMapPicker({ onElegir }: { onElegir?: (ciudad: string
           >
             <option value="">— selecciona —</option>
             <optgroup label="Más estudiantes y residentes extranjeros">
-              {PINES.slice(0, 10).map((p) => <option key={p.ciudad} value={p.ciudad}>{p.ciudad}</option>)}
+              {PINES.slice(0, 15).map((p) => <option key={p.ciudad} value={p.ciudad}>{p.ciudad}</option>)}
             </optgroup>
             <optgroup label="Resto de capitales de provincia">
               {RESTO_CAPITALES.map((c) => <option key={c} value={c}>{c}</option>)}
