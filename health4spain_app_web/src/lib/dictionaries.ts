@@ -527,13 +527,16 @@ const es = {
       datoReal: 'dato real que tenemos (OPI, a nivel nacional, solo visado de estudios): {dato}. por ciudad y asociaciones culturales de {pais} en tu zona todavía no tenemos el dato confirmado — se lo pedimos a un asesor en vez de suponerlo.',
       sinDato: 'de {pais} todavía no tenemos un dato confirmado (ni de población ni de asociaciones) — no te lo inventamos. coméntaselo a tu asesor y lo buscamos contigo.',
     },
+    // Record<string, string>: cada idioma escribe el país en su propio idioma (el usuario
+    // escribe en el suyo), así que las claves no coinciden entre locales — sin este tipo,
+    // typeof es fijaría las claves españolas como únicas válidas para los otros 4 idiomas.
     nacionalidadesOpi: {
       colombia: '14.784 autorizaciones de estancia por estudios en 2025 en toda España — la nacionalidad más numerosa de ese visado',
       peru: '10.270 autorizaciones de estancia por estudios en 2025 en toda España',
       marruecos: '8.885 autorizaciones de estancia por estudios en 2025 en toda España',
       'estados unidos': '7.986 autorizaciones de estancia por estudios en 2025 en toda España',
       china: '7.771 autorizaciones de estancia por estudios en 2025 en toda España',
-    },
+    } as Record<string, string>,
     carreraFinder: {
       pregunta: '¿qué quieres estudiar? te decimos en qué ciudad se da',
       otraOpcion: 'otra / no la veo aquí',
