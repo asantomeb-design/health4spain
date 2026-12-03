@@ -58,7 +58,7 @@ export default async function BlogPage() {
                       <article key={post.slug} className="group bg-white border border-gray-200 overflow-hidden hover:border-gray-300 transition-colors">
                         <div className="relative h-40 overflow-hidden">
                           <Image src={imageUrl} alt={post.title} fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
-                          <span className="absolute top-3 left-3 bg-accent text-white px-2 py-1 text-xs uppercase tracking-wider font-semibold">{categoryLabel}</span>
+                          <span className="absolute top-3 left-3 bg-secondary text-white px-2 py-1 text-xs uppercase tracking-wider font-semibold">{categoryLabel}</span>
                         </div>
                         <div className="p-4">
                           <h2 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-accent transition-colors line-clamp-2">
