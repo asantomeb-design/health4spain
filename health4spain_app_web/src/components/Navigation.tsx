@@ -111,7 +111,7 @@ export default function Navigation() {
               </Link>
             </nav>
 
-            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden p-2 text-gray-700 hover:text-[#00AEDB] transition-colors" aria-label="Menu">
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden p-2.5 text-gray-700 hover:text-[#00AEDB] transition-colors" aria-label="Menu">
               {isMenuOpen ? (
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
               ) : (

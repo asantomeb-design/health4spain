@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Metadata } from 'next';
 import { HERO_IMAGES } from '@/lib/constants';
+import { getCiudades } from '@/lib/ciudades';
 import { getDictionary } from '@/lib/dictionaries';
 import { ROUTES, type Locale } from '@/lib/routes';
 import { buildAlternates, faqPageJsonLd, JsonLd } from '@/lib/seo';
@@ -26,7 +27,8 @@ export const metadata: Metadata = {
 // las 4 líneas ya aprobadas de ruta.antesDeDecidir en whyTrust/trustItems, y
 // añade los datos registrales (TITULAR) + FAQPage JSON-LD que pide la regla
 // de GEO del proyecto para la página «Quiénes somos».
-export default function SobreNosotrosPage() {
+export default async function SobreNosotrosPage() {
+  const ciudades = await getCiudades();
   return (
     <>
       <JsonLd
@@ -52,7 +54,7 @@ export default function SobreNosotrosPage() {
           <p className="text-lg md:text-xl text-gray-600 mb-6 max-w-2xl">{t.about.subtitle}</p>
           <div className="flex gap-6 md:gap-8 mb-6 pt-4 border-t border-gray-300">
             <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">150+</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.professionals}</div></div>
-            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">19</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.cityCount}</div></div>
+            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">{ciudades.length}</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.cityCount}</div></div>
             <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">0€</div><div className="text-xs uppercase tracking-widest text-gray-500">coste por el contacto</div></div>
           </div>
           <Link href={`/${LOCALE}/${r.request}`} className="btn-minimal-lg">{t.home.requestInfo}</Link>
@@ -124,7 +126,7 @@ export default function SobreNosotrosPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
               { value: '150+', label: t.home.verifiedProfessionals },
-              { value: '19', label: t.home.spanishCities },
+              { value: String(ciudades.length), label: t.home.spanishCities },
               { value: '5+', label: t.home.availableLanguages },
               { value: '0€', label: t.home.costForYou },
             ].map((item, i) => (
