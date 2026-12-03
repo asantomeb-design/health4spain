@@ -198,31 +198,24 @@ function Step3({ formData, updateFormData, errors, t }: StepProps) {
             {errors.fecha_nacimiento && <p className="text-accent text-sm mt-1">{errors.fecha_nacimiento}</p>}
           </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div>
-            <label className="form-label-minimal">{t.labelPaisOrigen}</label>
-            <select
-              value={formData.pais_origen}
-              onChange={(e) => handlePaisChange(e.target.value)}
-              className={`form-input-minimal ${errors.pais_origen ? 'border-accent' : ''}`}
-            >
-              <option value="">{t.placeholderPais}</option>
-              {PAISES.map((pais) => (
-                <option key={pais} value={pais}>{pais}</option>
-              ))}
-            </select>
-            {errors.pais_origen && <p className="text-accent text-sm mt-1">{errors.pais_origen}</p>}
-          </div>
-          <div>
-            <label className="form-label-minimal">{t.labelCiudadOrigen}</label>
-            <input
-              type="text"
-              value={formData.ciudad_origen}
-              onChange={(e) => updateFormData('ciudad_origen', e.target.value)}
-              className="form-input-minimal"
-              placeholder={t.placeholderCiudadOrigen}
-            />
-          </div>
+        {/* 03/12/2026 (Adol): "ciudad de origen" fuera — era el único campo
+            opcional-no-calculado del paso (ni se valida ni se usa en el score),
+            justo lo que la regla 7 del Taller pide quitar ("si un dato importa,
+            tiene campo, y si tiene campo, es obligatorio o se calcula"). País
+            de origen pasa a ocupar la fila entera. */}
+        <div>
+          <label className="form-label-minimal">{t.labelPaisOrigen}</label>
+          <select
+            value={formData.pais_origen}
+            onChange={(e) => handlePaisChange(e.target.value)}
+            className={`form-input-minimal ${errors.pais_origen ? 'border-accent' : ''}`}
+          >
+            <option value="">{t.placeholderPais}</option>
+            {PAISES.map((pais) => (
+              <option key={pais} value={pais}>{pais}</option>
+            ))}
+          </select>
+          {errors.pais_origen && <p className="text-accent text-sm mt-1">{errors.pais_origen}</p>}
         </div>
         <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-3">
           <div className="min-w-[120px]">
@@ -323,7 +316,15 @@ export default function ContactFormClient({ ciudades, servicios, locale = 'es' }
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
-  
+
+  // 03/12/2026 (Adol): anti-bot sin fricción para la persona — campo trampa
+  // (invisible, solo lo rellena un script que vuelca todos los inputs) y
+  // marca de tiempo de apertura (un envío más rápido de lo humanamente
+  // posible delata un envío automático). Ninguno se muestra ni se valida
+  // contra el usuario real; /api/leads los revisa y descarta en silencio.
+  const [hp, setHp] = useState('');
+  const [formOpenedAt] = useState(() => Date.now());
+
   // Determinar el flujo: si viene con servicio preseleccionado, primero pedimos ciudad
   const [flowType, setFlowType] = useState<'default' | 'from-service' | 'from-city'>('default');
 
@@ -493,6 +494,8 @@ export default function ContactFormClient({ ciudades, servicios, locale = 'es' }
           utm_campaign: formData.utm_campaign,
           score,
           idioma_preferido: locale,
+          hp,
+          ts: formOpenedAt,
         }),
       });
       if (response.ok) {
@@ -609,6 +612,24 @@ export default function ContactFormClient({ ciudades, servicios, locale = 'es' }
         </div>
 
         <div className="bg-white border border-gray-200 p-4 md:p-6 rounded-xl">
+          {/* Campo trampa anti-bot: invisible para una persona (fuera de
+              pantalla, no por display:none/visibility:hidden, que algunos
+              bots ya filtran), fuera del tabulado y sin label — un script
+              que rellena todos los inputs del formulario lo marca; un
+              usuario real nunca lo ve ni lo toca. */}
+          <input
+            type="text"
+            name="empresa"
+            value={hp}
+            onChange={(e) => setHp(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{
+              position: 'absolute', width: '1px', height: '1px', margin: '-1px',
+              padding: 0, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0,
+            }}
+          />
           {/* Banner de información preseleccionada - ahora EDITABLE */}
           {(formData.servicios.length > 0 || formData.ciudad_interes) && currentStep > 1 && (
             <div className="mb-4 p-2.5 bg-blue-50 border border-blue-200 rounded-lg">
