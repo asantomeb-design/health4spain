@@ -20,6 +20,10 @@ export const metadata: Metadata = {
 // 02/12/2026 (Adol): Abogados vuelve, agrupado con el resto de servicios por
 // familias — el mismo kit de supervivencia del itinerario ("tu kit"), no una
 // lista plana. Se muestra el catálogo completo que ya sirve getServicios().
+// 03/12/2026 (Taller): faltaban 18 de las 22 categorías del kit — la tabla
+// servicios_catalogo solo tenía las 4 originales. Sembradas ahora en Supabase
+// (ES/EN/FR/DE/PT) con las mismas claves que colaboradores.html (coasemed-web)
+// y el artefacto h4s-itinerario-maqueta; aquí se añaden sus chips y cobertura.
 const BENEFICIOS_POR_SERVICIO: Record<string, string[]> = {
   seguros: [
     'Pólizas obligatorias para visados',
@@ -33,17 +37,125 @@ const BENEFICIOS_POR_SERVICIO: Record<string, string[]> = {
     'Laboral: despido, conflictos',
     'Extranjería: visados, NIE, nacionalidad',
   ],
+  gestorias: [
+    'Empadronamiento',
+    'Trámites administrativos',
+    'Gestión de documentación',
+    'Experiencia con extranjeros',
+  ],
+  cuenta_bancaria: [
+    'Apertura para no residentes y residentes',
+    'Banca online en tu idioma',
+    'Tarjeta y transferencias internacionales',
+    'Sin domicilio fijo previo en España',
+  ],
   inmobiliarias: [
     'Agentes especializados en extranjeros',
     'Alquiler y compra',
     'Apoyo en trámites legales',
     'Conocimiento del mercado local',
   ],
-  gestorias: [
-    'Empadronamiento',
-    'Trámites administrativos',
-    'Gestión de documentación',
-    'Experiencia con extranjeros',
+  telefonia_sim: [
+    'Línea española operativa en 24-48h',
+    'Planes sin permanencia',
+    'Portabilidad desde tu país',
+    'Datos para usar desde el aeropuerto',
+  ],
+  alquiler_coches: [
+    'Recogida en aeropuerto o ciudad',
+    'Alquiler por días, semanas o meses',
+    'Carnet de conducir extranjero aceptado',
+    'Seguro a todo riesgo incluido',
+  ],
+  traslados_aeropuerto: [
+    'Conductor esperando con tu nombre',
+    'Precio cerrado, sin taxímetro',
+    'Furgoneta para equipaje grande',
+    'Mismo día de reserva si hace falta',
+  ],
+  guarda_llaves: [
+    'Persona de confianza con copia de llave',
+    'Apertura si te quedas fuera',
+    'Revisión puntual en tu ausencia',
+    'Entrega a visitas o técnicos autorizados',
+  ],
+  mantenimiento_hogar: [
+    'Fontanería, electricidad y manitas',
+    'Presupuesto antes de intervenir',
+    'Urgencias con respuesta rápida',
+    'Mismo colaborador para el seguimiento',
+  ],
+  guardacoches: [
+    'Plaza fija cerca de tu vivienda',
+    'Contratos cortos y largos',
+    'Garaje cerrado o plaza exterior',
+    'Sin fianza desproporcionada',
+  ],
+  clinica_dental: [
+    'Primera revisión sin compromiso',
+    'Atención en tu idioma',
+    'Urgencias dentales',
+    'Ortodoncia y estética dental',
+  ],
+  fisioterapia: [
+    'Primera visita o seguimiento',
+    'Recuperación tras lesión',
+    'Sesiones a domicilio o en consulta',
+    'Atención en tu idioma',
+  ],
+  optica: [
+    'Revisión visual completa',
+    'Gafas y lentillas graduadas',
+    'Receta en regla para extranjeros',
+    'Atención en tu idioma',
+  ],
+  peluqueria_estetica: [
+    'Profesionales que atienden extranjeros',
+    'Cita el mismo día o próxima semana',
+    'Peluquería, estética y manicura',
+    'Precios claros antes de reservar',
+  ],
+  veterinario: [
+    'Consulta y vacunación',
+    'Urgencias veterinarias',
+    'Chip y documentación para extranjeros',
+    'Atención en tu idioma',
+  ],
+  gimnasios: [
+    'Altas sin permanencia larga',
+    'Entrenador personal si lo necesitas',
+    'Clases dirigidas en varios idiomas',
+    'Instalaciones cerca de tu zona',
+  ],
+  clubs_deportivos: [
+    'Tenis, pádel y otras disciplinas',
+    'Clases para adultos y niños',
+    'Alta como socio o por bonos',
+    'Comunidad de expatriados activa',
+  ],
+  campos_golf: [
+    'Green fees y abonos de temporada',
+    'Clases con profesional',
+    'Alquiler de material',
+    'Campos cerca de tu residencia',
+  ],
+  senderismo: [
+    'Rutas guiadas por la zona',
+    'Grupos para todos los niveles',
+    'Guía en tu idioma',
+    'Rutas de un día o en grupo',
+  ],
+  yoga: [
+    'Clases para todos los niveles',
+    'Grupos reducidos o individuales',
+    'Profesores en tu idioma',
+    'Centros cerca de tu zona',
+  ],
+  alpinismo: [
+    'Guías certificados',
+    'Salidas para principiantes y avanzados',
+    'Material incluido o de alquiler',
+    'Rutas según temporada',
   ],
 };
 
@@ -53,15 +165,57 @@ const BENEFICIOS_POR_SERVICIO: Record<string, string[]> = {
 // en esa ciudad (enseñar un piso, por ejemplo). Solo lo local lleva el aviso
 // de "lo buscamos, si no hay te lo decimos" — lo transversal se muestra igual
 // en cualquier ciudad, sin matiz ni promesa de más.
+// 03/12/2026 (Taller): de las 18 nuevas, solo cuenta_bancaria y telefonia_sim
+// se gestionan igual de lejos que seguros/abogados/gestorías (banca online,
+// SIM por portabilidad). El resto necesita a alguien o un sitio físico en la
+// ciudad del cliente — mismo criterio que inmobiliarias.
 const COBERTURA_POR_SERVICIO: Record<string, 'transversal' | 'local'> = {
   seguros: 'transversal',
   abogados: 'transversal',
   gestorias: 'transversal',
+  cuenta_bancaria: 'transversal',
+  telefonia_sim: 'transversal',
   inmobiliarias: 'local',
+  alquiler_coches: 'local',
+  traslados_aeropuerto: 'local',
+  guarda_llaves: 'local',
+  mantenimiento_hogar: 'local',
+  guardacoches: 'local',
+  clinica_dental: 'local',
+  fisioterapia: 'local',
+  optica: 'local',
+  peluqueria_estetica: 'local',
+  veterinario: 'local',
+  gimnasios: 'local',
+  clubs_deportivos: 'local',
+  campos_golf: 'local',
+  senderismo: 'local',
+  yoga: 'local',
+  alpinismo: 'local',
 };
 
+// 03/12/2026 (Taller): orden de lectura por familia, igual que colaboradores.html
+// — antes de venir (seguros, abogados, gestorías, cuenta) · a tu llegada
+// (vivienda, teléfono, coche, traslado) · tu casa en España (llaves,
+// mantenimiento, garaje) · bienestar · ocio. Lo no listado cae al final por
+// orden alfabético (fallback de getServicios), así que esto cubre las 22.
+const SERVICIOS_ORDER_UI = [
+  'seguros', 'abogados', 'gestorias', 'cuenta_bancaria',
+  'inmobiliarias', 'telefonia_sim', 'alquiler_coches', 'traslados_aeropuerto',
+  'guarda_llaves', 'mantenimiento_hogar', 'guardacoches',
+  'clinica_dental', 'fisioterapia', 'optica', 'peluqueria_estetica', 'veterinario',
+  'gimnasios', 'clubs_deportivos', 'campos_golf', 'senderismo', 'yoga', 'alpinismo',
+];
+
 export default async function ServiciosPage({ searchParams }: { searchParams: { ciudad?: string } }) {
-  const servicios = await getServicios(LOCALE);
+  const servicios = [...await getServicios(LOCALE)].sort((a, b) => {
+    const ia = SERVICIOS_ORDER_UI.indexOf(a.slug);
+    const ib = SERVICIOS_ORDER_UI.indexOf(b.slug);
+    if (ia === -1 && ib === -1) return 0;
+    if (ia === -1) return 1;
+    if (ib === -1) return -1;
+    return ia - ib;
+  });
   const ciudad = searchParams?.ciudad || '';
   const qCiudad = ciudad ? `?ciudad=${encodeURIComponent(ciudad)}` : '';
 
