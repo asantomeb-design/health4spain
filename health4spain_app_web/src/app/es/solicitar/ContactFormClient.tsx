@@ -7,6 +7,28 @@ import { PAISES_CON_CODIGO, CODIGOS_PARA_OTRO, PAISES } from '@/lib/constants';
 import { getDictionary } from '@/lib/dictionaries';
 import { trackMetaEvent } from '@/lib/meta-pixel';
 import type { Locale } from '@/lib/routes';
+import { SERVICIOS_ORDER_UI } from '@/lib/servicios-kit-ui';
+
+// 03/12/2026 (Adol): el selector de servicios mostraba solo 4 categorías con
+// emoji (seguros/abogados/inmobiliarias/gestorías) desde antes de que el kit
+// de colaboradores creciera a 22. Ahora el dato real llega por prop `servicios`
+// (misma fuente que /es/servicios y colaboradores.html: tabla servicios_catalogo
+// vía getServicios()) — una sola verdad por dato. Este fallback solo entra en
+// juego si esa consulta falla y la prop llega vacía (regla 5: funciona sin
+// almacén, no se queda en blanco).
+export interface ServicioUI {
+  slug: string;
+  nombre: string;
+  icon?: string;
+  descripcion_corta?: string;
+}
+
+const SERVICIOS_FALLBACK: ServicioUI[] = [
+  { slug: 'seguros', nombre: 'Seguro de Salud', icon: '🏥', descripcion_corta: 'Cobertura médica privada' },
+  { slug: 'abogados', nombre: 'Abogado', icon: '⚖️', descripcion_corta: 'Extranjería, visados, arraigo' },
+  { slug: 'inmobiliarias', nombre: 'Inmobiliaria', icon: '🏠', descripcion_corta: 'Compraventa y alquiler' },
+  { slug: 'gestorias', nombre: 'Gestoría', icon: '📋', descripcion_corta: 'Trámites y documentación' },
+];
 
 interface FormData {
   servicios: string[];
@@ -34,19 +56,10 @@ interface StepProps {
   updateFormData: (field: keyof FormData, value: string | string[]) => void;
   errors: Partial<Record<keyof FormData, string>>;
   ciudades?: { id: string; label: string }[];
+  servicios?: ServicioUI[];
   onAutoAdvance?: () => void;
   t: RequestDict;
 }
-
-const SERVICIO_IDS = ['seguros', 'abogados', 'inmobiliarias', 'gestorias'] as const;
-const SERVICIO_ICONS: Record<string, string> = { seguros: '🏥', abogados: '⚖️', inmobiliarias: '🏠', gestorias: '📋' };
-const SERVICIO_DESCRIPTIONS: Record<string, Record<string, string>> = {
-  es: { seguros: 'Cobertura médica privada', abogados: 'Extranjería, visados, arraigo', inmobiliarias: 'Compraventa y alquiler', gestorias: 'Trámites y documentación' },
-  en: { seguros: 'Private health coverage', abogados: 'Immigration, visas, residency', inmobiliarias: 'Buying and renting', gestorias: 'Paperwork and documentation' },
-  fr: { seguros: 'Couverture médicale privée', abogados: 'Immigration, visas, résidence', inmobiliarias: 'Achat et location', gestorias: 'Formalités et documentation' },
-  de: { seguros: 'Private Krankenversicherung', abogados: 'Einwanderung, Visa, Aufenthalt', inmobiliarias: 'Kauf und Miete', gestorias: 'Formalitäten und Dokumentation' },
-  pt: { seguros: 'Cobertura médica privada', abogados: 'Imigração, vistos, residência', inmobiliarias: 'Compra e aluguer', gestorias: 'Trâmites e documentação' },
-};
 
 const PRESUPUESTO_SCORES: Record<string, number> = {
   'menos-5000': 10, '5000-15000': 20, '15000-30000': 35, 'mas-30000': 50, 'no-seguro': 15,
@@ -56,7 +69,7 @@ const URGENCIA_SCORES: Record<string, number> = {
   'esta-semana': 30, 'este-mes': 20, 'proximo-trimestre': 10, 'solo-informacion': 5,
 };
 
-function Step1({ formData, updateFormData, errors, onAutoAdvance, t, locale }: StepProps & { locale?: Locale }) {
+function Step1({ formData, updateFormData, errors, servicios, onAutoAdvance, t }: StepProps & { locale?: Locale }) {
   const handleServicioClick = (servicioId: string) => {
     const current = formData.servicios;
     const next = current.includes(servicioId)
@@ -65,7 +78,7 @@ function Step1({ formData, updateFormData, errors, onAutoAdvance, t, locale }: S
     updateFormData('servicios', next);
   };
 
-  const descs = SERVICIO_DESCRIPTIONS[locale || 'es'] || SERVICIO_DESCRIPTIONS['es'];
+  const lista = servicios && servicios.length > 0 ? servicios : SERVICIOS_FALLBACK;
 
   return (
     <div className="space-y-3">
@@ -74,21 +87,21 @@ function Step1({ formData, updateFormData, errors, onAutoAdvance, t, locale }: S
         <p className="text-sm md:text-base text-[#6b7280]">{t.step1Subtitle}</p>
         <p className="text-xs text-[#6b7280] mt-1">Puedes elegir varios servicios</p>
       </div>
-      <div className="grid grid-cols-2 gap-3">
-        {SERVICIO_IDS.map((id) => (
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        {lista.map((s) => (
           <button
-            key={id}
+            key={s.slug}
             type="button"
-            onClick={() => handleServicioClick(id)}
-            className={`p-4 md:p-5 border-2 rounded-xl text-center transition-all duration-200 cursor-pointer ${
-              formData.servicios.includes(id)
+            onClick={() => handleServicioClick(s.slug)}
+            className={`p-3 md:p-4 border-2 rounded-xl text-center transition-all duration-200 cursor-pointer ${
+              formData.servicios.includes(s.slug)
                 ? 'border-[#1a56db] bg-gradient-to-br from-[#eff6ff] to-[#dbeafe] shadow-[0_4px_12px_rgba(26,86,219,0.15)]'
                 : 'border-gray-200 bg-white hover:border-[#1a56db] hover:bg-[#eff6ff]'
             }`}
           >
-            <div className="text-3xl md:text-4xl mb-2">{SERVICIO_ICONS[id]}</div>
-            <div className="font-bold text-sm md:text-base text-[#111827]">{t.servicios[id]}</div>
-            <div className="text-[0.72rem] md:text-xs text-[#6b7280] mt-1 leading-tight">{descs[id] || ''}</div>
+            <div className="text-2xl md:text-3xl mb-1.5">{s.icon || '•'}</div>
+            <div className="font-bold text-xs md:text-sm text-[#111827] leading-tight">{s.nombre}</div>
+            <div className="text-[0.68rem] md:text-[0.72rem] text-[#6b7280] mt-1 leading-tight">{s.descripcion_corta || ''}</div>
           </button>
         ))}
       </div>
@@ -297,11 +310,14 @@ function Step4({ formData, updateFormData, errors, t }: StepProps) {
 
 interface ContactFormClientProps {
   ciudades: { id: string; label: string }[];
+  servicios?: ServicioUI[];
   locale?: Locale;
 }
 
-export default function ContactFormClient({ ciudades, locale = 'es' }: ContactFormClientProps) {
+export default function ContactFormClient({ ciudades, servicios, locale = 'es' }: ContactFormClientProps) {
   const t = getDictionary(locale).request;
+  const listaServicios = servicios && servicios.length > 0 ? servicios : SERVICIOS_FALLBACK;
+  const nombrePorSlug: Record<string, string> = Object.fromEntries(listaServicios.map((s) => [s.slug, s.nombre]));
   const searchParams = useSearchParams();
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -341,11 +357,10 @@ export default function ContactFormClient({ ciudades, locale = 'es' }: ContactFo
     const utm_campaign = searchParams.get('utm_campaign') || '';
 
     // Si servicio viene como "abogados-elche" (slug combinado), extraer servicio y ciudad
-    const SERVICIOS_IDS = ['seguros', 'abogados', 'inmobiliarias', 'gestorias'];
     if (servicio && servicio.includes('-') && !ciudad) {
       const parts = servicio.split('-');
       const posibleServicio = parts[0];
-      if (SERVICIOS_IDS.includes(posibleServicio)) {
+      if ((SERVICIOS_ORDER_UI as readonly string[]).includes(posibleServicio)) {
         servicio = posibleServicio;
         ciudad = parts.slice(1).join('-'); // "elche" o "las-palmas" etc
       }
@@ -542,14 +557,14 @@ export default function ContactFormClient({ ciudades, locale = 'es' }: ContactFo
       }
     } else if (flowType === 'from-city') {
       switch (currentStep) {
-        case 1: return <Step1 {...common} locale={locale} onAutoAdvance={autoAdvanceToNextStep} />;
+        case 1: return <Step1 {...common} servicios={listaServicios} locale={locale} onAutoAdvance={autoAdvanceToNextStep} />;
         case 2: return <Step3 {...common} />;
         case 3: return <Step4 {...common} />;
         default: return null;
       }
     } else {
       switch (currentStep) {
-        case 1: return <Step1 {...common} locale={locale} onAutoAdvance={autoAdvanceToNextStep} />;
+        case 1: return <Step1 {...common} servicios={listaServicios} locale={locale} onAutoAdvance={autoAdvanceToNextStep} />;
         case 2: return <Step2 {...common} ciudades={ciudades} onAutoAdvance={autoAdvanceToNextStep} />;
         case 3: return <Step3 {...common} />;
         case 4: return <Step4 {...common} />;
@@ -615,7 +630,7 @@ export default function ContactFormClient({ ciudades, locale = 'es' }: ContactFo
                   >
                     <span className="text-blue-600">✓</span>
                     <span className="font-medium">
-                      {t.servicios[servicioId as keyof typeof t.servicios] ?? servicioId}
+                      {nombrePorSlug[servicioId] ?? servicioId}
                     </span>
                     <span className="text-xs text-gray-400 group-hover:text-blue-600">✏️</span>
                   </button>
