@@ -42,7 +42,7 @@ export const SERVICIOS_ORDER_UI = [
   'gimnasios', 'clubs_deportivos', 'campos_golf', 'senderismo', 'yoga', 'alpinismo',
 ];
 
-export function ordenarPorFamilia(servicios: { slug: string }[]) {
+export function ordenarPorFamilia<T extends { slug: string }>(servicios: T[]): T[] {
   return [...servicios].sort((a, b) => {
     const ia = SERVICIOS_ORDER_UI.indexOf(a.slug);
     const ib = SERVICIOS_ORDER_UI.indexOf(b.slug);
