@@ -72,22 +72,11 @@ export default function ContactPage() {
             <h2 className="mb-4">{t.contact.whatHappens}</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">{t.contact.whatHappensSubtitle}</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div className="max-w-2xl mx-auto">
             <div>
               <h3 className="text-2xl font-bold mb-8">{t.contact.ifClient}</h3>
               <div className="space-y-6">
                 {t.contact.clientSteps.map((step: any) => (
-                  <div key={step.num} className="flex items-start gap-4">
-                    <div className="text-3xl font-bold text-[#2C3F91] shrink-0" style={{ lineHeight: '1' }}>{step.num}</div>
-                    <div><h4 className="font-bold mb-1">{step.title}</h4><p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p></div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div>
-              <h3 className="text-2xl font-bold mb-8">{t.contact.ifProfessional}</h3>
-              <div className="space-y-6">
-                {t.contact.professionalSteps.map((step: any) => (
                   <div key={step.num} className="flex items-start gap-4">
                     <div className="text-3xl font-bold text-[#2C3F91] shrink-0" style={{ lineHeight: '1' }}>{step.num}</div>
                     <div><h4 className="font-bold mb-1">{step.title}</h4><p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p></div>
@@ -119,19 +108,11 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="section-blue-dark pb-0">
+      <section className="section-blue-dark">
         <div className="container-narrow pb-8 md:pb-12 text-center">
           <h2 className="mb-6" style={{ color: 'white' }}>{t.contact.needHelp}</h2>
           <p className="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto">{t.contact.needHelpDesc}</p>
           <Link href="/de/anfrage" className="btn-minimal-white">{t.contact.fillForm}</Link>
-        </div>
-      </section>
-
-      <section className="section-alt pt-0">
-        <div className="container-narrow py-8 md:py-12 text-center">
-          <h3 className="text-2xl font-bold mb-4">{t.contact.areProfessional}</h3>
-          <p className="text-lg text-gray-600 mb-6 max-w-2xl mx-auto">{t.contact.areProfessionalDesc}</p>
-          <a href="mailto:contacto@health4spain.com?subject=Partner" className="inline-flex items-center justify-center px-8 py-3 bg-[#2C3F91] text-white border-2 border-[#2C3F91] hover:bg-[#1e2d6b] hover:border-[#1e2d6b] transition-all text-sm uppercase tracking-widest font-semibold">{t.contact.requestPartnerInfo}</a>
         </div>
       </section>
     </>
