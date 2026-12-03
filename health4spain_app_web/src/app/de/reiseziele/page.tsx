@@ -87,7 +87,7 @@ export default async function DestinationsPage() {
 
       <DestinosMapaYListado
         breadcrumbs={<Breadcrumbs items={[{ label: t.common.breadcrumbHome, href: '/de' }, { label: t.destinations.title }]} />}
-        zonaHeading={t.home.zonaQuestion}
+        zonaHeading={t.landingUI.zonaQuestion}
         listadoHeading={t.destinations.chooseCityDirectly}
         regiones={regiones}
         requestUrl="/de/anfrage"
