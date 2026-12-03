@@ -99,6 +99,16 @@
    pulsar (ver arriba el Link que las envuelve). No toca .trust-strip/
    .trust-item de base, que sigue usando /es/servicios. */
 #itin-root .trust-strip--cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;margin-top:1.5rem;max-width:24rem;}
+/* 03/12/2026 (Adol): en Inicio las 3 tarjetas ya no van sueltas a todo
+   ancho debajo de las cifras — se emparejan con "tu carpeta" en la misma
+   columna que el vídeo (.hero-pair-info), así la columna de texto queda
+   a una altura parecida a la del vídeo en vez de dejar un hueco vacío
+   debajo de una sola tarjeta pequeña. A ese ancho (mitad de 36rem) no
+   caben 3 columnas sin apretar el texto: se apilan en fila, icono y
+   texto uno al lado del otro. */
+#itin-root .hero-pair-info{display:flex;flex-direction:column;gap:0.6rem;}
+#itin-root .hero-pair-info .trust-strip--cards{grid-template-columns:1fr;max-width:none;margin-top:0;}
+#itin-root .hero-pair-info a.trust-card{flex-direction:row;align-items:center;}
 #itin-root a.trust-card{display:flex;flex-direction:column;align-items:flex-start;gap:0.4rem;padding:0.7rem 0.6rem 0.8rem;border-radius:10px;background:var(--color-blue);color:var(--color-white);text-decoration:none;min-height:44px;box-shadow:0 1px 2px rgba(44,63,145,0.18);transition:transform .18s ease,box-shadow .18s ease;}
 #itin-root a.trust-card:hover,#itin-root a.trust-card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 20px -8px rgba(44,63,145,0.5);background:var(--color-blue-hover);}
 #itin-root a.trust-card .tc-ico{display:flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:999px;background:rgba(255,255,255,0.16);flex:none;}

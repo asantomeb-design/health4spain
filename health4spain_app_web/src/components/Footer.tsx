@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getServicios } from '@/lib/services';
 import { getCiudadesDestacadas } from '@/lib/ciudades';
+import { ordenarPorFamilia } from '@/lib/servicios-kit-ui';
 import { LOGO_PATHS } from '@/lib/constants';
 import { ROUTES, type Locale } from '@/lib/routes';
 import { getDictionary } from '@/lib/dictionaries';
@@ -61,7 +62,16 @@ export default async function Footer({ locale = 'es' }: FooterProps) {
   const t = getDictionary(locale);
   const r = ROUTES[locale];
 
-  const destinos = ciudadesDestacadas.map((c) => ({
+  // 03/12/2026 (Adol): el pie volcaba los 22 servicios y las ~27 ciudades
+  // destacadas enteros — desproporcionado frente al resto de la página
+  // (regla "lo que no se va a usar no se entrega"). Aquí no se decide qué es
+  // destacado (eso sigue siendo servicios_catalogo/ciudades_catalogo, una
+  // sola verdad por dato); solo se recorta cuánto enseña el pie, con el
+  // mismo patrón "ver todos" que ya tenía Destinos.
+  const serviciosFooter = ordenarPorFamilia(servicios).slice(0, 6);
+  const destinosFooter = ciudadesDestacadas.slice(0, 8);
+
+  const destinos = destinosFooter.map((c) => ({
     href: `/${locale}/${r.destinations}/${c.slug}`,
     label: c.nombre,
   }));
@@ -123,13 +133,18 @@ export default async function Footer({ locale = 'es' }: FooterProps) {
           <div>
             <h4 className="text-sm font-bold mb-6 uppercase tracking-widest text-gray-400">{t.footer.services}</h4>
             <ul className="space-y-3">
-              {servicios.map((servicio) => (
+              {serviciosFooter.map((servicio) => (
                 <li key={servicio.slug}>
                   <Link href={`/${locale}/${r.services}/${servicio.slug}`} className="text-base text-gray-300 hover:text-white hover:pl-2 transition-all">
                     {servicio.nombre_plural || servicio.nombre}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href={`/${locale}/${r.services}`} className="text-base text-accent hover:text-accent-400 font-semibold">
+                  {t.footer.viewAllServices} →
+                </Link>
+              </li>
             </ul>
           </div>
 
