@@ -19,11 +19,11 @@ export const metadata: Metadata = {
 };
 
 const categoryImages: Record<string, string> = {
-  'guias-ciudad': 'https://images.unsplash.com/photo-1585208798174-6cedd86e019a?w=1200&q=80',
-  'procedimientos': 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80',
-  'salud': 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=80',
-  'finanzas': 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=80',
-  'vida-espana': 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80',
+  'guias-ciudad': '/blog/categoria-guias-ciudad.webp',
+  'procedimientos': '/blog/categoria-procedimientos.webp',
+  'salud': '/blog/categoria-salud.webp',
+  'finanzas': '/blog/categoria-finanzas.webp',
+  'vida-espana': '/blog/categoria-vida-espana.webp',
 };
 
 interface BlogPost { slug: string; title: string; excerpt: string; category: string; published_at: string; featured_image?: string; views?: number; }
