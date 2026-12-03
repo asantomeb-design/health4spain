@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 import { getCiudades } from '@/lib/ciudades';
 import { HERO_IMAGES } from '@/lib/constants';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import DestinosDropdown from '@/components/DestinosDropdown';
+import DestinosMapaYListado from '@/components/DestinosMapaYListado';
 import { getDictionary } from '@/lib/dictionaries';
 import type { Locale } from '@/lib/routes';
 import { buildAlternates } from '@/lib/seo';
@@ -26,6 +26,24 @@ const PROVINCIA_LABELS: Record<string, (t: ReturnType<typeof getDictionary>) => 
   Girona: (t) => t.home.provinceGirona,
   Almería: (t) => t.home.provinceAlmeria,
   Granada: (t) => t.home.provinceGranada,
+};
+
+// Nombre del pin de ZonaMapPicker → label de provincia ya traducido, para
+// que DestinosMapaYListado sepa qué sección abrir (mismo mapa que /es/destinos).
+const PIN_TO_LABEL: Record<string, (t: ReturnType<typeof getDictionary>) => string> = {
+  Madrid: (t) => t.home.provinceMadrid,
+  Barcelona: (t) => t.home.provinceBarcelona,
+  Valencia: (t) => t.home.provinceValencia,
+  Alicante: (t) => t.home.provinceAlicante,
+  Murcia: (t) => t.home.regionMurcia,
+  Málaga: (t) => t.home.provinceMalaga,
+  Sevilla: (t) => t.home.provinceSevilla,
+  Granada: (t) => t.home.provinceGranada,
+  Almería: (t) => t.home.provinceAlmeria,
+  Girona: (t) => t.home.provinceGirona,
+  'Palma de Mallorca': (t) => t.home.provinceBaleares,
+  'Las Palmas de Gran Canaria': (t) => t.home.provinceLasPalmas,
+  'Santa Cruz de Tenerife': (t) => t.home.provinceTenerife,
 };
 
 export const metadata: Metadata = {
@@ -67,24 +85,27 @@ export default async function DestinationsPage() {
         </div>
       </section>
 
-      <section className="section-alt">
-        <div className="container-narrow">
-          <Breadcrumbs items={[{ label: t.common.breadcrumbHome, href: '/pt' }, { label: t.destinations.title }]} />
-          <DestinosDropdown
-            regiones={regiones}
-            requestUrl="/pt/solicitar"
-            selectPlaceholder={t.destinations.selectPlaceholder}
-            foreignPopLabel={t.destinations.foreignPop}
-            requestLabel={t.home.request}
-          />
+      <DestinosMapaYListado
+        breadcrumbs={<Breadcrumbs items={[{ label: t.common.breadcrumbHome, href: '/pt' }, { label: t.destinations.title }]} />}
+        zonaHeading={t.home.zonaQuestion}
+        listadoHeading={t.destinations.chooseCityDirectly}
+        regiones={regiones}
+        requestUrl="/pt/solicitar"
+        selectPlaceholder={t.destinations.selectPlaceholder}
+        foreignPopLabel={t.destinations.foreignPop}
+        requestLabel={t.home.request}
+        pinToLabel={Object.fromEntries(Object.entries(PIN_TO_LABEL).map(([pin, fn]) => [pin, fn(t)]))}
+        mapContainerClassName="container-narrow"
+        listContainerClassName="container-narrow"
+        footer={
           <div className="text-center mt-10 pt-10 border-t border-gray-300">
             <p className="text-gray-600 mb-4 text-sm">{t.destinations.cantFindCity}</p>
             <Link href="/pt/solicitar" className="btn-minimal">
               {t.home.requestInfo} →
             </Link>
           </div>
-        </div>
-      </section>
+        }
+      />
 
       <section className="section text-center">
         <div className="container-narrow">
