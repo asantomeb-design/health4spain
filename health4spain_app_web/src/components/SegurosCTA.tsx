@@ -13,10 +13,26 @@ import Link from 'next/link';
 interface SegurosCTAProps {
   requestUrl: string;
   ciudad: string;
+  // 03/12/2026 (Taller): opcional para no tocar la llamada ES ya en producción
+  // (cambio mínimo) — EN/FR/DE/PT pasan sus propias etiquetas.
+  labels?: {
+    talkNow: string;
+    saveLater: string;
+    saved: string;
+    keepLooking: string;
+  };
 }
 
-export default function SegurosCTA({ requestUrl, ciudad }: SegurosCTAProps) {
+const DEFAULT_LABELS = {
+  talkNow: 'hablar con un agente ahora',
+  saveLater: 'guardarlo para más tarde',
+  saved: 'guardado — te contactamos para seguirlo',
+  keepLooking: 'seguir mirando el resto',
+};
+
+export default function SegurosCTA({ requestUrl, ciudad, labels }: SegurosCTAProps) {
   const [guardado, setGuardado] = useState(false);
+  const l = labels || DEFAULT_LABELS;
 
   function guardarInteres() {
     try {
@@ -32,16 +48,16 @@ export default function SegurosCTA({ requestUrl, ciudad }: SegurosCTAProps) {
 
   return (
     <div className="fam-cta-group" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '1rem' }}>
-      <Link href={requestUrl} className="btn">hablar con un agente ahora</Link>
+      <Link href={requestUrl} className="btn">{l.talkNow}</Link>
       {guardado ? (
         <span className="item-chip" style={{ cursor: 'default' }}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l4 4L19 7" /></svg>
-          guardado — te contactamos para seguirlo
+          {l.saved}
         </span>
       ) : (
-        <button type="button" onClick={guardarInteres} className="btn-outline">guardarlo para más tarde</button>
+        <button type="button" onClick={guardarInteres} className="btn-outline">{l.saveLater}</button>
       )}
-      <a href="#resto-del-kit" className="btn-outline">seguir mirando el resto</a>
+      <a href="#resto-del-kit" className="btn-outline">{l.keepLooking}</a>
     </div>
   );
 }
