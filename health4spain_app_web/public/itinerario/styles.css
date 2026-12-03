@@ -46,6 +46,10 @@
 #itin-root .hero{background:var(--color-white);padding:3rem 0 0;}
 #itin-root .hero-grid{display:grid;grid-template-columns:1fr;gap:2rem;align-items:start;}
 @media(min-width:900px){ #itin-root .hero-grid{grid-template-columns:1.05fr 0.95fr;gap:3rem;} }
+/* 03/12/2026: tope de ancho del hero — sin él, las líneas de texto y el
+   bloque vídeo+carpeta se estiran a todo el .container (74rem) en
+   escritorio, fuera de la medida de lectura de la regla 5 del Taller. */
+#itin-root .hero-copy{max-width:36rem;}
 #itin-root .hero-copy p.lead{margin:1.1rem 0 1.75rem;}
 #itin-root .hero-copy h1{font-size:2.5rem;}
 @media(min-width:860px){#itin-root .hero-copy h1{font-size:4.25rem;}}
@@ -64,10 +68,12 @@
 #itin-root .reel-embed{border-radius:8px;overflow:hidden;position:relative;display:block;background:linear-gradient(160deg,#1c2a5e,#0f1838);border:1px solid var(--color-gray-border);}
 #itin-root .reel-embed::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(15,24,56,0.92) 0%,rgba(15,24,56,0.35) 55%,rgba(15,24,56,0.1) 100%);}
 #itin-root .reel-embed.featured{aspect-ratio:4/5;}
-/* 03/12/2026: en Inicio el vídeo va debajo del texto, no al lado —
-   contenido, no a toda la anchura del contenedor. */
-#itin-root .reel-embed--below{max-width:19rem;margin:2rem auto 0;}
-@media(min-width:900px){#itin-root .reel-embed--below{margin:2.5rem 0 0;}}
+/* 03/12/2026: en Inicio el vídeo va emparejado con la tarjeta de "tu
+   carpeta" en una fila (.hero-pair reutiliza .ph-row) — no en paralelo
+   al texto entero, ni solo debajo con un hueco grande encima. Cada
+   tarjeta a su altura natural (no estiradas a la misma), por eso
+   align-items:start en vez del stretch por defecto del grid. */
+#itin-root .hero-pair{margin-top:1.4rem;align-items:start;}
 #itin-root .reel-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:contain;object-position:center;}
 /* sin vídeo que mostrar en pausa (no hay poster): se oculta el panel
    entero en vez de dejar una caja oscura vacía */
