@@ -20,7 +20,9 @@ const LANGUAGES = [
 const SOCIAL_LINKS = [
   { name: 'LinkedIn', href: 'https://linkedin.com/company/health4spain' },
   { name: 'Facebook', href: 'https://facebook.com/health4spain' },
-  { name: 'Instagram', href: 'https://instagram.com/health4spain' },
+  // cuenta real confirmada: @health4spain.es (el handle "health4spain" sin
+  // ".es" no existe/no carga)
+  { name: 'Instagram', href: 'https://instagram.com/health4spain.es' },
   { name: 'Twitter', href: 'https://twitter.com/health4spain' },
 ];
 
