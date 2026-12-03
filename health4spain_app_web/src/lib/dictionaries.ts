@@ -185,7 +185,7 @@ const es = {
     metaDesc: 'Health4Spain es tecnología y marketing de COASEMED, S.L.: tu seguro de salud lo revisa un mediador inscrito en la DGSFP, y el resto, una red real de colaboradores.',
     title: 'Nosotros',
     subtitle: 'tu ruta para instalarte en España: el seguro de salud te lo resuelve un mediador inscrito en la DGSFP, y para el resto, una red real de colaboradores.',
-    intro: 'Cada año, miles de personas deciden establecerse en España. El proceso puede ser complejo: seguro de salud, visado, vivienda, trámites administrativos. Health4Spain es una marca de COASEMED, S.L., una empresa de tecnología y marketing digital — no somos mediadores de seguros ni asesores. Tu seguro de salud lo revisa siempre un mediador inscrito en la DGSFP (ASISA o KUBEO, según el caso), nunca COASEMED directamente; para el resto del proceso contamos con una red real de colaboradores: abogados, gestorías e inmobiliarias.',
+    intro: 'Cada año, miles de personas deciden establecerse en España. El proceso puede ser complejo: seguro de salud, visado, vivienda, trámites administrativos. Health4Spain es una marca de COASEMED, S.L., una empresa de tecnología y marketing digital — no somos mediadores de seguros ni asesores. Tu seguro de salud lo revisa siempre un mediador inscrito en la DGSFP, nunca COASEMED directamente; para el resto del proceso contamos con una red real de colaboradores: abogados, gestorías e inmobiliarias.',
     mission: 'Misión',
     missionDesc: 'Simplificar el proceso de instalarte en España: tu seguro, revisado por un mediador inscrito en la DGSFP, y el resto, por una red real de colaboradores.',
     vision: 'Visión',
@@ -211,7 +211,7 @@ const es = {
     inNumbers: 'Health4Spain en Números',
     whyTrust: '¿Por Qué Confiar en Nosotros?',
     trustItems: [
-      { title: '¿quién te atiende?', desc: 'COASEMED es tecnología y marketing: no media, no asesora ni compara. Quien revisa tu seguro es un mediador inscrito en la DGSFP (ASISA o KUBEO), nunca COASEMED directamente.' },
+      { title: '¿quién te atiende?', desc: 'COASEMED es tecnología y marketing: no media, no asesora ni compara. Quien revisa tu seguro es un mediador inscrito en la DGSFP, nunca COASEMED directamente.' },
       { title: 'no vendemos piso ni gestoría', desc: 'Eso lo resuelve quien lo hace de verdad — abogado, gestoría, inmobiliaria u otro colaborador de la red. Nosotros te conectamos con esa persona, no lo hacemos nosotros.' },
       { title: 'sin promesas de precio ni de aceptación', desc: 'Tu expediente lo revisa un consultor antes de prometerte nada. Aquí no se fija precio ni se garantiza cobertura sin verlo primero.' },
       { title: 'tus datos, protegidos', desc: 'Cumplimos el RGPD: tus datos solo se usan para ponerte en contacto con quien corresponde, nunca se venden a terceros.' },
@@ -378,7 +378,7 @@ const es = {
     metaDesc: 'Únete a la red de colaboradores de Health4Spain: abogados, gestorías, inmobiliarias y otros servicios para extranjeros en España. Sin comisión, sin cuota de alta.',
     title: 'Red de Colaboradores',
     subtitle: 'Health4Spain detecta la necesidad real de cada persona — por categoría, ciudad e idioma — y la deriva a la red de colaboradores del grupo. Tú decides tus condiciones con cada cliente.',
-    intro: 'Health4Spain es una marca de COASEMED, S.L., una empresa de tecnología y marketing digital: no mediamos, no asesoramos, no comparamos y no cobramos comisión por tu trabajo. Detectamos la necesidad de cada persona por categoría y ciudad, y te la derivamos directamente. El seguro de salud sigue un circuito aparte, gestionado siempre por un mediador inscrito en la DGSFP (ASISA o KUBEO).',
+    intro: 'Health4Spain es una marca de COASEMED, S.L., una empresa de tecnología y marketing digital: no mediamos, no asesoramos, no comparamos y no cobramos comisión por tu trabajo. Detectamos la necesidad de cada persona por categoría y ciudad, y te la derivamos directamente. El seguro de salud sigue un circuito aparte, gestionado siempre por un mediador inscrito en la DGSFP.',
     benefits: 'Qué Te Ofrece la Red',
     benefitsItems: [
       'Red de colaboradores por categoría y ciudad, no un listado genérico',
@@ -552,7 +552,7 @@ const es = {
     antesDeDecidir: [
       { titulo: '¿seguro o visado?', texto: 'el consulado o tu renovación piden un seguro de salud vigente, sin copagos ni carencias. si no lo tienes así, te lo rechazan.' },
       { titulo: 'no vendemos piso ni gestoría', texto: 'eso lo resuelve quien lo hace de verdad — abogado, gestoría, inmobiliaria u otro colaborador de la red. nosotros te conectamos con esa persona, no lo hacemos nosotros.' },
-      { titulo: '¿quién te atiende?', texto: 'COASEMED es tecnología y marketing: no media, no asesora ni compara. quien revisa tu seguro es un mediador inscrito en la DGSFP (ASISA o KUBEO), nunca COASEMED directamente.' },
+      { titulo: '¿quién te atiende?', texto: 'COASEMED es tecnología y marketing: no media, no asesora ni compara. quien revisa tu seguro es un mediador inscrito en la DGSFP, nunca COASEMED directamente.' },
       { titulo: 'sin promesas de precio ni de aceptación', texto: 'tu expediente lo revisa un consultor antes de prometerte nada. aquí no se fija precio ni se garantiza cobertura sin verlo primero.' },
     ],
     elegirPerfilLabel: '¿a qué vienes?',
@@ -862,7 +862,7 @@ const en: typeof es = {
     metaDesc: 'Health4Spain is technology and marketing by COASEMED, S.L.: your health insurance is reviewed by a broker registered with the DGSFP, and everything else, by a real network of collaborators.',
     title: 'About Us',
     subtitle: 'your route to settling in Spain: health insurance handled by a broker registered with the DGSFP, and a real network of collaborators for everything else.',
-    intro: 'Every year, thousands of people decide to settle in Spain. The process can be complex: health insurance, visas, finding a home, administrative procedures. Health4Spain is a brand of COASEMED, S.L., a technology and digital marketing company — we are not insurance brokers or advisors. Your health insurance is always reviewed by a broker registered with the DGSFP (ASISA or KUBEO, depending on the case), never by COASEMED directly; for everything else we have a real network of collaborators: lawyers, admin agencies and estate agents.',
+    intro: 'Every year, thousands of people decide to settle in Spain. The process can be complex: health insurance, visas, finding a home, administrative procedures. Health4Spain is a brand of COASEMED, S.L., a technology and digital marketing company — we are not insurance brokers or advisors. Your health insurance is always reviewed by a broker registered with the DGSFP, never by COASEMED directly; for everything else we have a real network of collaborators: lawyers, admin agencies and estate agents.',
     mission: 'Mission',
     missionDesc: 'Simplify the process of settling in Spain: your insurance, reviewed by a broker registered with the DGSFP, and everything else, by a real network of collaborators.',
     vision: 'Vision',
@@ -888,7 +888,7 @@ const en: typeof es = {
     inNumbers: 'Health4Spain in Numbers',
     whyTrust: 'Why Trust Us?',
     trustItems: [
-      { title: 'who looks after you?', desc: 'COASEMED is technology and marketing: it doesn\'t broker, advise or compare. Your insurance is reviewed by a broker registered with the DGSFP (ASISA or KUBEO), never by COASEMED directly.' },
+      { title: 'who looks after you?', desc: 'COASEMED is technology and marketing: it doesn\'t broker, advise or compare. Your insurance is reviewed by a broker registered with the DGSFP, never by COASEMED directly.' },
       { title: 'we don\'t sell housing or admin services', desc: 'That\'s handled by whoever actually does it — a lawyer, an admin agency, an estate agent or another partner in the network. We connect you with that person, we don\'t do it ourselves.' },
       { title: 'no promises on price or acceptance', desc: 'Your file is reviewed by a consultant before anything is promised. No price is fixed and no cover is guaranteed without seeing it first.' },
       { title: 'your data, protected', desc: 'We comply with GDPR: your data is only used to put you in touch with the right person, and is never sold to third parties.' },
@@ -1049,7 +1049,7 @@ const en: typeof es = {
     metaDesc: 'Join the Health4Spain collaborator network: lawyers, administrative agents, real estate and other services for foreigners in Spain. No commission, no sign-up fee.',
     title: 'Collaborator Network',
     subtitle: 'Health4Spain detects each person\'s real need — by category, city and language — and routes it to the group\'s collaborator network. You set your own terms with each client.',
-    intro: 'Health4Spain is a brand of COASEMED, S.L., a technology and digital marketing company: we don\'t mediate, advise, compare or take a commission on your work. We detect each person\'s need by category and city, and route it straight to you. Health insurance follows a separate circuit, always handled by a mediator registered with the DGSFP (ASISA or KUBEO).',
+    intro: 'Health4Spain is a brand of COASEMED, S.L., a technology and digital marketing company: we don\'t mediate, advise, compare or take a commission on your work. We detect each person\'s need by category and city, and route it straight to you. Health insurance follows a separate circuit, always handled by a mediator registered with the DGSFP.',
     benefits: 'What the Network Offers You',
     benefitsItems: [
       'A collaborator network by category and city, not a generic listing',
@@ -1223,7 +1223,7 @@ const en: typeof es = {
     antesDeDecidir: [
       { titulo: 'insurance or visa?', texto: 'the consulate or your renewal requires valid health insurance, with no copays or waiting periods. without that, it gets rejected.' },
       { titulo: 'we don\'t sell housing or admin services', texto: 'that\'s handled by whoever actually does it — a lawyer, an admin agency, an estate agent or another partner in the network. we connect you with that person, we don\'t do it ourselves.' },
-      { titulo: 'who looks after you?', texto: 'COASEMED is technology and marketing: it doesn\'t broker, advise or compare. your insurance is reviewed by a broker registered with the DGSFP (ASISA or KUBEO), never by COASEMED directly.' },
+      { titulo: 'who looks after you?', texto: 'COASEMED is technology and marketing: it doesn\'t broker, advise or compare. your insurance is reviewed by a broker registered with the DGSFP, never by COASEMED directly.' },
       { titulo: 'no promises on price or acceptance', texto: 'your file is reviewed by a consultant before anything is promised. no price is fixed and no cover is guaranteed without seeing it first.' },
     ],
     elegirPerfilLabel: 'what brings you here?',
@@ -1418,14 +1418,14 @@ const fr: typeof es = {
   about: {
     metaTitle: 'À Propos - Health4Spain', metaDesc: 'Health4Spain est la technologie et le marketing de COASEMED, S.L. : votre assurance santé est examinée par un courtier inscrit à la DGSFP, le reste par un vrai réseau de partenaires.',
     title: 'À Propos', subtitle: 'votre route pour vous installer en Espagne : l\'assurance santé confiée à un courtier inscrit à la DGSFP, et un vrai réseau de partenaires pour le reste.',
-    intro: 'Chaque année, des milliers de personnes décident de s\'installer en Espagne. Le processus peut être complexe. Health4Spain est une marque de COASEMED, S.L., une entreprise de technologie et de marketing digital — nous ne sommes ni courtiers ni conseillers en assurance. Votre assurance santé est toujours examinée par un courtier inscrit à la DGSFP (ASISA ou KUBEO), jamais par COASEMED directement ; pour le reste, un vrai réseau de partenaires : avocats, gestorías et agences immobilières.',
+    intro: 'Chaque année, des milliers de personnes décident de s\'installer en Espagne. Le processus peut être complexe. Health4Spain est une marque de COASEMED, S.L., une entreprise de technologie et de marketing digital — nous ne sommes ni courtiers ni conseillers en assurance. Votre assurance santé est toujours examinée par un courtier inscrit à la DGSFP, jamais par COASEMED directement ; pour le reste, un vrai réseau de partenaires : avocats, gestorías et agences immobilières.',
     mission: 'Mission', missionDesc: 'Simplifier l\'installation en Espagne : votre assurance, examinée par un courtier inscrit à la DGSFP, et le reste, par un vrai réseau de partenaires.', vision: 'Vision', visionDesc: 'Être la plateforme de référence pour les étrangers.', values: 'Valeurs', valuesDesc: 'Transparence, clarté sur qui fait quoi, et un « non » quand nous ne pouvons pas aider.',
     howWeWork: 'Comment Nous Travaillons', howWeWorkSubtitle: 'Pour vous et pour les partenaires du réseau',
     forYou: 'Pour Vous', forYouItems: ['Sans frais pour le contact', 'Votre assurance santé examinée par un courtier inscrit à la DGSFP, pas un algorithme', 'Vous décidez librement avec qui continuer', 'Sans engagement'],
     forProfessionals: 'Pour les Partenaires', forProfessionalItems: ['Réseau de partenaires par catégorie et ville, pas un annuaire générique', 'Contacts déjà filtrés par un besoin réel', 'Visibilité sur health4spain.com et dans tout le groupe', 'Inscription au réseau de partenaires Health4Spain sur coasemed.com'],
     inNumbers: 'Health4Spain en Chiffres', whyTrust: 'Pourquoi Nous Faire Confiance ?',
     trustItems: [
-      { title: 'qui s\'occupe de vous ?', desc: 'COASEMED est une entreprise de technologie et de marketing : elle ne fait ni médiation, ni conseil, ni comparaison. Votre assurance est examinée par un courtier inscrit à la DGSFP (ASISA ou KUBEO), jamais par COASEMED directement.' },
+      { title: 'qui s\'occupe de vous ?', desc: 'COASEMED est une entreprise de technologie et de marketing : elle ne fait ni médiation, ni conseil, ni comparaison. Votre assurance est examinée par un courtier inscrit à la DGSFP, jamais par COASEMED directement.' },
       { title: 'nous ne vendons ni logement ni gestoría', desc: 'Cela, c\'est celui qui le fait vraiment qui s\'en charge — avocat, gestoría, agence immobilière ou un autre partenaire du réseau. Nous vous mettons en relation avec cette personne, nous ne le faisons pas nous-mêmes.' },
       { title: 'aucune promesse de prix ni d\'acceptation', desc: 'Votre dossier est examiné par un consultant avant toute promesse. Aucun prix n\'est fixé ni aucune couverture garantie sans l\'avoir d\'abord étudié.' },
       { title: 'vos données, protégées', desc: 'Nous respectons le RGPD : vos données servent uniquement à vous mettre en relation avec la bonne personne, jamais vendues à des tiers.' },
@@ -1450,7 +1450,7 @@ const fr: typeof es = {
     metaDesc: 'Rejoignez le réseau de collaborateurs Health4Spain : avocats, gestionnaires, immobilier et autres services pour les étrangers en Espagne. Sans commission, sans frais d\'inscription.',
     title: 'Réseau de Collaborateurs',
     subtitle: 'Health4Spain détecte le besoin réel de chaque personne — par catégorie, ville et langue — et le transmet au réseau de collaborateurs du groupe. Vous fixez vos propres conditions avec chaque client.',
-    intro: 'Health4Spain est une marque de COASEMED, S.L., une entreprise de technologie et de marketing digital : nous ne médions pas, ne conseillons pas, ne comparons pas et ne prenons aucune commission sur votre travail. Nous détectons le besoin de chaque personne par catégorie et ville, et vous le transmettons directement. L\'assurance santé suit un circuit séparé, toujours géré par un médiateur inscrit auprès de la DGSFP (ASISA ou KUBEO).',
+    intro: 'Health4Spain est une marque de COASEMED, S.L., une entreprise de technologie et de marketing digital : nous ne médions pas, ne conseillons pas, ne comparons pas et ne prenons aucune commission sur votre travail. Nous détectons le besoin de chaque personne par catégorie et ville, et vous le transmettons directement. L\'assurance santé suit un circuit séparé, toujours géré par un médiateur inscrit auprès de la DGSFP.',
     benefits: 'Ce Que Le Réseau Vous Offre',
     benefitsItems: [
       'Un réseau de collaborateurs par catégorie et ville, pas une liste générique',
@@ -1589,7 +1589,7 @@ const fr: typeof es = {
     antesDeDecidir: [
       { titulo: 'assurance ou visa ?', texto: 'le consulat ou votre renouvellement exige une assurance santé en vigueur, sans copaiement ni délai de carence. sans cela, le dossier est refusé.' },
       { titulo: 'nous ne vendons ni logement ni gestoría', texto: 'cela, c\'est celui qui le fait vraiment qui s\'en charge — avocat, gestoría, agence immobilière ou un autre partenaire du réseau. nous vous mettons en relation avec cette personne, nous ne le faisons pas nous-mêmes.' },
-      { titulo: 'qui s\'occupe de vous ?', texto: 'COASEMED est une entreprise de technologie et de marketing : elle ne fait ni médiation, ni conseil, ni comparaison. votre assurance est examinée par un courtier inscrit à la DGSFP (ASISA ou KUBEO), jamais par COASEMED directement.' },
+      { titulo: 'qui s\'occupe de vous ?', texto: 'COASEMED est une entreprise de technologie et de marketing : elle ne fait ni médiation, ni conseil, ni comparaison. votre assurance est examinée par un courtier inscrit à la DGSFP, jamais par COASEMED directement.' },
       { titulo: 'aucune promesse de prix ni d\'acceptation', texto: 'votre dossier est examiné par un consultant avant toute promesse. aucun prix n\'est fixé ni aucune couverture garantie sans l\'avoir d\'abord étudié.' },
     ],
     elegirPerfilLabel: 'quel est votre motif ?',
@@ -1784,14 +1784,14 @@ const de: typeof es = {
   about: {
     metaTitle: 'Über Uns - Health4Spain', metaDesc: 'Health4Spain ist Technologie und Marketing von COASEMED, S.L.: Ihre Krankenversicherung prüft ein bei der DGSFP registrierter Vermittler, den Rest ein echtes Partner-Netzwerk.',
     title: 'Über Uns', subtitle: 'Ihr Weg zum Leben in Spanien: die Krankenversicherung übernimmt ein bei der DGSFP registrierter Vermittler, für alles andere ein echtes Partner-Netzwerk.',
-    intro: 'Jedes Jahr entscheiden sich Tausende von Menschen, sich in Spanien niederzulassen. Der Prozess kann komplex sein. Health4Spain ist eine Marke der COASEMED, S.L., ein Unternehmen für Technologie und digitales Marketing — wir sind weder Versicherungsvermittler noch Berater. Ihre Krankenversicherung prüft immer ein bei der DGSFP registrierter Vermittler (ASISA oder KUBEO), niemals COASEMED direkt; für alles andere gibt es ein echtes Partner-Netzwerk: Anwälte, Behördenagenturen und Immobilienmakler.',
+    intro: 'Jedes Jahr entscheiden sich Tausende von Menschen, sich in Spanien niederzulassen. Der Prozess kann komplex sein. Health4Spain ist eine Marke der COASEMED, S.L., ein Unternehmen für Technologie und digitales Marketing — wir sind weder Versicherungsvermittler noch Berater. Ihre Krankenversicherung prüft immer ein bei der DGSFP registrierter Vermittler, niemals COASEMED direkt; für alles andere gibt es ein echtes Partner-Netzwerk: Anwälte, Behördenagenturen und Immobilienmakler.',
     mission: 'Mission', missionDesc: 'Die Ansiedlung in Spanien vereinfachen: Ihre Versicherung, geprüft von einem bei der DGSFP registrierten Vermittler, und alles andere von einem echten Partner-Netzwerk.', vision: 'Vision', visionDesc: 'Die Referenzplattform für Ausländer sein.', values: 'Werte', valuesDesc: 'Transparenz, Klarheit darüber, wer was macht, und ein „Nein", wenn wir nicht helfen können.',
     howWeWork: 'Wie Wir Arbeiten', howWeWorkSubtitle: 'Für Sie und für die Partner im Netzwerk',
     forYou: 'Für Sie', forYouItems: ['Kein Aufpreis für die Kontaktaufnahme', 'Ihre Krankenversicherung prüft ein bei der DGSFP registrierter Vermittler, kein Algorithmus', 'Sie entscheiden frei, mit wem Sie weitermachen', 'Ohne Verpflichtung'],
     forProfessionals: 'Für Partner', forProfessionalItems: ['Partner-Netzwerk nach Kategorie und Stadt, kein generisches Verzeichnis', 'Kontakte, bereits nach echtem Bedarf gefiltert', 'Sichtbarkeit auf health4spain.com und in der ganzen Gruppe', 'Anmeldung zum Health4Spain-Partnernetzwerk auf coasemed.com'],
     inNumbers: 'Health4Spain in Zahlen', whyTrust: 'Warum Uns Vertrauen?',
     trustItems: [
-      { title: 'wer betreut Sie?', desc: 'COASEMED ist Technologie und Marketing: es vermittelt nicht, berät nicht und vergleicht nicht. Ihre Versicherung prüft ein bei der DGSFP registrierter Vermittler (ASISA oder KUBEO), niemals COASEMED direkt.' },
+      { title: 'wer betreut Sie?', desc: 'COASEMED ist Technologie und Marketing: es vermittelt nicht, berät nicht und vergleicht nicht. Ihre Versicherung prüft ein bei der DGSFP registrierter Vermittler, niemals COASEMED direkt.' },
       { title: 'wir verkaufen weder Wohnungen noch Behördenservice', desc: 'Das übernimmt, wer es wirklich macht — Anwalt, Behördenagentur, Immobilienmakler oder ein anderer Partner des Netzwerks. Wir verbinden Sie mit dieser Person, wir machen es nicht selbst.' },
       { title: 'keine Versprechen zu Preis oder Annahme', desc: 'Ihr Antrag wird von einem Berater geprüft, bevor etwas versprochen wird. Hier wird kein Preis festgelegt und keine Deckung garantiert, ohne ihn vorher gesehen zu haben.' },
       { title: 'Ihre Daten, geschützt', desc: 'Wir halten die DSGVO ein: Ihre Daten werden nur verwendet, um Sie mit der richtigen Person zu verbinden, niemals an Dritte verkauft.' },
@@ -1816,7 +1816,7 @@ const de: typeof es = {
     metaDesc: 'Treten Sie dem Health4Spain-Kollaborateurs-Netzwerk bei: Anwälte, Verwaltungsberater, Immobilien und weitere Dienstleistungen für Ausländer in Spanien. Ohne Provision, ohne Anmeldegebühr.',
     title: 'Kollaborateurs-Netzwerk',
     subtitle: 'Health4Spain erkennt den konkreten Bedarf jeder Person — nach Kategorie, Stadt und Sprache — und leitet ihn an das Kollaborateurs-Netzwerk der Gruppe weiter. Sie legen Ihre eigenen Konditionen mit jedem Kunden fest.',
-    intro: 'Health4Spain ist eine Marke von COASEMED, S.L., einem Technologie- und Digitalmarketing-Unternehmen: Wir vermitteln nicht, beraten nicht, vergleichen nicht und erheben keine Provision auf Ihre Arbeit. Wir erkennen den Bedarf jeder Person nach Kategorie und Stadt und leiten ihn direkt an Sie weiter. Die Krankenversicherung läuft über einen eigenen Kreislauf, stets betreut von einem bei der DGSFP registrierten Vermittler (ASISA oder KUBEO).',
+    intro: 'Health4Spain ist eine Marke von COASEMED, S.L., einem Technologie- und Digitalmarketing-Unternehmen: Wir vermitteln nicht, beraten nicht, vergleichen nicht und erheben keine Provision auf Ihre Arbeit. Wir erkennen den Bedarf jeder Person nach Kategorie und Stadt und leiten ihn direkt an Sie weiter. Die Krankenversicherung läuft über einen eigenen Kreislauf, stets betreut von einem bei der DGSFP registrierten Vermittler.',
     benefits: 'Was Das Netzwerk Ihnen Bietet',
     benefitsItems: [
       'Ein Kollaborateurs-Netzwerk nach Kategorie und Stadt, keine generische Liste',
@@ -1955,7 +1955,7 @@ const de: typeof es = {
     antesDeDecidir: [
       { titulo: 'Versicherung oder Visum?', texto: 'das Konsulat oder Ihre Verlängerung verlangt eine gültige Krankenversicherung, ohne Zuzahlungen oder Wartezeiten. ohne das wird der Antrag abgelehnt.' },
       { titulo: 'wir verkaufen weder Wohnungen noch Behördenservice', texto: 'das übernimmt, wer es wirklich macht — Anwalt, Behördenagentur, Immobilienmakler oder ein anderer Partner des Netzwerks. wir verbinden Sie mit dieser Person, wir machen es nicht selbst.' },
-      { titulo: 'wer betreut Sie?', texto: 'COASEMED ist Technologie und Marketing: es vermittelt nicht, berät nicht und vergleicht nicht. Ihre Versicherung prüft ein bei der DGSFP registrierter Vermittler (ASISA oder KUBEO), niemals COASEMED direkt.' },
+      { titulo: 'wer betreut Sie?', texto: 'COASEMED ist Technologie und Marketing: es vermittelt nicht, berät nicht und vergleicht nicht. Ihre Versicherung prüft ein bei der DGSFP registrierter Vermittler, niemals COASEMED direkt.' },
       { titulo: 'keine Versprechen zu Preis oder Annahme', texto: 'Ihr Antrag wird von einem Berater geprüft, bevor etwas versprochen wird. hier wird kein Preis festgelegt und keine Deckung garantiert, ohne ihn vorher gesehen zu haben.' },
     ],
     elegirPerfilLabel: 'was ist Ihr Grund?',
@@ -2150,14 +2150,14 @@ const pt: typeof es = {
   about: {
     metaTitle: 'Sobre Nós - Health4Spain', metaDesc: 'A Health4Spain é tecnologia e marketing da COASEMED, S.L.: o seu seguro de saúde é analisado por um mediador inscrito na DGSFP, e o resto, por uma rede real de colaboradores.',
     title: 'Sobre Nós', subtitle: 'a sua rota para se instalar em Espanha: o seguro de saúde a cargo de um mediador inscrito na DGSFP, e uma rede real de colaboradores para o resto.',
-    intro: 'Todos os anos, milhares de pessoas decidem estabelecer-se em Espanha. O processo pode ser complexo. A Health4Spain é uma marca da COASEMED, S.L., uma empresa de tecnologia e marketing digital — não somos mediadores de seguros nem consultores. O seu seguro de saúde é sempre analisado por um mediador inscrito na DGSFP (ASISA ou KUBEO), nunca pela COASEMED diretamente; para o resto, temos uma rede real de colaboradores: advogados, gestorías e imobiliárias.',
+    intro: 'Todos os anos, milhares de pessoas decidem estabelecer-se em Espanha. O processo pode ser complexo. A Health4Spain é uma marca da COASEMED, S.L., uma empresa de tecnologia e marketing digital — não somos mediadores de seguros nem consultores. O seu seguro de saúde é sempre analisado por um mediador inscrito na DGSFP, nunca pela COASEMED diretamente; para o resto, temos uma rede real de colaboradores: advogados, gestorías e imobiliárias.',
     mission: 'Missão', missionDesc: 'Simplificar a instalação em Espanha: o seu seguro, analisado por um mediador inscrito na DGSFP, e o resto, por uma rede real de colaboradores.', vision: 'Visão', visionDesc: 'Ser a plataforma de referência para estrangeiros.', values: 'Valores', valuesDesc: 'Transparência, clareza sobre quem faz o quê, e um «não» quando não podemos ajudar.',
     howWeWork: 'Como Trabalhamos', howWeWorkSubtitle: 'Para si e para os colaboradores da rede',
     forYou: 'Para Si', forYouItems: ['Sem custo no contacto', 'O seu seguro de saúde analisado por um mediador inscrito na DGSFP, não um algoritmo', 'Você decide livremente com quem continuar', 'Sem compromisso'],
     forProfessionals: 'Para Colaboradores', forProfessionalItems: ['Rede de colaboradores por categoria e cidade, não um diretório genérico', 'Contactos já filtrados por uma necessidade real', 'Visibilidade em health4spain.com e em todo o grupo', 'Inscrição na rede de colaboradores Health4Spain em coasemed.com'],
     inNumbers: 'Health4Spain em Números', whyTrust: 'Porquê Confiar em Nós?',
     trustItems: [
-      { title: 'quem o/a atende?', desc: 'A COASEMED é tecnologia e marketing: não medeia, não aconselha nem compara. Quem analisa o seu seguro é um mediador inscrito na DGSFP (ASISA ou KUBEO), nunca a COASEMED diretamente.' },
+      { title: 'quem o/a atende?', desc: 'A COASEMED é tecnologia e marketing: não medeia, não aconselha nem compara. Quem analisa o seu seguro é um mediador inscrito na DGSFP, nunca a COASEMED diretamente.' },
       { title: 'não vendemos casa nem gestoría', desc: 'Isso resolve-o quem o faz de verdade — advogado, gestoría, imobiliária ou outro colaborador da rede. Nós ligamo-lo a essa pessoa, não o fazemos nós.' },
       { title: 'sem promessas de preço nem de aceitação', desc: 'O seu processo é analisado por um consultor antes de qualquer promessa. Aqui não se fixa preço nem se garante cobertura sem a ver primeiro.' },
       { title: 'os seus dados, protegidos', desc: 'Cumprimos o RGPD: os seus dados só servem para o ligar à pessoa certa, nunca são vendidos a terceiros.' },
@@ -2182,7 +2182,7 @@ const pt: typeof es = {
     metaDesc: 'Junte-se à rede de colaboradores da Health4Spain: advogados, gestorias, imobiliárias e outros serviços para estrangeiros em Espanha. Sem comissão, sem taxa de adesão.',
     title: 'Rede de Colaboradores',
     subtitle: 'A Health4Spain deteta a necessidade real de cada pessoa — por categoria, cidade e idioma — e encaminha-a para a rede de colaboradores do grupo. Você define as suas próprias condições com cada cliente.',
-    intro: 'A Health4Spain é uma marca da COASEMED, S.L., uma empresa de tecnologia e marketing digital: não mediamos, não aconselhamos, não comparamos nem cobramos comissão sobre o seu trabalho. Detetamos a necessidade de cada pessoa por categoria e cidade, e encaminhamo-la diretamente para si. O seguro de saúde segue um circuito à parte, sempre gerido por um mediador inscrito na DGSFP (ASISA ou KUBEO).',
+    intro: 'A Health4Spain é uma marca da COASEMED, S.L., uma empresa de tecnologia e marketing digital: não mediamos, não aconselhamos, não comparamos nem cobramos comissão sobre o seu trabalho. Detetamos a necessidade de cada pessoa por categoria e cidade, e encaminhamo-la diretamente para si. O seguro de saúde segue um circuito à parte, sempre gerido por um mediador inscrito na DGSFP.',
     benefits: 'O Que a Rede Lhe Oferece',
     benefitsItems: [
       'Uma rede de colaboradores por categoria e cidade, não uma lista genérica',
@@ -2321,7 +2321,7 @@ const pt: typeof es = {
     antesDeDecidir: [
       { titulo: 'seguro ou visto?', texto: 'o consulado ou a sua renovação exige um seguro de saúde em vigor, sem copagamentos nem carências. sem isso, o pedido é recusado.' },
       { titulo: 'não vendemos habitação nem gestoria', texto: 'isso resolve-o quem o faz de verdade — advogado, gestoria, imobiliária ou outro parceiro da rede. nós ligamo-lo a essa pessoa, não o fazemos nós.' },
-      { titulo: 'quem o/a atende?', texto: 'a COASEMED é tecnologia e marketing: não medeia, não aconselha nem compara. quem analisa o seu seguro é um mediador inscrito na DGSFP (ASISA ou KUBEO), nunca a COASEMED diretamente.' },
+      { titulo: 'quem o/a atende?', texto: 'a COASEMED é tecnologia e marketing: não medeia, não aconselha nem compara. quem analisa o seu seguro é um mediador inscrito na DGSFP, nunca a COASEMED diretamente.' },
       { titulo: 'sem promessas de preço nem de aceitação', texto: 'o seu processo é analisado por um consultor antes de prometer seja o que for. aqui não se fixa preço nem se garante cobertura sem o ver primeiro.' },
     ],
     elegirPerfilLabel: 'qual é o seu motivo?',
