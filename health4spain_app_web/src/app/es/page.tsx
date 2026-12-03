@@ -41,14 +41,19 @@ export default function HomePage() {
             <div className="hero-ctas">
               <Link href={`/${LOCALE}/${r.route}`} className="btn">ver mi ruta →</Link>
             </div>
-            <div className="jump-nav jump-nav--one">
-              <Link href={`/${LOCALE}/${r.route}`} className="jump-card">
+            <div className="ph-row hero-pair">
+              <Link href={`/${LOCALE}/${r.route}#carpetaBox`} className="jump-card">
                 <span className="jc-ico">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" /></svg>
                 </span>
                 <span className="jc-tt">tu carpeta</span>
                 <span className="jc-ds">sigue tu expediente paso a paso — acceso directo</span>
               </Link>
+              <div className="reel-embed featured reel-embed--paired">
+                <video className="reel-video" autoPlay muted loop playsInline aria-hidden="true">
+                  <source src="/itinerario/hero-reel-visado.mp4" type="video/mp4" />
+                </video>
+              </div>
             </div>
             <div className="stat-strip">
               <div className="stat">

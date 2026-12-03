@@ -93,7 +93,7 @@ export default function Navigation() {
 
             <nav className="hidden md:flex items-center gap-8">
               {navLinks.map((link) => (
-                <Link key={link.href} href={link.href} className={`text-sm font-medium transition-colors hover:text-[#00AEDB] ${isActive(link.href, link.exact) ? 'text-[#2C3F91]' : 'text-gray-700'}`}>
+                <Link key={link.href} href={link.href} className={`text-base font-medium transition-colors hover:text-[#00AEDB] ${isActive(link.href, link.exact) ? 'text-[#2C3F91]' : 'text-gray-700'}`}>
                   {link.label}
                 </Link>
               ))}
