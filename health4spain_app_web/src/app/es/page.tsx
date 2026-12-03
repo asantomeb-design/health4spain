@@ -31,7 +31,6 @@ export default function HomePage() {
 
       <section className="hero">
         <div className="container">
-          <div className="hero-grid">
           <div className="hero-copy">
             <h1>de dónde llegas. dónde te quedas.</h1>
             <p className="lead">
@@ -75,11 +74,10 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="reel-embed featured">
+          <div className="reel-embed featured reel-embed--below">
             <video className="reel-video" autoPlay muted loop playsInline aria-hidden="true">
               <source src="/itinerario/hero-reel-visado.mp4" type="video/mp4" />
             </video>
-          </div>
           </div>
         </div>
       </section>

@@ -91,6 +91,22 @@ const nextConfig = {
           },
         ],
       },
+      {
+        // 03/12/2026 (Taller): /itinerario/styles.css y app.js no son build
+        // output con nombre con hash — son los únicos .css/.js del repo que
+        // se editan a mano y sirven sin pasar por el bundler, con la MISMA
+        // URL siempre. La regla "immutable" de arriba los dejaba cacheados
+        // hasta un año: cada ajuste de estilo de hoy quedaba invisible para
+        // quien ya los tuviera en caché, aunque el HTML sí se sirviera
+        // fresco. Esta regla, al ir después, gana para esta ruta.
+        source: '/itinerario/:path*(js|css)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=0, must-revalidate',
+          },
+        ],
+      },
     ];
   },
 };
