@@ -93,25 +93,29 @@ export default function Navigation() {
 
             <nav className="hidden md:flex items-center gap-8">
               {navLinks.map((link) => (
-                <Link key={link.href} href={link.href} className={`text-base font-medium transition-colors hover:text-[#00AEDB] ${isActive(link.href, link.exact) ? 'text-[#2C3F91]' : 'text-gray-700'}`}>
+                <Link key={link.href} href={link.href} className={`text-base font-medium transition-colors hover:text-accent ${isActive(link.href, link.exact) ? 'text-secondary' : 'text-gray-700'}`}>
                   {link.label}
                 </Link>
               ))}
 
+              {/* 03/12/2026 (Taller, C1+C3): color suelto fuera de :root (ya
+                  token secondary) y objetivo táctil < 44 px (px-2 py-1 ≈ 24 px) */}
               <div className="flex items-center gap-1 border-l border-gray-300 pl-6">
                 {LANGUAGES.map((lang) => (
-                  <Link key={lang.code} href={switchLanguage(lang.code)} className={`px-2 py-1 rounded text-xs font-medium transition-colors ${currentLang === lang.code ? 'bg-[#2C3F91] text-white' : 'text-gray-600 hover:bg-gray-100'}`} title={lang.label}>
+                  <Link key={lang.code} href={switchLanguage(lang.code)} className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded text-xs font-medium transition-colors ${currentLang === lang.code ? 'bg-secondary text-white' : 'text-gray-600 hover:bg-gray-100'}`} title={lang.label}>
                     {lang.flag}
                   </Link>
                 ))}
               </div>
-              
-              <Link href={`/${currentLang}/${ROUTES[currentLang].contact}`} className="bg-[#2C3F91] text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-[#00AEDB] transition-all shadow-md hover:shadow-lg">
+
+              {/* 03/12/2026 (Taller, B1): hover:bg-[#00AEDB] con texto blanco daba
+                  ~2,6:1 — bg-accent-700 (#007a9a) con blanco da 4,94:1, ≥4,5:1 */}
+              <Link href={`/${currentLang}/${ROUTES[currentLang].contact}`} className="bg-secondary text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-accent-700 transition-all shadow-md hover:shadow-lg">
                 {t.nav.contact}
               </Link>
             </nav>
 
-            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden p-2.5 text-gray-700 hover:text-[#00AEDB] transition-colors" aria-label="Menu">
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden p-2.5 text-gray-700 hover:text-accent transition-colors" aria-label="Menu">
               {isMenuOpen ? (
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
               ) : (
@@ -130,21 +134,23 @@ export default function Navigation() {
           <div className="absolute top-0 bottom-0 right-0 w-full max-w-sm bg-white shadow-2xl overflow-y-auto">
             <div className="flex items-center justify-between p-6 border-b border-gray-200">
               <Image src={LOGO_PATHS.siglas} alt="H4S" height={64} width={128} className="max-h-10 w-auto h-auto" />
-              <button onClick={() => setIsMenuOpen(false)} className="p-2 text-gray-500 hover:text-gray-700">
+              {/* 03/12/2026 (Taller, C3): p-2 + icono 24px = 40px, < 44px */}
+              <button onClick={() => setIsMenuOpen(false)} className="min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-500 hover:text-gray-700">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
               </button>
             </div>
 
             <nav className="p-6 space-y-1">
               {navLinks.map((link) => (
-                <Link key={link.href} href={link.href} className={`block px-4 py-3 rounded-lg text-base font-medium transition-all ${isActive(link.href, link.exact) ? 'bg-gray-100 text-[#2C3F91]' : 'text-gray-700 hover:bg-gray-50 hover:text-[#00AEDB]'}`}>
+                <Link key={link.href} href={link.href} className={`block px-4 py-3 rounded-lg text-base font-medium transition-all ${isActive(link.href, link.exact) ? 'bg-gray-100 text-secondary' : 'text-gray-700 hover:bg-gray-50 hover:text-accent'}`}>
                   {link.label}
                 </Link>
               ))}
             </nav>
 
             <div className="px-6 pb-6 space-y-3">
-              <Link href={`/${currentLang}/${ROUTES[currentLang].contact}`} className="block w-full bg-[#2C3F91] text-white text-center px-6 py-4 rounded-lg font-semibold text-base hover:bg-[#00AEDB] transition-colors shadow-md">
+              {/* 03/12/2026 (Taller, B1): ver nota equivalente del CTA de escritorio */}
+              <Link href={`/${currentLang}/${ROUTES[currentLang].contact}`} className="block w-full bg-secondary text-white text-center px-6 py-4 rounded-lg font-semibold text-base hover:bg-accent-700 transition-colors shadow-md">
                 {t.nav.contact}
               </Link>
             </div>
@@ -153,7 +159,7 @@ export default function Navigation() {
               <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">{t.nav.language}</p>
               <div className="grid grid-cols-5 gap-2">
                 {LANGUAGES.map((lang) => (
-                  <Link key={lang.code} href={switchLanguage(lang.code)} className={`flex flex-col items-center gap-1 px-3 py-3 rounded-lg text-sm font-medium transition-colors ${currentLang === lang.code ? 'bg-[#2C3F91] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}>
+                  <Link key={lang.code} href={switchLanguage(lang.code)} className={`flex flex-col items-center gap-1 px-3 py-3 rounded-lg text-sm font-medium transition-colors ${currentLang === lang.code ? 'bg-secondary text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}>
                     <span className="text-lg">{lang.flag}</span>
                     <span className="text-xs">{lang.label}</span>
                   </Link>
@@ -164,8 +170,11 @@ export default function Navigation() {
             <div className="px-6 pb-8 border-t border-gray-200 pt-6">
               <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-4">{t.nav.followUs}</p>
               <div className="flex gap-3">
+                {/* 03/12/2026 (Taller, B1+C3): hover:bg-[#00AEDB] + texto blanco
+                    daba ~2,6:1 — bg-secondary pasa a 9,43:1. px-3 py-2.5 con una
+                    sola línea de texto quedaba en ~36px, bajo el objetivo de 44px. */}
                 {SOCIAL_LINKS.map((social) => (
-                  <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" className="flex-1 text-center px-3 py-2.5 bg-gray-100 text-gray-700 rounded-lg text-xs font-medium hover:bg-[#00AEDB] hover:text-white transition-colors">
+                  <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" className="flex-1 min-h-[44px] flex items-center justify-center text-center px-3 bg-gray-100 text-gray-700 rounded-lg text-xs font-medium hover:bg-secondary hover:text-white transition-colors">
                     {social.name}
                   </a>
                 ))}
