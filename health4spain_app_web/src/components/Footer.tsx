@@ -22,6 +22,17 @@ const WHATSAPP_FOOTER_TEXT: Record<Locale, string> = {
   pt: 'Olá, venho do site da Health4Spain (rodapé)',
 };
 
+// 03/12/2026 (Taller, idiomas): "Lun - Vie" iba fijo en español en los 5
+// locales, sin pasar por el diccionario ni por ningún Record — mismo
+// problema que el WhatsApp de arriba antes de arreglarse.
+const HOURS_FOOTER_TEXT: Record<Locale, string> = {
+  es: 'Lun - Vie: 9:00 - 18:00',
+  en: 'Mon - Fri: 9:00 - 18:00',
+  fr: 'Lun - Ven : 9h00 - 18h00',
+  de: 'Mo - Fr: 9:00 - 18:00 Uhr',
+  pt: 'Seg - Sex: 9h00 - 18h00',
+};
+
 const socialLinks = [
   { 
     name: 'LinkedIn', 
@@ -51,8 +62,14 @@ interface FooterProps {
   locale?: Locale;
 }
 
+// 03/12/2026 (Taller, idiomas): el pie de /en, /fr, /de y /pt enseñaba los
+// nombres de servicio en español — getServicios() se llamaba sin locale y
+// por defecto trae la traducción 'es' (getServicios(locale: Locale = 'es')
+// en lib/services.ts), aunque el Footer ya recibía el locale correcto desde
+// cada layout. Una sola verdad por dato: get_servicios_traducidos ya sabe
+// traducir, solo faltaba pasarle el idioma.
 export default async function Footer({ locale = 'es' }: FooterProps) {
-  const servicios = await getServicios();
+  const servicios = await getServicios(locale);
   // 02/12/2026 (Adol): el pie llevaba Torrevieja/Alicante/Lorca/Murcia fijos a
   // mano — se quedó desactualizado (Lorca ya no es destacada; Benidorm y
   // Cartagena sí lo son y no salían). Una sola verdad por dato: se lee
@@ -114,7 +131,7 @@ export default async function Footer({ locale = 'es' }: FooterProps) {
               </div>
               <div className="flex items-center gap-3 text-gray-300">
                 <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                <span>Lun - Vie: 9:00 - 18:00</span>
+                <span>{HOURS_FOOTER_TEXT[locale]}</span>
               </div>
             </div>
 
