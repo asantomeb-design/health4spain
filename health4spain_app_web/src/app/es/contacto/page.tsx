@@ -46,24 +46,23 @@ export default function ContactoPage() {
         </div>
         <div className="hero-content-box">
           <h1 className="mb-4" style={{ lineHeight: '0.95' }}>
-            Contacta con Health4Spain
+            {t.contact.heroTitle}
           </h1>
           <p className="text-lg md:text-xl text-gray-600 mb-6 max-w-2xl">
-            Estamos aquí para ayudarte. Cuéntanos qué necesitas y te conectamos 
-            con los profesionales adecuados.
+            {t.contact.subtitle}
           </p>
           <div className="flex gap-6 md:gap-8 mb-6 pt-4 border-t border-gray-300">
             <div>
               <div className="text-3xl md:text-4xl font-bold text-accent mb-1">24h</div>
-              <div className="text-xs uppercase tracking-widest text-gray-500">Respuesta</div>
+              <div className="text-xs uppercase tracking-widest text-gray-500">{t.contact.response}</div>
             </div>
             <div>
               <div className="text-3xl md:text-4xl font-bold text-accent mb-1">0€</div>
-              <div className="text-xs uppercase tracking-widest text-gray-500">Coste</div>
+              <div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cost}</div>
             </div>
             <div>
               <div className="text-3xl md:text-4xl font-bold text-accent mb-1">100%</div>
-              <div className="text-xs uppercase tracking-widest text-gray-500">Verificados</div>
+              <div className="text-xs uppercase tracking-widest text-gray-500">{t.contact.verified}</div>
             </div>
           </div>
         </div>
@@ -73,21 +72,21 @@ export default function ContactoPage() {
       <section className="section-alt">
         <div className="container-narrow">
           <Breadcrumbs items={[
-            { label: 'Inicio', href: '/es' },
-            { label: 'Contacto' }
+            { label: t.common.breadcrumbHome, href: '/es' },
+            { label: t.contact.title }
           ]} />
 
           <div className="bg-white border-t-3 border-accent p-8 mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">¿Cómo Prefieres Contactarnos?</h2>
+            <h2 className="text-2xl md:text-3xl font-bold mb-4">{t.contact.howContact}</h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-4">
-              Elige el método que mejor se adapte a tus necesidades. Te responderemos en menos de 24 horas.
+              {t.contact.howContactDesc}
             </p>
             <div className="flex flex-wrap gap-4 text-sm text-gray-600 mt-6 pt-4 border-t border-gray-200">
               <div className="flex items-center gap-2">
                 <svg className="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
-                <span><strong>Clientes:</strong> Dudas sobre servicios, trámites, profesionales</span>
+                <span><strong>{t.contact.clients}:</strong> {t.contact.clientsDesc}</span>
               </div>
             </div>
           </div>
@@ -104,13 +103,13 @@ export default function ContactoPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-bold mb-2">Email</h3>
+              <h3 className="text-xl font-bold mb-2">{t.contact.email}</h3>
               <p className="text-accent text-lg mb-3">{CONTACT_INFO.email}</p>
               <p className="text-sm text-gray-600">
-                Escríbenos directamente. Perfecto si quieres adjuntar documentos o explicar tu caso con detalle.
+                {t.contact.emailDesc}
               </p>
               <div className="mt-4 text-sm text-accent group-hover:translate-x-2 transition-transform inline-flex items-center gap-1">
-                Enviar email →
+                {t.contact.sendEmail} →
               </div>
             </a>
 
@@ -124,13 +123,13 @@ export default function ContactoPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-bold mb-2">Formulario Online</h3>
-              <p className="text-accent text-lg mb-3">Solicitud estructurada</p>
+              <h3 className="text-xl font-bold mb-2">{t.contact.onlineForm}</h3>
+              <p className="text-accent text-lg mb-3">{t.contact.structuredRequest}</p>
               <p className="text-sm text-gray-600">
-                Completa el formulario con tus necesidades y te conectamos con 2-3 profesionales adecuados.
+                {t.contact.onlineFormDesc}
               </p>
               <div className="mt-4 text-sm text-accent group-hover:translate-x-2 transition-transform inline-flex items-center gap-1">
-                Ir al formulario →
+                {t.contact.goToForm} →
               </div>
             </Link>
           </div>
@@ -141,9 +140,9 @@ export default function ContactoPage() {
       <section className="section">
         <div className="container-narrow">
           <div className="text-center mb-16">
-            <h2 className="mb-4">¿Qué Ocurre Después de Contactar?</h2>
+            <h2 className="mb-4">{t.contact.whatHappens}</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Proceso adaptado según tus necesidades
+              {t.contact.whatHappensSubtitle}
             </p>
           </div>
 
@@ -154,33 +153,15 @@ export default function ContactoPage() {
                 <svg className="w-12 h-12 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
-                <h3 className="text-2xl font-bold">Si Eres Cliente</h3>
+                <h3 className="text-2xl font-bold">{t.contact.ifClient}</h3>
               </div>
               <div className="space-y-6">
-                {[
-                  {
-                    num: '01',
-                    title: 'Recibimos Tu Consulta',
-                    desc: 'En menos de 24 horas revisamos tu solicitud y analizamos qué profesionales se ajustan mejor a tu caso.'
-                  },
-                  {
-                    num: '02',
-                    title: 'Te Presentamos Opciones',
-                    desc: 'Te conectamos con 2-3 profesionales verificados que pueden ayudarte específicamente.'
-                  },
-                  {
-                    num: '03',
-                    title: 'Tú Decides',
-                    desc: 'Compara propuestas y elige libremente. Si ninguno te convence, buscamos más opciones. Gratis.'
-                  },
-                  {
-                    num: '04',
-                    title: 'Seguimiento',
-                    desc: 'Hacemos seguimiento para asegurarnos de que estás recibiendo un servicio excepcional.'
-                  }
-                ].map((step) => (
+                {t.contact.clientSteps.map((step) => (
                   <div key={step.num} className="flex items-start gap-4">
-                    <div className="text-3xl font-bold text-[#2C3F91] shrink-0" style={{ lineHeight: '1' }}>
+                    {/* 03/12/2026 (Taller, C1): text-[#2C3F91] era un color suelto
+                        fuera de :root — es el mismo azul que ya existe como token
+                        Tailwind `secondary` (#2C3F91), usar ese en vez del literal. */}
+                    <div className="text-3xl font-bold text-secondary shrink-0" style={{ lineHeight: '1' }}>
                       {step.num}
                     </div>
                     <div>
@@ -199,9 +180,9 @@ export default function ContactoPage() {
       <section className="section">
         <div className="container-narrow">
           <div className="text-center mb-12">
-            <h2 className="mb-4">Nuestras Garantías</h2>
+            <h2 className="mb-4">{t.contact.guarantees}</h2>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
@@ -210,8 +191,8 @@ export default function ContactoPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 ),
-                title: '100% Gratis',
-                desc: 'Nunca pagas por nuestro servicio de conexión'
+                title: t.contact.free100,
+                desc: t.contact.free100Desc
               },
               {
                 icon: (
@@ -219,8 +200,8 @@ export default function ContactoPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 ),
-                title: 'Respuesta en 24h',
-                desc: 'Te contactamos en menos de un día hábil'
+                title: t.contact.response24h,
+                desc: t.contact.response24hDesc
               },
               {
                 icon: (
@@ -228,8 +209,8 @@ export default function ContactoPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                   </svg>
                 ),
-                title: 'Profesionales Verificados',
-                desc: 'Todos han pasado nuestro proceso de verificación'
+                title: t.contact.verifiedProf,
+                desc: t.contact.verifiedProfDesc
               }
             ].map((item, i) => (
               <div key={i} className="text-center">
@@ -248,22 +229,22 @@ export default function ContactoPage() {
       <section className="section-blue-dark">
         <div className="container-narrow pb-8 md:pb-12">
           <div className="text-center">
-            <h2 className="mb-6" style={{ color: 'white' }}>¿Necesitas Ayuda Para Vivir en España?</h2>
+            <h2 className="mb-6" style={{ color: 'white' }}>{t.contact.needHelp}</h2>
             <p className="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
-              Da el primer paso. Te conectamos con profesionales verificados. Sin compromiso, sin coste.
+              {t.contact.needHelpDesc}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link 
+              <Link
                 href="/es/solicitar"
                 className="btn-minimal-white"
               >
-                Completar Formulario
+                {t.contact.fillForm}
               </Link>
-              <a 
+              <a
                 href={`mailto:${CONTACT_INFO.email}`}
                 className="inline-flex items-center justify-center px-8 py-3 text-white border border-white/30 hover:bg-white/10 transition-all text-sm uppercase tracking-widest"
               >
-                Enviar Email
+                {t.contact.sendEmail}
               </a>
             </div>
           </div>
