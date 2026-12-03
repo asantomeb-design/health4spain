@@ -2,8 +2,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { getCiudades } from '@/lib/ciudades';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import DestinosDropdown from '@/components/DestinosDropdown';
-import ZonaMapPicker from '@/components/ZonaMapPicker';
+import DestinosMapaYListado from '@/components/DestinosMapaYListado';
 import { getDictionary } from '@/lib/dictionaries';
 import { ROUTES, type Locale } from '@/lib/routes';
 import { buildAlternates } from '@/lib/seo';
@@ -26,6 +25,24 @@ const PROVINCIA_LABELS: Record<string, (t: ReturnType<typeof getDictionary>) => 
   Girona: (t) => t.home.provinceGirona,
   Almería: (t) => t.home.provinceAlmeria,
   Granada: (t) => t.home.provinceGranada,
+};
+
+// Nombre del pin en ZonaMapPicker → label de provincia ya traducido, para que
+// DestinosMapaYListado sepa qué sección del desplegable abrir al pinchar.
+const PIN_TO_LABEL: Record<string, (t: ReturnType<typeof getDictionary>) => string> = {
+  Madrid: (t) => t.home.provinceMadrid,
+  Barcelona: (t) => t.home.provinceBarcelona,
+  Valencia: (t) => t.home.provinceValencia,
+  Alicante: (t) => t.home.provinceAlicante,
+  Murcia: (t) => t.home.regionMurcia,
+  Málaga: (t) => t.home.provinceMalaga,
+  Sevilla: (t) => t.home.provinceSevilla,
+  Granada: (t) => t.home.provinceGranada,
+  Almería: (t) => t.home.provinceAlmeria,
+  Girona: (t) => t.home.provinceGirona,
+  'Palma de Mallorca': (t) => t.home.provinceBaleares,
+  'Las Palmas de Gran Canaria': (t) => t.home.provinceLasPalmas,
+  'Santa Cruz de Tenerife': (t) => t.home.provinceTenerife,
 };
 
 export const metadata: Metadata = {
@@ -93,39 +110,31 @@ export default async function DestinosPage() {
         </div>
       </section>
 
-      {/* Tu zona — el mapa real del itinerario (mismo componente, mismas ciudades).
-          Elegir aquí lleva a /es/ruta?ciudad=... — primer paso del embudo. */}
-      <section className="section-alt">
-        <div className="container">
+      {/* Tu zona (mapa) + listado por provincia, unidos: pinchar una capital
+          en el mapa abre esa provincia en el listado y hace scroll hasta ahí
+          — no manda a /es/ruta, ese es el flujo del itinerario, no el de
+          explorar Destinos. */}
+      <DestinosMapaYListado
+        breadcrumbs={
           <Breadcrumbs items={[
             { label: t.common.breadcrumbHome, href: `/${LOCALE}` },
             { label: t.destinations.title }
           ]} />
-          <h2 style={{ margin: '1.5rem 0 1rem' }}>¿a qué zona vienes?</h2>
-          <ZonaMapPicker />
-        </div>
-      </section>
-
-      {/* Todas las ciudades con red de colaboradores — se mantiene indexable por SEO.
-          Cada ciudad entra también en la ruta, no directo al formulario. */}
-      <section className="section">
-        <div className="container">
-          <h2 style={{ marginBottom: '1.25rem' }}>o elige tu ciudad directamente</h2>
-          <DestinosDropdown
-            regiones={regiones}
-            requestUrl={`/${LOCALE}/${ROUTES[LOCALE].route ?? 'ruta'}`}
-            selectPlaceholder={t.destinations.selectPlaceholder}
-            foreignPopLabel={t.destinations.foreignPop}
-            requestLabel="Ver mi ruta"
-          />
-          <p className="aviso-bloqueo" style={{ marginTop: '2.5rem', textAlign: 'center' }}>
-            {t.destinations.cantFindCity}{' '}
-            <Link href={`/${LOCALE}/${r.request}`} style={{ color: 'var(--color-blue)', fontWeight: 700, textDecoration: 'underline' }}>
-              {t.home.requestInfo} →
-            </Link>
-          </p>
-        </div>
-      </section>
+        }
+        zonaHeading="¿a qué zona vienes?"
+        listadoHeading="o elige tu ciudad directamente"
+        regiones={regiones}
+        requestUrl={`/${LOCALE}/${ROUTES[LOCALE].route ?? 'ruta'}`}
+        selectPlaceholder={t.destinations.selectPlaceholder}
+        foreignPopLabel={t.destinations.foreignPop}
+        requestLabel="Ver mi ruta"
+        pinToLabel={Object.fromEntries(
+          Object.entries(PIN_TO_LABEL).map(([pin, fn]) => [pin, fn(t)])
+        )}
+        cantFindCityText={t.destinations.cantFindCity}
+        requestInfoLabel={t.home.requestInfo}
+        requestInfoHref={`/${LOCALE}/${r.request}`}
+      />
 
       {/* CTA final — mismo bloque azul de cierre que /es */}
       <section className="section-blue text-center">

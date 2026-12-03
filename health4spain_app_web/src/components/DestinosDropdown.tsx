@@ -20,14 +20,24 @@ interface DestinosDropdownProps {
   selectPlaceholder: string;
   foreignPopLabel: string;
   requestLabel: string;
+  // Controlado opcionalmente desde fuera (DestinosMapaYListado): el mapa de
+  // "tu zona" necesita poder abrir la provincia que se ha pinchado y hacer
+  // scroll hasta aquí. Si no se pasan, se comporta exactamente igual que
+  // antes (estado interno, empieza con la primera provincia abierta).
+  openRegion?: number;
+  onOpenRegionChange?: (idx: number) => void;
 }
 
 export default function DestinosDropdown({
   regiones,
   requestUrl,
   requestLabel,
+  openRegion: openRegionProp,
+  onOpenRegionChange,
 }: DestinosDropdownProps) {
-  const [openRegion, setOpenRegion] = useState<number>(0);
+  const [openRegionState, setOpenRegionState] = useState<number>(0);
+  const openRegion = openRegionProp ?? openRegionState;
+  const setOpenRegion = onOpenRegionChange ?? setOpenRegionState;
 
   // El embudo (Destinos → Ruta → Servicios) hila el destino por nombre, no por
   // slug — es como lo espera /es/ruta y como ya lo usan los chips de ciudad del
