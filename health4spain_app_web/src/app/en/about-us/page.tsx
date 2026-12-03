@@ -3,17 +3,23 @@ import Image from 'next/image';
 import { Metadata } from 'next';
 import { HERO_IMAGES } from '@/lib/constants';
 import { getDictionary } from '@/lib/dictionaries';
-import type { Locale } from '@/lib/routes';
-import { buildAlternates } from '@/lib/seo';
+import { ROUTES, type Locale } from '@/lib/routes';
+import { buildAlternates, faqPageJsonLd, JsonLd } from '@/lib/seo';
+import { TITULAR } from '@/components/LegalNotice';
 
 const locale: Locale = 'en';
 const t = getDictionary(locale);
+const r = ROUTES[locale];
 
 export const metadata: Metadata = { title: t.about.metaTitle, description: t.about.metaDesc, alternates: buildAlternates(locale, '/about-us') };
 
+// 03/12/2026 (Taller): misma reescritura que /es/sobre-nosotros — fuera el
+// lenguaje de marketplace/comisión, FAQPage JSON-LD y datos registrales.
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={faqPageJsonLd(t.about.trustItems.map((item) => ({ question: item.title, answer: item.desc })))} />
+
       <section className="hero-with-image hero-compact">
         <div className="absolute inset-0 z-0"><Image src={HERO_IMAGES.sobreNosotros} alt="About us Health4Spain" fill priority fetchPriority="high" sizes="100vw" className="object-cover object-center" /></div>
         <div className="hero-content-box">
@@ -66,6 +72,22 @@ export default function AboutPage() {
           {t.about.trustItems.map((item: any, i: number) => (
             <div key={i} className="bg-white border-t-3 border-accent p-8"><h3 className="text-xl font-bold mb-4">{item.title}</h3><p className="text-gray-600 leading-relaxed">{item.desc}</p></div>
           ))}
+        </div>
+      </section>
+
+      <section className="section-alt">
+        <div className="container-narrow text-center mb-10"><h2 className="mb-2">{t.about.registryTitle}</h2></div>
+        <div className="container-narrow">
+          <div className="bg-white border-t-3 border-accent p-8 text-center">
+            <p className="text-gray-700 leading-relaxed">
+              {TITULAR.razonSocial} · Tax ID (CIF) {TITULAR.cif}<br />
+              {TITULAR.domicilio}<br />
+              Registration — {TITULAR.registro}, {TITULAR.registroDatos}
+            </p>
+            <Link href={`/${locale}/${r.legalNotice}`} className="btn-outline mt-6" style={{ display: 'inline-block' }}>
+              {t.about.registryCta} →
+            </Link>
+          </div>
         </div>
       </section>
 
