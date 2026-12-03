@@ -222,7 +222,12 @@ function CarreraFinder({ ciudad, requestUrl, t, locale }: { ciudad: string; requ
           {otra && (
             <p style={{ margin: '0.75rem 0 0' }}>
               {t.carreraFinder.otraTexto}{' '}
-              <Link href={`${requestUrl}?desde=ruta&motivo=carrera`}>{t.carreraFinder.hablarAsesor}</Link>
+              {/* 03/12/2026 (Adol): esta ciudad ya se conoce aquí (prop `ciudad`,
+                  la misma que usan las líneas de arriba) — si no viaja en el
+                  enlace, /es/solicitar la vuelve a preguntar desde cero. Mismo
+                  patrón qCiudad que EntradaDual/CasoOtro (regla 4 del Taller:
+                  "lo que se puede calcular no se pide"). */}
+              <Link href={`${requestUrl}?desde=ruta${ciudad ? `&ciudad=${encodeURIComponent(ciudad)}` : ''}&motivo=carrera`}>{t.carreraFinder.hablarAsesor}</Link>
             </p>
           )}
         </div>

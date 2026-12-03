@@ -5,10 +5,65 @@ import { Lead } from '@/lib/types';
 import { buildGhlWebhookSpanishFields, mergeServicioSlugs, normalizeLeadField } from '@/lib/ghl-spanish-labels';
 import { createGHLContact, sendLeadToGHLIncomingWebhook } from '@/lib/gohighlevel';
 
+// 03/12/2026 (Adol): anti-bot sin fricción para la persona real — nada de
+// esto se ve ni se valida contra el usuario, y un rechazo aquí responde
+// igual que un envío correcto (201) para no darle pistas a quien prueba.
+// Tres capas, cada una barata y sin nueva infraestructura:
+//  1) honeypot (`hp`): un bot que rellena todos los campos del formulario
+//     cae en un input invisible que una persona nunca toca.
+//  2) tiempo mínimo (`ts`): un envío más rápido que lo humanamente posible
+//     (formulario de 4 pasos) delata un script.
+//  3) límite por IP: ventana en memoria del proceso — sube el coste de
+//     machacar el endpoint directamente con IA/scripts sin tocar la base
+//     de datos. No es un WAF; es el filtro barato antes de necesitar uno.
+// Límite generoso a propósito: en España los móviles comparten IP por CGNAT
+// (varias personas reales detrás de la misma IP de operador), así que esto
+// frena un machaque automático sin arriesgarse a tirar un lead real — eso
+// sería peor que no tener el filtro (regla del Taller: si no vende, no vale;
+// perder un lead real vale menos que dejar pasar spam).
+const MIN_MS_DESDE_APERTURA = 2500;
+const RATE_LIMIT_MAX = 20;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const intentosPorIp = new Map<string, number[]>();
+
+function ipExcedeLimite(ip: string): boolean {
+  const ahora = Date.now();
+  const previos = (intentosPorIp.get(ip) || []).filter((t) => ahora - t < RATE_LIMIT_WINDOW_MS);
+  previos.push(ahora);
+  intentosPorIp.set(ip, previos);
+  return previos.length > RATE_LIMIT_MAX;
+}
+
+function respuestaFalsoExito() {
+  return NextResponse.json(
+    {
+      success: true,
+      message: 'Solicitud recibida. Te contactaremos en menos de 24 horas.',
+      data: { id: null },
+    },
+    { status: 201 }
+  );
+}
+
 // POST /api/leads - Crear nuevo lead (endpoint público)
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
+
+    // Honeypot relleno o envío más rápido de lo posible para una persona:
+    // se descarta en silencio, sin tocar Supabase ni GHL.
+    if (typeof body.hp === 'string' && body.hp.trim() !== '') {
+      return respuestaFalsoExito();
+    }
+    const ts = Number(body.ts);
+    if (Number.isFinite(ts) && Date.now() - ts < MIN_MS_DESDE_APERTURA) {
+      return respuestaFalsoExito();
+    }
+
+    const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'desconocida';
+    if (ip !== 'desconocida' && ipExcedeLimite(ip)) {
+      return respuestaFalsoExito();
+    }
 
     const serviciosNorm = extractServicios(body);
     const ciudad = normalizeLeadField(body.ciudad || body.ciudad_interes);
