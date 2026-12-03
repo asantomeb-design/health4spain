@@ -18,6 +18,11 @@ const PINES = [
   { ciudad: 'Granada', x: 180, y: 338, r: 5 },
   { ciudad: 'Almería', x: 218, y: 345, r: 5 },
   { ciudad: 'Girona', x: 368, y: 98, r: 5 },
+  { ciudad: 'Zaragoza', x: 258, y: 108, r: 6 },
+  { ciudad: 'Salamanca', x: 95, y: 148, r: 5 },
+  { ciudad: 'Bilbao', x: 213, y: 40, r: 6 },
+  { ciudad: 'A Coruña', x: 22, y: 48, r: 5 },
+  { ciudad: 'Vigo', x: 38, y: 92, r: 5 },
   { ciudad: 'Palma de Mallorca', x: 365, y: 213, r: 5 },
   { ciudad: 'Las Palmas de Gran Canaria', x: 60, y: 430, r: 5 },
   { ciudad: 'Santa Cruz de Tenerife', x: 135, y: 430, r: 5 },
@@ -86,11 +91,11 @@ const ZONA_LEYENDAS: Record<string, { alt: string; leyenda: string }> = {
 
 const RESTO_CAPITALES = [
   'Álava/Vitoria-Gasteiz', 'Albacete', 'Ávila', 'Badajoz', 'Burgos', 'Cáceres', 'Cádiz',
-  'Castellón de la Plana', 'Ciudad Real', 'Córdoba', 'A Coruña', 'Cuenca',
+  'Castellón de la Plana', 'Ciudad Real', 'Córdoba', 'Cuenca',
   'Guadalajara', 'Gipuzkoa/San Sebastián', 'Huelva', 'Huesca', 'Jaén', 'León', 'Lleida', 'Lugo',
   'Navarra/Pamplona', 'Ourense', 'Asturias/Oviedo', 'Palencia', 'Pontevedra', 'La Rioja/Logroño',
-  'Salamanca', 'Cantabria/Santander', 'Segovia', 'Soria', 'Tarragona', 'Teruel', 'Toledo',
-  'Valladolid', 'Bizkaia/Bilbao', 'Zamora', 'Zaragoza',
+  'Cantabria/Santander', 'Segovia', 'Soria', 'Tarragona', 'Teruel', 'Toledo',
+  'Valladolid', 'Zamora',
 ];
 
 // onElegir (02/12/2026, fase 3; extendido 03/12/2026 para Destinos): cuando el
@@ -178,7 +183,7 @@ export default function ZonaMapPicker({ onElegir }: { onElegir?: (ciudad: string
           >
             <option value="">— selecciona —</option>
             <optgroup label="Más estudiantes y residentes extranjeros">
-              {PINES.slice(0, 10).map((p) => <option key={p.ciudad} value={p.ciudad}>{p.ciudad}</option>)}
+              {PINES.slice(0, 15).map((p) => <option key={p.ciudad} value={p.ciudad}>{p.ciudad}</option>)}
             </optgroup>
             <optgroup label="Resto de capitales de provincia">
               {RESTO_CAPITALES.map((c) => <option key={c} value={c}>{c}</option>)}
