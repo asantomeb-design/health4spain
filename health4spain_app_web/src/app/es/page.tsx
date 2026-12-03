@@ -33,7 +33,8 @@ export default function HomePage() {
           <div className="hero-copy">
             <h1>de dónde llegas. dónde te quedas.</h1>
             <p className="lead">
-              residencia o estudios: elige a qué vienes y te mostramos la ruta completa, papel a papel —
+              Health4Spain es la ruta para instalarte en España: visado, seguro de salud y kit de llegada, en un solo sitio.
+              Elige a qué vienes y te mostramos la ruta completa, papel a papel —
               y solo entramos donde de verdad resolvemos algo: tu seguro de salud.
             </p>
             <div className="hero-ctas">
