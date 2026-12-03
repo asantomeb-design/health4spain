@@ -225,7 +225,7 @@ const es = {
   },
   blog: {
     metaTitle: 'Blog - Guías para Vivir en España | Health4Spain',
-    metaDesc: 'Guías prácticas, consejos y recursos para extranjeros en España: visados, seguros, finanzas, trámites y guías de ciudades.',
+    metaDesc: 'Guías prácticas, consejos y recursos para extranjeros en España: visados, seguro de salud, finanzas, trámites de extranjería y guías de ciudades.',
     title: 'Blog',
     subtitle: 'Guías, consejos y recursos para vivir en España',
     mostRead: 'Más Leídos',
@@ -903,7 +903,7 @@ const en: typeof es = {
   },
   blog: {
     metaTitle: 'Blog - Guides to Living in Spain | Health4Spain',
-    metaDesc: 'Practical guides, tips and resources for foreigners in Spain: visas, insurance, finance, procedures and city guides.',
+    metaDesc: 'Practical guides, tips and resources for foreigners living in Spain: visas, health insurance, finances, paperwork and city guides to settle in.',
     title: 'Blog',
     subtitle: 'Guides, tips and resources for living in Spain',
     mostRead: 'Most Read',
@@ -1395,7 +1395,7 @@ const fr: typeof es = {
   footer: { description: 'Votre route pour vous installer en Espagne : l\'assurance santé est confiée à un agent agréé, et pour le reste (logement, démarches, avocats...) un vrai réseau de collaborateurs. Sans frais pour le contact.', services: 'Services', viewAllServices: 'Voir tous les services', mainDestinations: 'Destinations Principales', viewAllDestinations: 'Voir toutes les destinations', company: 'Entreprise', aboutUs: 'À propos', legal: 'Légal', privacy: 'Confidentialité', terms: 'Conditions', cookies: 'Cookies', followUs: 'Suivez-nous', rights: 'Tous droits réservés.', copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.', madeIn: 'Fait avec ❤️ en Espagne' },
   stickyCta: { text: 'Demander des informations gratuites', subtext: 'Sans engagement · Réponse en 24h' },
   contact: {
-    metaTitle: 'Contact | Health4Spain', metaDesc: 'Contactez Health4Spain.',
+    metaTitle: 'Contact | Health4Spain', metaDesc: 'Contactez Health4Spain. Nous vous mettons en relation avec des avocats, assurances, agences immobilières et gestorías vérifiés. Réponse en 24h. Sans frais.',
     title: 'Contact', heroTitle: 'Contactez Health4Spain',
     subtitle: 'Nous sommes là pour vous aider. Dites-nous ce dont vous avez besoin et nous vous mettons en relation avec les bons professionnels.',
     response: 'Réponse', verified: 'Vérifiés',
@@ -1436,7 +1436,7 @@ const fr: typeof es = {
     readyCta: 'Prêt Pour Votre Nouvelle Vie en Espagne ?', readyCtaDesc: 'Rejoignez des centaines de personnes qui ont déjà simplifié leur processus.', startNow: 'Commencer Maintenant',
   },
   blog: {
-    metaTitle: 'Blog - Guides pour Vivre en Espagne | Health4Spain', metaDesc: 'Guides pratiques pour les étrangers en Espagne.',
+    metaTitle: 'Blog - Guides pour Vivre en Espagne | Health4Spain', metaDesc: 'Guides pratiques, conseils et ressources pour les étrangers en Espagne : visas, assurance santé, finances, démarches administratives et guides de villes.',
     title: 'Blog', subtitle: 'Guides, conseils et ressources pour vivre en Espagne', mostRead: 'Plus Lus', categories: 'Catégories', allArticles: 'Tous les articles', readMore: 'Lire la suite', noArticles: 'Aucun article publié.', views: 'vues',
     needHelp: 'Besoin d\'aide pour vous installer en Espagne ?', needHelpDesc: 'Nous vous connectons avec des professionnels vérifiés.', talkToExpert: 'Parler à un Expert', relatedArticles: 'Articles Associés', editorialTeam: 'Équipe Éditoriale', articleNotFound: 'Article non trouvé',
     categoryLabels: { 'guias-ciudad': 'Guides de Ville', 'procedimientos': 'Procédures et Visas', 'salud': 'Santé et Bien-être', 'finanzas': 'Finances', 'vida-espana': 'Vivre en Espagne' },
@@ -1761,7 +1761,7 @@ const de: typeof es = {
   footer: { description: 'Ihr Weg zum Leben in Spanien: die Krankenversicherung übernimmt ein zugelassener Vermittler, und für alles andere (Wohnen, Behördengänge, Anwälte...) ein echtes Kollaborateur-Netzwerk. Kostenloser Erstkontakt.', services: 'Dienstleistungen', viewAllServices: 'Alle Dienstleistungen anzeigen', mainDestinations: 'Hauptreiseziele', viewAllDestinations: 'Alle Reiseziele anzeigen', company: 'Unternehmen', aboutUs: 'Über uns', legal: 'Rechtliches', privacy: 'Datenschutz', terms: 'AGB', cookies: 'Cookies', followUs: 'Folgen Sie uns', rights: 'Alle Rechte vorbehalten.', copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.', madeIn: 'Mit ❤️ in Spanien gemacht' },
   stickyCta: { text: 'Kostenlose Informationen anfordern', subtext: 'Ohne Verpflichtung · Antwort in 24h' },
   contact: {
-    metaTitle: 'Kontakt | Health4Spain', metaDesc: 'Kontaktieren Sie Health4Spain.',
+    metaTitle: 'Kontakt | Health4Spain', metaDesc: 'Kontaktieren Sie Health4Spain. Wir verbinden Sie mit geprüften Anwälten, Versicherungen, Immobilienmaklern und Behördenagenturen. Antwort in 24h. Kostenlos.',
     title: 'Kontakt', heroTitle: 'Kontakt mit Health4Spain',
     subtitle: 'Wir sind hier, um Ihnen zu helfen. Erzählen Sie uns, was Sie brauchen.',
     response: 'Antwort', verified: 'Verifiziert',
@@ -1802,7 +1802,7 @@ const de: typeof es = {
     readyCta: 'Bereit Für Ihr Neues Leben in Spanien?', readyCtaDesc: 'Schließen Sie sich Hunderten an, die ihren Prozess vereinfacht haben.', startNow: 'Jetzt Starten',
   },
   blog: {
-    metaTitle: 'Blog - Leitfäden zum Leben in Spanien | Health4Spain', metaDesc: 'Praktische Leitfäden für Ausländer in Spanien.',
+    metaTitle: 'Blog - Leitfäden zum Leben in Spanien | Health4Spain', metaDesc: 'Praktische Leitfäden, Tipps und Ressourcen für Ausländer in Spanien: Visa, Krankenversicherung, Finanzen, Behördengänge, Wohnen und Stadtführer.',
     title: 'Blog', subtitle: 'Leitfäden, Tipps und Ressourcen zum Leben in Spanien', mostRead: 'Meistgelesen', categories: 'Kategorien', allArticles: 'Alle Artikel', readMore: 'Weiterlesen', noArticles: 'Keine Artikel veröffentlicht.', views: 'Aufrufe',
     needHelp: 'Brauchen Sie Hilfe bei der Niederlassung in Spanien?', needHelpDesc: 'Wir verbinden Sie mit verifizierten Fachleuten.', talkToExpert: 'Mit einem Experten Sprechen', relatedArticles: 'Verwandte Artikel', editorialTeam: 'Redaktionsteam', articleNotFound: 'Artikel nicht gefunden',
     categoryLabels: { 'guias-ciudad': 'Stadtführer', 'procedimientos': 'Verfahren & Visa', 'salud': 'Gesundheit', 'finanzas': 'Finanzen', 'vida-espana': 'Leben in Spanien' },
@@ -2127,7 +2127,7 @@ const pt: typeof es = {
   footer: { description: 'A sua rota para se instalar em Espanha: o seguro de saúde fica a cargo de um agente licenciado, e para o resto (habitação, burocracia, advogados...) tem uma rede real de colaboradores. Sem custo no contacto.', services: 'Serviços', viewAllServices: 'Ver todos os serviços', mainDestinations: 'Destinos Principais', viewAllDestinations: 'Ver todos os destinos', company: 'Empresa', aboutUs: 'Sobre Nós', legal: 'Legal', privacy: 'Privacidade', terms: 'Termos', cookies: 'Cookies', followUs: 'Siga-nos', rights: 'Todos os direitos reservados.', copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.', madeIn: 'Feito com ❤️ em Espanha' },
   stickyCta: { text: 'Solicitar informação gratuita', subtext: 'Sem compromisso · Resposta em 24h' },
   contact: {
-    metaTitle: 'Contacto | Health4Spain', metaDesc: 'Contacte a Health4Spain.',
+    metaTitle: 'Contacto | Health4Spain', metaDesc: 'Contacte a Health4Spain. Ajudamo-lo a conectar-se com advogados, seguros, imobiliárias e gestorías verificados. Resposta em 24h. Sem custo para si.',
     title: 'Contacto', heroTitle: 'Contacte a Health4Spain',
     subtitle: 'Estamos aqui para ajudá-lo. Diga-nos o que precisa e conectamos com os profissionais adequados.',
     response: 'Resposta', verified: 'Verificados',
@@ -2168,7 +2168,7 @@ const pt: typeof es = {
     readyCta: 'Pronto Para a Sua Nova Vida em Espanha?', readyCtaDesc: 'Junte-se a centenas de pessoas que já simplificaram o seu processo.', startNow: 'Começar Agora',
   },
   blog: {
-    metaTitle: 'Blog - Guias para Viver em Espanha | Health4Spain', metaDesc: 'Guias práticos para estrangeiros em Espanha.',
+    metaTitle: 'Blog - Guias para Viver em Espanha | Health4Spain', metaDesc: 'Guias práticos, dicas e recursos para estrangeiros em Espanha: vistos, seguro de saúde, finanças, trâmites e guias de cidades para viver melhor.',
     title: 'Blog', subtitle: 'Guias, dicas e recursos para viver em Espanha', mostRead: 'Mais Lidos', categories: 'Categorias', allArticles: 'Todos os artigos', readMore: 'Ler mais', noArticles: 'Nenhum artigo publicado.', views: 'visualizações',
     needHelp: 'Precisa de ajuda para se estabelecer em Espanha?', needHelpDesc: 'Conectamos com profissionais verificados.', talkToExpert: 'Falar com um Especialista', relatedArticles: 'Artigos Relacionados', editorialTeam: 'Equipa Editorial', articleNotFound: 'Artigo não encontrado',
     categoryLabels: { 'guias-ciudad': 'Guias de Cidade', 'procedimientos': 'Procedimentos e Vistos', 'salud': 'Saúde e Bem-estar', 'finanzas': 'Finanças', 'vida-espana': 'Viver em Espanha' },
