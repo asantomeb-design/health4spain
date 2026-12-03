@@ -13,12 +13,31 @@ const OG_LOCALE_MAP: Record<Locale, string> = {
 
 // ── Alternates & Canonical ──────────────────────────────────────────────
 
+// 03/12/2026 (Taller, G8 — hreflang roto): esta función aplicaba el mismo
+// `path` literal a los 5 idiomas. Vale para una ruta que es igual en todos
+// (blog, cookies, ruta…), pero cualquier página con slug traducido
+// (contacto/contact/kontakt, servicios/services/dienstleistungen/servicos,
+// sobre-nosotros/about-us/a-propos/ueber-uns/sobre-nos…) generaba hreflang
+// hacia URLs que no existen en el resto de locales — el slug que se pasa
+// solo es correcto para el locale que llama. Se busca a qué routeKey
+// corresponde ese slug dentro de ROUTES[locale] y se reconstruye cada
+// idioma con su propio slug para ese mismo routeKey (igual que ya hace
+// buildDynamicAlternates). Si el slug no está en ROUTES (p. ej.
+// /itinerario, que es solo ES y no tiene equivalente en otros locales), se
+// mantiene el comportamiento anterior — no rompe nada que ya funcionara.
 export function buildAlternates(locale: Locale, path: string) {
+  const slug = path.startsWith('/') ? path.slice(1) : path;
+  const routeKey = slug === ''
+    ? 'home'
+    : Object.keys(ROUTES[locale]).find((k) => ROUTES[locale][k] === slug);
+
   const languages: Record<string, string> = {};
   for (const l of LOCALES) {
-    languages[l] = `${BASE_URL}/${l}${path}`;
+    const localizedSlug = routeKey ? ROUTES[l][routeKey] : slug;
+    languages[l] = `${BASE_URL}/${l}${localizedSlug ? `/${localizedSlug}` : ''}`;
   }
-  languages['x-default'] = `${BASE_URL}/es${path}`;
+  const esSlug = routeKey ? ROUTES.es[routeKey] : slug;
+  languages['x-default'] = `${BASE_URL}/es${esSlug ? `/${esSlug}` : ''}`;
   return {
     canonical: `${BASE_URL}/${locale}${path}`,
     languages,
