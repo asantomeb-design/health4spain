@@ -387,13 +387,23 @@ function EntradaDual({ ciudad, requestUrl, servicesUrl, t }: { ciudad: string; r
                   </button>
                 ))}
               </div>
-              <input
-                type="text"
-                value={ciudadRapida}
-                onChange={(e) => setCiudadRapida(e.target.value)}
-                placeholder={t.entradaDualCiudadPlaceholder}
-                style={{ padding: '0.5rem 0.75rem', border: '1px solid #ccc', borderRadius: '8px', width: '100%', maxWidth: '280px' }}
-              />
+              {ciudad ? (
+                // 03/12/2026 (Adol): si la ciudad ya viene de Destinos/el mapa
+                // de arriba, no se vuelve a pedir en texto libre — eso es
+                // justo lo que "lo que se puede calcular no se pide" prohíbe
+                // (regla 4 del Taller). Se muestra ya confirmada.
+                <p style={{ margin: 0, fontSize: 'var(--fs-sm)', color: 'var(--color-blue)', fontWeight: 600 }}>
+                  {t.zonaLabel} {ciudad}
+                </p>
+              ) : (
+                <input
+                  type="text"
+                  value={ciudadRapida}
+                  onChange={(e) => setCiudadRapida(e.target.value)}
+                  placeholder={t.entradaDualCiudadPlaceholder}
+                  style={{ padding: '0.5rem 0.75rem', border: '1px solid #ccc', borderRadius: '8px', width: '100%', maxWidth: '280px' }}
+                />
+              )}
               {ejeRapido && (
                 <div className="fam-items">
                   <button type="button" className="item-chip" onClick={() => setNecesidad('seguro')} style={{ cursor: 'pointer', fontWeight: necesidad === 'seguro' ? 600 : 400 }}>
