@@ -531,7 +531,9 @@ export default function RutaExplorer({ ciudad, requestUrl, servicesUrl, t, local
 
   const eje = t.perfiles.find((p) => p.v === perfil)?.eje ?? 'estudios';
   const clave = `${ubi}-${eje}`;
-  const paradas = useMemo(() => (t.rutas as Record<string, Parada[]>)[clave] ?? [], [clave, t]);
+  // TS infiere los literales de t.rutas como arrays sueltos, no como tuplas Parada exactas
+  // (no llevan `as const`): el cast directo falla, por eso se pasa antes por `unknown`.
+  const paradas = useMemo(() => (t.rutas as unknown as Record<string, Parada[]>)[clave] ?? [], [clave, t]);
   const qCiudad = ciudadSel ? `&ciudad=${encodeURIComponent(ciudadSel)}` : '';
   const qPerfil = `&perfil=${perfil}`;
 
