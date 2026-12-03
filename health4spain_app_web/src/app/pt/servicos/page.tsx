@@ -94,7 +94,10 @@ export default async function ServicosPage({ searchParams }: { searchParams: { c
                 <div className="fam-card abierto" key={servicio.slug} id={index === 1 ? 'resto-del-kit' : undefined}>
                   {esSeguros ? (
                     <div className="fam-head" style={{ cursor: 'default' }}>
-                      <span className="fam-ico" aria-hidden="true">{numero}</span>
+                      <span className="fam-ico" aria-hidden="true">
+                        <img src={`/images/servicios/${servicio.slug}.png`} alt="" />
+                      </span>
+                      <span className="fam-num">{numero}</span>
                       <span>
                         <span className="fam-tt">{servicio.nombre_plural || servicio.nombre}</span>
                         <span className="fam-sub">{servicio.descripcion_corta}</span>
@@ -102,7 +105,10 @@ export default async function ServicosPage({ searchParams }: { searchParams: { c
                     </div>
                   ) : (
                     <Link href={requestHref} className="fam-head" style={{ textDecoration: 'none' }}>
-                      <span className="fam-ico" aria-hidden="true">{numero}</span>
+                      <span className="fam-ico" aria-hidden="true">
+                        <img src={`/images/servicios/${servicio.slug}.png`} alt="" />
+                      </span>
+                      <span className="fam-num">{numero}</span>
                       <span>
                         <span className="fam-tt">{servicio.nombre_plural || servicio.nombre}</span>
                         <span className="fam-sub">{servicio.descripcion_corta}</span>

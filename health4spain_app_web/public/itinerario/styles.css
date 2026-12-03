@@ -189,8 +189,18 @@
 #itin-root .fam-grid{display:flex;flex-direction:column;gap:0.75rem;}
 #itin-root .fam-card{border:1.5px solid var(--color-gray-border);border-radius:10px;background:var(--color-white);overflow:hidden;}
 #itin-root .fam-head{display:flex;align-items:center;gap:0.8rem;width:100%;padding:1rem 1.1rem;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit;min-height:44px;}
-#itin-root .fam-head .fam-ico{width:2.2rem;height:2.2rem;flex:none;border-radius:50%;background:var(--color-blue-light);color:var(--color-blue);display:flex;align-items:center;justify-content:center;}
+/* 03/12/2026 (Adol): círculo con volumen (degradado + sombra, como un botón
+   físico) en vez de plano, y giro+elevación solo al pasar el ratón/tocar —
+   nunca se anima sola. Los 22 PNG de /images/servicios/ no cambian, esto es
+   solo el envoltorio. .fam-ico svg se mantiene para app.js (itinerario
+   legacy), que sigue inyectando SVG en vez de <img>. */
+#itin-root .fam-head .fam-ico{width:2.4rem;height:2.4rem;flex:none;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffffff 0%,var(--color-blue-light) 55%,#e3e8f5 100%);color:var(--color-blue);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(44,63,145,0.18),inset 0 1px 1px rgba(255,255,255,0.9),inset 0 -2px 3px rgba(44,63,145,0.12);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease;}
 #itin-root .fam-head .fam-ico svg{width:1.2rem;height:1.2rem;}
+#itin-root .fam-head .fam-ico img{width:1.7rem;height:1.7rem;display:block;transition:transform .25s ease;}
+#itin-root .fam-head:hover .fam-ico{transform:translateY(-2px) scale(1.08);box-shadow:0 6px 14px rgba(44,63,145,0.28),inset 0 1px 1px rgba(255,255,255,0.9),inset 0 -2px 3px rgba(44,63,145,0.14);}
+#itin-root .fam-head:hover .fam-ico img{transform:rotate(-6deg);}
+@media (prefers-reduced-motion:reduce){#itin-root .fam-head .fam-ico,#itin-root .fam-head .fam-ico img{transition:none;}#itin-root .fam-head:hover .fam-ico,#itin-root .fam-head:hover .fam-ico img{transform:none;}}
+#itin-root .fam-head .fam-num{flex:none;font-size:var(--fs-2xs);font-weight:700;color:var(--color-gray-muted);width:1.4rem;text-align:center;}
 #itin-root .fam-head .fam-tt{display:block;font-weight:700;font-size:var(--fs-sm);color:var(--color-blue);}
 #itin-root .fam-head .fam-sub{display:block;font-size:var(--fs-2xs);color:var(--color-gray-muted);margin-top:0.15rem;}
 #itin-root .fam-head .fam-chev{margin-left:auto;color:var(--color-gray-muted);transition:transform 0.15s ease;flex:none;}
