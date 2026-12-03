@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { organizationJsonLd, websiteJsonLd, JsonLd, buildAlternates } from '@/lib/seo';
 import { ROUTES, type Locale } from '@/lib/routes';
+import AnimatedStat from '@/components/AnimatedStat';
 
 const LOCALE: Locale = 'es';
 const r = ROUTES[LOCALE];
@@ -43,28 +44,34 @@ export default function HomePage() {
             </div>
             <div className="stat-strip">
               <div className="stat">
-                <div className="num">108.253</div>
+                <div className="num"><AnimatedStat value={108253} /></div>
                 <div className="lbl">autorizaciones de estancia por estudios en España en 2025</div>
                 <div className="src">fuente: Observatorio Permanente de la Inmigración (OPI), 06/07/2026</div>
               </div>
               <div className="stat">
-                <div className="num">94.465</div>
+                <div className="num"><AnimatedStat value={94465} /></div>
                 <div className="lbl">personas con autorización de estudios en vigor a 30/06/2026</div>
                 <div className="src">fuente: OPI</div>
               </div>
             </div>
-            <div className="trust-strip trust-strip--sm">
-              <Link href={`/${LOCALE}/${r.services}`} className="trust-item trust-item--link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></svg>
-                <span>red de colaboradores verificada</span>
+            <div className="trust-strip trust-strip--cards">
+              <Link href={`/${LOCALE}/${r.services}`} className="trust-card">
+                <span className="tc-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></svg>
+                </span>
+                <span className="tc-label">red de colaboradores verificada</span>
               </Link>
-              <Link href={`/${LOCALE}/${r.request}`} className="trust-item trust-item--link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>
-                <span>respuesta en menos de 24h laborables</span>
+              <Link href={`/${LOCALE}/${r.request}`} className="trust-card">
+                <span className="tc-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>
+                </span>
+                <span className="tc-label">respuesta en menos de 24h laborables</span>
               </Link>
-              <Link href={`/${LOCALE}/${r.privacy}`} className="trust-item trust-item--link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
-                <span>tus datos, protegidos (RGPD)</span>
+              <Link href={`/${LOCALE}/${r.privacy}`} className="trust-card">
+                <span className="tc-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+                </span>
+                <span className="tc-label">tus datos, protegidos (RGPD)</span>
               </Link>
             </div>
           </div>
