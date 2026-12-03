@@ -155,7 +155,11 @@ export function organizationJsonLd() {
     name: 'Health4Spain',
     url: BASE_URL,
     logo: `${BASE_URL}/images/h4s vertical color_recortado.webp`,
-    description: 'Conectamos extranjeros con profesionales verificados en España: abogados, seguros, inmobiliarias y gestorías.',
+    // 03/12/2026 (Taller): descripción anterior ("conectamos... profesionales
+    // verificados") es lenguaje de marketplace/mediación — no es lo que hace
+    // COASEMED (tecnología y marketing, no media ni compara). Reescrito igual
+    // que footer.description.
+    description: 'La ruta para instalarte en España: seguro de salud vía agente colegiado y una red real de colaboradores para vivienda, gestoría y abogados.',
     contactPoint: {
       '@type': 'ContactPoint',
       email: 'info@health4spain.com',
@@ -164,7 +168,8 @@ export function organizationJsonLd() {
     },
     sameAs: [
       'https://www.facebook.com/health4spain',
-      'https://www.instagram.com/health4spain',
+      // cuenta real: @health4spain.es (el handle sin ".es" no existe/no carga)
+      'https://www.instagram.com/health4spain.es',
       'https://www.linkedin.com/company/health4spain',
     ],
   };

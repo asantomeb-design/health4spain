@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Roboto_Slab, Ubuntu } from "next/font/google";
-import HtmlLang from "@/components/HtmlLang";
+import { headers } from "next/headers";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import MetaPixel from "@/components/MetaPixel";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -29,7 +29,9 @@ export const metadata: Metadata = {
     default: "Health4Spain - Tu Nueva Vida en España",
     template: "%s | Health4Spain"
   },
-  description: "Conectamos residentes internacionales con profesionales españoles de confianza. Seguros, abogados, inmobiliarias, gestorías y más.",
+  // 03/12/2026 (Taller): misma corrección que footer.description y Organization
+  // JSON-LD — fuera el lenguaje de marketplace que "conecta" gratis.
+  description: "Tu ruta para instalarte en España: el seguro de salud vía agente colegiado, y una red de colaboradores reales para vivienda, gestoría y abogados.",
   keywords: ["extranjeros españa", "residentes internacionales", "seguros extranjeros", "abogados", "inmobiliarias extranjeros", "servicios para extranjeros"],
   authors: [{ name: "Health4Spain" }],
   creator: "Health4Spain",
@@ -75,8 +77,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // 03/12/2026 (Taller): lang correcto desde el primer render del servidor
+  // (antes era "es" fijo hasta que HtmlLang lo corregía tras la hidratación,
+  // así que un crawler o lector de pantalla veía siempre español). El valor
+  // lo pone middleware.ts leyendo el primer segmento de la URL.
+  const locale = headers().get('x-locale') || 'es';
+
   return (
-    <html lang="es" className={`${robotoSlab.variable} ${ubuntu.variable}`}>
+    <html lang={locale} className={`${robotoSlab.variable} ${ubuntu.variable}`}>
       <head>
         <meta name="theme-color" content="#43beda" />
       </head>
@@ -84,7 +92,6 @@ export default function RootLayout({
         <GoogleAnalytics />
         <MetaPixel />
         <SpeedInsights />
-        <HtmlLang />
         {children}
       </body>
     </html>
