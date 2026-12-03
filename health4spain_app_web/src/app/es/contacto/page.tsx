@@ -5,13 +5,19 @@ import { HERO_IMAGES } from '@/lib/constants';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ContactoPageMarker from './ContactoPageMarker';
 import { buildAlternates } from '@/lib/seo';
+import { getDictionary } from '@/lib/dictionaries';
 import type { Locale } from '@/lib/routes';
 
 const LOCALE: Locale = 'es';
+const t = getDictionary(LOCALE);
 
+// 03/12/2026 (Taller): title/description venían hardcodeados aquí, duplicando
+// t.contact.metaTitle/metaDesc del diccionario (mismo texto, dos sitios — rompe
+// "una sola verdad por dato"). sobre-nosotros y blog ya leían del diccionario;
+// contacto se alinea con ellos.
 export const metadata: Metadata = {
-  title: 'Contacto | Health4Spain',
-  description: 'Contacta con Health4Spain. Te ayudamos a conectar con abogados, seguros, inmobiliarias y gestorías verificados. Respuesta en 24h. Sin coste para ti.',
+  title: t.contact.metaTitle,
+  description: t.contact.metaDesc,
   keywords: 'contacto health4spain, servicios extranjeros españa, abogados españa, seguros salud españa, inmobiliarias españa',
   alternates: buildAlternates(LOCALE, '/contacto'),
 };
