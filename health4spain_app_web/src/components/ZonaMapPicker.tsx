@@ -14,6 +14,10 @@ const PINES = [
   { ciudad: 'Alicante', x: 270, y: 274, r: 6 },
   { ciudad: 'Murcia', x: 251, y: 289, r: 6 },
   { ciudad: 'Málaga', x: 153, y: 350, r: 6 },
+  { ciudad: 'Sevilla', x: 110, y: 318, r: 6 },
+  { ciudad: 'Granada', x: 180, y: 338, r: 5 },
+  { ciudad: 'Almería', x: 218, y: 345, r: 5 },
+  { ciudad: 'Girona', x: 368, y: 98, r: 5 },
   { ciudad: 'Palma de Mallorca', x: 365, y: 213, r: 5 },
   { ciudad: 'Las Palmas de Gran Canaria', x: 60, y: 430, r: 5 },
   { ciudad: 'Santa Cruz de Tenerife', x: 135, y: 430, r: 5 },
@@ -81,18 +85,19 @@ const ZONA_LEYENDAS: Record<string, { alt: string; leyenda: string }> = {
 };
 
 const RESTO_CAPITALES = [
-  'Álava/Vitoria-Gasteiz', 'Albacete', 'Almería', 'Ávila', 'Badajoz', 'Burgos', 'Cáceres', 'Cádiz',
-  'Castellón de la Plana', 'Ciudad Real', 'Córdoba', 'A Coruña', 'Cuenca', 'Girona', 'Granada',
+  'Álava/Vitoria-Gasteiz', 'Albacete', 'Ávila', 'Badajoz', 'Burgos', 'Cáceres', 'Cádiz',
+  'Castellón de la Plana', 'Ciudad Real', 'Córdoba', 'A Coruña', 'Cuenca',
   'Guadalajara', 'Gipuzkoa/San Sebastián', 'Huelva', 'Huesca', 'Jaén', 'León', 'Lleida', 'Lugo',
   'Navarra/Pamplona', 'Ourense', 'Asturias/Oviedo', 'Palencia', 'Pontevedra', 'La Rioja/Logroño',
-  'Salamanca', 'Cantabria/Santander', 'Segovia', 'Sevilla', 'Soria', 'Tarragona', 'Teruel', 'Toledo',
+  'Salamanca', 'Cantabria/Santander', 'Segovia', 'Soria', 'Tarragona', 'Teruel', 'Toledo',
   'Valladolid', 'Bizkaia/Bilbao', 'Zamora', 'Zaragoza',
 ];
 
-// onElegir (02/12/2026, fase 3): cuando el picker vive dentro de /es/ruta
-// (RutaExplorer), elegir ciudad no debe navegar — ya estamos ahí. Si se pasa
-// onElegir, se usa en vez del router.push; /es/destinos no lo pasa y sigue
-// navegando igual que siempre.
+// onElegir (02/12/2026, fase 3; extendido 03/12/2026 para Destinos): cuando el
+// picker vive dentro de /es/ruta (RutaExplorer) o dentro de /es/destinos
+// (DestinosMapaYListado), elegir ciudad no debe navegar a /es/ruta — cada
+// contexto decide qué hacer con la ciudad elegida. Si no se pasa onElegir, se
+// usa el comportamiento de siempre: router.push a /es/ruta?ciudad=...
 export default function ZonaMapPicker({ onElegir }: { onElegir?: (ciudad: string) => void }) {
   const router = useRouter();
   const [ciudad, setCiudad] = useState('');
@@ -173,7 +178,7 @@ export default function ZonaMapPicker({ onElegir }: { onElegir?: (ciudad: string
           >
             <option value="">— selecciona —</option>
             <optgroup label="Más estudiantes y residentes extranjeros">
-              {PINES.slice(0, 6).map((p) => <option key={p.ciudad} value={p.ciudad}>{p.ciudad}</option>)}
+              {PINES.slice(0, 10).map((p) => <option key={p.ciudad} value={p.ciudad}>{p.ciudad}</option>)}
             </optgroup>
             <optgroup label="Resto de capitales de provincia">
               {RESTO_CAPITALES.map((c) => <option key={c} value={c}>{c}</option>)}
