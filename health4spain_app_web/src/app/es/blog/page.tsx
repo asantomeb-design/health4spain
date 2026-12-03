@@ -92,7 +92,10 @@ export default async function BlogPage() {
                         href={`/es/blog/${post.slug}`}
                         className="group flex gap-3 items-start"
                       >
-                        <span className="flex-shrink-0 w-7 h-7 bg-gray-100 flex items-center justify-center text-sm font-bold text-gray-600 group-hover:bg-accent group-hover:text-white transition-colors">
+                        {/* 03/12/2026 (Taller, B1): bg-accent + text-white en hover daba
+                            ~2,6:1 de contraste (el cian #00AEDB es demasiado claro para
+                            texto blanco). accent-50/accent-700 da 4,61:1, ≥4,5:1 exigido. */}
+                        <span className="flex-shrink-0 w-7 h-7 bg-gray-100 flex items-center justify-center text-sm font-bold text-gray-600 group-hover:bg-accent-50 group-hover:text-accent-700 transition-colors">
                           {index + 1}
                         </span>
                         <div className="flex-1 min-w-0">

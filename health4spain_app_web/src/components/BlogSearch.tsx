@@ -77,7 +77,7 @@ export default function BlogSearch({
           <button
             type="button"
             onClick={() => setCat(null)}
-            className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${cat === null ? 'bg-accent text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+            className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${cat === null ? 'bg-secondary text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
           >
             Todas ({posts.length})
           </button>
@@ -89,7 +89,7 @@ export default function BlogSearch({
                 key={c}
                 type="button"
                 onClick={() => setCat(activo ? null : c)}
-                className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${activo ? 'bg-accent text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+                className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${activo ? 'bg-secondary text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
               >
                 {categoryLabels[c] || c} ({count})
               </button>
@@ -114,7 +114,7 @@ export default function BlogSearch({
               <article key={post.slug} className="group bg-white border border-gray-200 overflow-hidden hover:border-gray-300 transition-colors">
                 <div className="relative h-40 overflow-hidden">
                   <Image src={imageUrl} alt={post.title} fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
-                  <span className={`absolute top-3 left-3 ${categoryColors[post.category] || 'bg-accent'} text-white px-2 py-1 text-xs uppercase tracking-wider font-semibold`}>
+                  <span className={`absolute top-3 left-3 ${categoryColors[post.category] || 'bg-secondary'} text-white px-2 py-1 text-xs uppercase tracking-wider font-semibold`}>
                     {categoryLabel}
                   </span>
                 </div>
