@@ -26,6 +26,11 @@ const PROVINCIA_LABELS: Record<string, (t: ReturnType<typeof getDictionary>) => 
   Girona: (t) => t.home.provinceGirona,
   Almería: (t) => t.home.provinceAlmeria,
   Granada: (t) => t.home.provinceGranada,
+  Zaragoza: (t) => t.home.provinceZaragoza,
+  Salamanca: (t) => t.home.provinceSalamanca,
+  Bizkaia: (t) => t.home.provinceBizkaia,
+  'A Coruña': (t) => t.home.provinceACoruna,
+  Pontevedra: (t) => t.home.provincePontevedra,
 };
 
 // Nombre del pin de ZonaMapPicker → label de provincia ya traducido, para
@@ -64,7 +69,7 @@ export default async function DestinationsPage() {
     },
     {}
   );
-  const ordenLabels = [t.home.regionMurcia, t.home.provinceAlicante, t.home.provinceMalaga, t.home.provinceValencia, t.home.provinceBarcelona, t.home.provinceMadrid, t.home.provinceSevilla, t.home.provinceBaleares, t.home.provinceLasPalmas, t.home.provinceTenerife, t.home.provinceGirona, t.home.provinceAlmeria, t.home.provinceGranada];
+  const ordenLabels = [t.home.regionMurcia, t.home.provinceAlicante, t.home.provinceMalaga, t.home.provinceValencia, t.home.provinceBarcelona, t.home.provinceMadrid, t.home.provinceSevilla, t.home.provinceBaleares, t.home.provinceLasPalmas, t.home.provinceTenerife, t.home.provinceGirona, t.home.provinceAlmeria, t.home.provinceGranada, t.home.provinceZaragoza, t.home.provinceSalamanca, t.home.provinceBizkaia, t.home.provinceACoruna, t.home.provincePontevedra];
   const regiones = ordenLabels
     .filter((label) => porRegion[label]?.length)
     .map((label) => ({ label, ciudades: porRegion[label] }))
