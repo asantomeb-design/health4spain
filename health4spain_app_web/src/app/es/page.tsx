@@ -88,11 +88,6 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="reel-embed featured reel-embed--below">
-            <video className="reel-video" autoPlay muted loop playsInline aria-hidden="true">
-              <source src="/itinerario/hero-reel-visado.mp4" type="video/mp4" />
-            </video>
-          </div>
         </div>
       </section>
 
