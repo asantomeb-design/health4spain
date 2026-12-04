@@ -29,6 +29,15 @@ export default function LayoutPT({
 }) {
   return (
     <>
+      {/* 04/12/2026 (Taller): antes cada página volvía a declarar este <link> por su
+         cuenta (18 sitios) — en una navegación cliente entre páginas del mismo
+         idioma (home → destinos → servicios...) la página vieja se desmonta
+         y la nueva remonta su propio <link>, así que la hoja de estilos se
+         quita y se vuelve a aplicar: un parpadeo real de iconos sin tamaño ni
+         color (lo que vio Adol en la home). Puesto aquí, en el layout del
+         idioma, el <link> persiste mientras se navega dentro del mismo
+         idioma — ya no se desmonta entre páginas. */}
+      <link rel="stylesheet" href="/itinerario/styles.css" />
       <Navigation />
       <main className="min-h-screen">
         {children}

@@ -36,7 +36,6 @@ export default async function ServicosPage({ searchParams }: { searchParams: { c
 
   return (
     <div id="itin-root">
-      <link rel="stylesheet" href="/itinerario/styles.css" />
 
       <section className="hero">
         <div className="container">

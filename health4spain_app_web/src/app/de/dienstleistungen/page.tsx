@@ -36,7 +36,6 @@ export default async function DienstleistungenPage({ searchParams }: { searchPar
 
   return (
     <div id="itin-root">
-      <link rel="stylesheet" href="/itinerario/styles.css" />
 
       <section className="hero">
         <div className="container">

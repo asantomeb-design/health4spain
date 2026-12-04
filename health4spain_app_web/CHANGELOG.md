@@ -1,3 +1,4 @@
+- 2026-12-04: fix(itinerario): <link> de itinerario/styles.css duplicado en 18 páginas → movido al layout de cada idioma (5 sitios); se desmontaba/remontaba en cada navegación cliente dentro del mismo idioma, causando un parpadeo real sin estilos (iconos sin tamaño ni color) — reportado por Adol desde la home
 - 2026-12-04: fix(nosotros): contador de ciudades fijo en "19" en EN/FR/DE/PT — ahora lee getCiudades() como ya hacía ES
 - 2026-12-04: fix(destinos): LandingPageView de EN sin JSON-LD (breadcrumb+FAQ) a diferencia de FR/DE/PT — añadido el mismo bloque
 - 2026-12-04: fix(interno): /hub y /administrator sin noindex real ni exclusión completa de analítica — cabecera X-Robots-Tag, robots.ts y GoogleAnalytics/MetaPixel corregidos

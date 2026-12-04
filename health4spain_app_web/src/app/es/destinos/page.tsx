@@ -88,7 +88,6 @@ export default async function DestinosPage() {
 
   return (
     <div id="itin-root">
-      <link rel="stylesheet" href="/itinerario/styles.css" />
 
       {/* Hero — mismo patrón que /es */}
       <section className="hero">

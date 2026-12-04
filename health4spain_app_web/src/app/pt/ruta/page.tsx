@@ -23,7 +23,6 @@ export default function RutaPage({ searchParams }: { searchParams: { ciudad?: st
 
   return (
     <div id="itin-root">
-      <link rel="stylesheet" href="/itinerario/styles.css" />
 
       <section className="hero">
         <div className="container">

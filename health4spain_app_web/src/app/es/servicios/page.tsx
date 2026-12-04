@@ -31,7 +31,6 @@ export default async function ServiciosPage({ searchParams }: { searchParams: { 
 
   return (
     <div id="itin-root">
-      <link rel="stylesheet" href="/itinerario/styles.css" />
 
       {/* Hero — mismo patrón que /es (hero + stat-strip + trust-strip) */}
       <section className="hero">
