@@ -168,9 +168,19 @@ export default async function DestinationPage({
 
 function LandingPageView({ landing }: { landing: LandingPage }) {
   const requestUrl = `/${LOCALE}/${r.request}?${landing.servicio_slug ? `servicio=${landing.servicio_slug}&` : ''}ciudad=${landing.ciudad_slug || landing.slug}`;
-  
+
+  const breadcrumbs = [
+    { name: t.common.breadcrumbHome, url: `/${LOCALE}` },
+    { name: t.destinations.title, url: `/${LOCALE}/${r.destinations}` },
+    { name: landing.hero_title, url: `/${LOCALE}/${r.destinations}/${landing.slug}` },
+  ];
+
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
+      {landing.faqs && landing.faqs.length > 0 && (
+        <JsonLd data={faqPageJsonLd(landing.faqs.map(f => ({ question: f.question, answer: f.answer })))} />
+      )}
       <section className="section">
         <div className="container-base">
           <Breadcrumbs items={[
