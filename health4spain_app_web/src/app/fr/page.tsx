@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Metadata } from 'next';
 import { HERO_IMAGES, LOGO_PATHS } from '@/lib/constants';
+import { getCiudades } from '@/lib/ciudades';
 import { getDictionary } from '@/lib/dictionaries';
 import type { Locale } from '@/lib/routes';
 import { organizationJsonLd, websiteJsonLd, JsonLd, buildAlternates } from '@/lib/seo';
@@ -54,7 +55,8 @@ const CIUDADES_ALICANTE = [
   { slug: 'denia', nombre: 'Denia' },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const ciudades = await getCiudades();
   return (
     <>
       <JsonLd data={organizationJsonLd()} />
@@ -70,7 +72,7 @@ export default function HomePage() {
           <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl">{t.home.heroSubtitle}</p>
           <div className="flex gap-6 md:gap-10 mb-8 pt-6 border-t border-gray-300">
             <div><div className="text-3xl md:text-4xl font-bold text-accent mb-2">150+</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.professionals}</div></div>
-            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-2">19</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cities}</div></div>
+            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-2">{ciudades.length}</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cities}</div></div>
             <div><div className="text-3xl md:text-4xl font-bold text-accent mb-2">0€</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cost}</div></div>
           </div>
           <Link href="/fr/demande" className="btn-minimal-lg">{t.home.requestInfo}</Link>
@@ -186,7 +188,7 @@ export default function HomePage() {
           </div>
           <div className="trust-grid">
             <div className="trust-item"><div className="trust-number">150+</div><p className="trust-label">{t.home.verifiedProfessionals}</p></div>
-            <div className="trust-item"><div className="trust-number">19</div><p className="trust-label">{t.home.spanishCities}</p></div>
+            <div className="trust-item"><div className="trust-number">{ciudades.length}</div><p className="trust-label">{t.home.spanishCities}</p></div>
             <div className="trust-item"><div className="trust-number">4</div><p className="trust-label">{t.home.essentialServices}</p></div>
             <div className="trust-item"><div className="trust-number">0€</div><p className="trust-label">{t.home.costForYou}</p></div>
             <div className="trust-item"><div className="trust-number">&lt;24h</div><p className="trust-label">{t.home.responseTime}</p></div>
