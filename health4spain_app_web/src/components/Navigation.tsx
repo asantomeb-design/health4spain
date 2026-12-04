@@ -9,12 +9,15 @@ import { ROUTES, type Locale } from '@/lib/routes';
 import { getDictionary } from '@/lib/dictionaries';
 import { BLOG_ARTICLE_PATH_RE, hrefForLocaleSwitch } from '@/lib/blog-locale-switch';
 
+// 04/12/2026 (Adol: "no me pongas las banderitas en los idiomas, por
+// Dios"): una bandera es un país, no un idioma (el español no es solo de
+// España...) — se quita el emoji flag, el selector va solo con el código.
 const LANGUAGES = [
-  { code: 'es' as Locale, label: 'ES', flag: '🇪🇸' },
-  { code: 'en' as Locale, label: 'EN', flag: '🇬🇧' },
-  { code: 'de' as Locale, label: 'DE', flag: '🇩🇪' },
-  { code: 'fr' as Locale, label: 'FR', flag: '🇫🇷' },
-  { code: 'pt' as Locale, label: 'PT', flag: '🇵🇹' },
+  { code: 'es' as Locale, label: 'ES' },
+  { code: 'en' as Locale, label: 'EN' },
+  { code: 'de' as Locale, label: 'DE' },
+  { code: 'fr' as Locale, label: 'FR' },
+  { code: 'pt' as Locale, label: 'PT' },
 ];
 
 const SOCIAL_LINKS = [
@@ -102,8 +105,8 @@ export default function Navigation() {
                   token secondary) y objetivo táctil < 44 px (px-2 py-1 ≈ 24 px) */}
               <div className="flex items-center gap-1 border-l border-gray-300 pl-6">
                 {LANGUAGES.map((lang) => (
-                  <Link key={lang.code} href={switchLanguage(lang.code)} className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded text-xs font-medium transition-colors ${currentLang === lang.code ? 'bg-secondary text-white' : 'text-gray-600 hover:bg-gray-100'}`} title={lang.label}>
-                    {lang.flag}
+                  <Link key={lang.code} href={switchLanguage(lang.code)} className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded text-xs font-semibold uppercase transition-colors ${currentLang === lang.code ? 'bg-secondary text-white' : 'text-gray-600 hover:bg-gray-100'}`} title={lang.label}>
+                    {lang.label}
                   </Link>
                 ))}
               </div>
@@ -159,9 +162,8 @@ export default function Navigation() {
               <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">{t.nav.language}</p>
               <div className="grid grid-cols-5 gap-2">
                 {LANGUAGES.map((lang) => (
-                  <Link key={lang.code} href={switchLanguage(lang.code)} className={`flex flex-col items-center gap-1 px-3 py-3 rounded-lg text-sm font-medium transition-colors ${currentLang === lang.code ? 'bg-secondary text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}>
-                    <span className="text-lg">{lang.flag}</span>
-                    <span className="text-xs">{lang.label}</span>
+                  <Link key={lang.code} href={switchLanguage(lang.code)} className={`flex items-center justify-center px-3 py-3 rounded-lg text-sm font-semibold uppercase transition-colors ${currentLang === lang.code ? 'bg-secondary text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}>
+                    {lang.label}
                   </Link>
                 ))}
               </div>
