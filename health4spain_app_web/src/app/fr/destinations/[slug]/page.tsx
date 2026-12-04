@@ -357,7 +357,7 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
                 </p>
                 <Link 
                   href={requestUrl}
-                  className="block w-full text-center py-4 px-6 bg-[#2C3F91] text-white font-bold text-base hover:bg-[#1e2d6b] transition-colors rounded-sm"
+                  className="block w-full text-center py-4 px-6 bg-secondary text-white font-bold text-base hover:bg-secondary-900 transition-colors rounded-sm"
                 >
                   {t.landingUI.startNow}
                 </Link>
