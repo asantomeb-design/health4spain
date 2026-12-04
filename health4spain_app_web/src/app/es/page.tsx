@@ -17,12 +17,12 @@ const r = ROUTES[LOCALE];
 //
 // 04/12/2026 (Adol, Taller — ciclo-construccion-taller, maqueta validada en
 // https://claude.ai/artifact/MMVNKJBcsNRAyoWSPmDcPm): rediseño visual del
-// hero y las cifras, solo ES por ahora (mismo criterio que el bloque de
-// homologación del 04/12: en/fr/de/pt no tienen este texto traducido, así
-// que siguen con el hero anterior — .hero-pair/.stat-strip--cards/.hero-ctas
-// de styles.css, intactos). Mismo contenido real (H1, lead, cifras OPI con
-// su fuente, los 3 puntos de confianza, el CTA de cierre): cambia el
-// tratamiento, no el mensaje. El vídeo pasa de reel vertical (9:16) a 16:9
+// hero y las cifras, publicado primero solo en ES y portado el mismo día a
+// EN/FR/DE/PT con el copy traducido (mismo contenido real: H1, lead, cifras
+// OPI con su fuente, los 3 puntos de confianza, el CTA de cierre — cambia el
+// tratamiento, no el mensaje). Las clases .hero-pair/.stat-strip--cards/
+// .hero-ctas de styles.css no se tocan: las siguen usando /destinos,
+// /servicios y /itinerario en los 5 idiomas. El vídeo pasa de reel vertical (9:16) a 16:9
 // apaisado (pedido de Adol) — fondo desenfocado del mismo vídeo ampliado +
 // el vídeo nítido centrado encima, para llenar el cuadro sin bandas negras;
 // fichero nuevo (hero-reel-visado-16x9.mp4), el original no se toca porque

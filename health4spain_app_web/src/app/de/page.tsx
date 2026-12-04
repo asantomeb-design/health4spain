@@ -14,6 +14,14 @@ const r = ROUTES[LOCALE];
 // en azul prioriza el seguro de salud a propósito (negocio directo vía
 // ASISA/Claudia): es lo único que la web resuelve ella misma, todo lo demás
 // se cualifica y deriva desde /route.
+//
+// 04/12/2026 (Adol, Taller): mismo rediseño visual que /es/ (hero + cifras,
+// maqueta https://claude.ai/artifact/MMVNKJBcsNRAyoWSPmDcPm), copy traducido.
+// Mismo contenido real: H1, lead, los 3 puntos de confianza y el CTA de
+// cierre sin cambios de fondo. Vídeo 16:9 compartido con ES
+// (hero-reel-visado-16x9.mp4); el original 9:16 sigue vivo para
+// /es/itinerario, que lo sigue usando. Cifras con AnimatedStat, con la
+// general de residencia (OPI/Moncloa) delante de las dos de estudios.
 export const metadata: Metadata = {
   title: 'Deine Route nach Spanien: Visum, Versicherung, Kit',
   description:
@@ -28,66 +36,72 @@ export default function HomePage() {
       <JsonLd data={organizationJsonLd()} />
       <JsonLd data={websiteJsonLd(LOCALE)} />
 
-      <section className="hero">
-        <div className="container">
-          <div className="hero-copy">
-            <h1>woher du kommst. wo du bleibst.</h1>
+      <section className="home-hero">
+        <div className="home-hero-grid">
+          <div className="home-hero-copy">
+            <div className="home-eyebrow">Visum, Versicherung und Ankunfts-Kit</div>
+            <h1>woher du kommst.<br />wo du <em style={{ color: 'var(--color-accent)', fontStyle: 'normal' }}>bleibst</em>.</h1>
             <p className="lead">
               Health4Spain ist dein Weg zum Leben in Spanien: Visum, Krankenversicherung und Ankunfts-Kit, an einem Ort.
               Sag uns, warum du kommst, und wir zeigen dir die komplette Route, Schritt für Schritt —
               und wir übernehmen nur das, was wir wirklich lösen: deine Krankenversicherung.
             </p>
-            <div className="hero-ctas">
-              <Link href={`/${LOCALE}/${r.route}`} className="btn">meine Route ansehen →</Link>
+            <div className="home-hero-cta">
+              <Link href={`/${LOCALE}/${r.route}`} className="btn">
+                Meine Route ansehen
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '1.1rem', height: '1.1rem', marginLeft: '.5rem', verticalAlign: '-2px' }}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </Link>
             </div>
-            <div className="ph-row hero-pair">
-              <div className="hero-pair-info">
-                <Link href={`/${LOCALE}/${r.route}#carpetaBox`} className="jump-card">
-                  <span className="jc-ico">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" /></svg>
-                  </span>
-                  <span className="jc-tt">deine Akte</span>
-                  <span className="jc-ds">verfolge deinen Vorgang Schritt für Schritt — direkter Zugang</span>
-                </Link>
-                <div className="trust-strip trust-strip--cards">
-                  <Link href={`/${LOCALE}/${r.services}`} className="trust-card">
-                    <span className="tc-ico">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></svg>
-                    </span>
-                    <span className="tc-label">geprüftes Partnernetzwerk</span>
-                  </Link>
-                  <Link href={`/${LOCALE}/${r.request}`} className="trust-card">
-                    <span className="tc-ico">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>
-                    </span>
-                    <span className="tc-label">Antwort innerhalb von 24 Werkstunden</span>
-                  </Link>
-                  <Link href={`/${LOCALE}/${r.privacy}`} className="trust-card">
-                    <span className="tc-ico">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
-                    </span>
-                    <span className="tc-label">deine Daten, geschützt (DSGVO)</span>
-                  </Link>
-                </div>
-              </div>
-              <div className="reel-embed featured reel-embed--paired">
-                <video className="reel-video" autoPlay muted loop playsInline aria-hidden="true">
-                  <source src="/itinerario/hero-reel-visado.mp4" type="video/mp4" />
-                </video>
-              </div>
+            <nav className="home-waylist" aria-label="Vertrauenslinks">
+              <Link href={`/${LOCALE}/${r.route}#carpetaBox`}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" /></svg>
+                deine Akte
+              </Link>
+              <Link href={`/${LOCALE}/${r.services}`}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></svg>
+                geprüftes Partnernetzwerk
+              </Link>
+              <Link href={`/${LOCALE}/${r.request}`}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>
+                Antwort in &lt;24 Werkstunden
+              </Link>
+              <Link href={`/${LOCALE}/${r.privacy}`}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+                Daten geschützt (DSGVO)
+              </Link>
+            </nav>
+          </div>
+          <div className="home-video-wrap">
+            <video autoPlay muted loop playsInline aria-hidden="true">
+              <source src="/itinerario/hero-reel-visado-16x9.mp4" type="video/mp4" />
+            </video>
+            <div className="home-video-tab"><span className="dot" />heute bereiten Tausende Menschen ihr Visum vor</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-stats">
+        <div className="container">
+          <div className="home-stat-row">
+            <div className="home-stat-label">
+              <span className="tt">Ausländer mit gültigem Aufenthaltstitel in Spanien Ende 2025</span>
+              <span className="src">Quelle: Ständiges Migrationsobservatorium (OPI) / Moncloa, 20.03.2026</span>
             </div>
-            <div className="stat-strip">
-              <div className="stat">
-                <div className="num"><AnimatedStat value={108253} /></div>
-                <div className="lbl">Aufenthaltserlaubnisse zu Studienzwecken in Spanien 2025</div>
-                <div className="src">Quelle: Ständiges Migrationsobservatorium (OPI), 06.07.2026</div>
-              </div>
-              <div className="stat">
-                <div className="num"><AnimatedStat value={94465} /></div>
-                <div className="lbl">Personen mit gültiger Studienerlaubnis zum 30.06.2026</div>
-                <div className="src">Quelle: OPI</div>
-              </div>
+            <div className="home-stat-num"><AnimatedStat value={7500944} /></div>
+          </div>
+          <div className="home-stat-row">
+            <div className="home-stat-label">
+              <span className="tt">Aufenthaltserlaubnisse zu Studienzwecken in Spanien 2025</span>
+              <span className="src">Quelle: Ständiges Migrationsobservatorium (OPI), 06.07.2026</span>
             </div>
+            <div className="home-stat-num"><AnimatedStat value={108253} /></div>
+          </div>
+          <div className="home-stat-row">
+            <div className="home-stat-label">
+              <span className="tt">Personen mit gültiger Studienerlaubnis zum 30.06.2026</span>
+              <span className="src">Quelle: OPI</span>
+            </div>
+            <div className="home-stat-num"><AnimatedStat value={94465} /></div>
           </div>
         </div>
       </section>
