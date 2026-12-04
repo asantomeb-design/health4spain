@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import ZonaMapPicker from './ZonaMapPicker';
 import type { Dictionary } from '@/lib/dictionaries';
+import { PAISES } from '@/lib/constants';
 
 // Contenido real de "tu ruta, parada a parada", portado 1:1 desde el itinerario
 // (public/itinerario/app.js, objeto RUTAS) — mismo texto, mismas 4 combinaciones
@@ -94,13 +95,25 @@ function NacionalidadFinder({ t }: { t: RutaDict }) {
       <div className="fam-body" style={{ display: 'block' }}>
         <div className="fam-items" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
           <strong style={{ display: 'block', marginBottom: '0.5rem' }}>{t.nacionalidadFinder.pregunta}</strong>
+          {/* 04/12/2026 (Adol): texto libre exacto obligaba a escribir "Colombia"
+              tal cual para que casase con la clave del diccionario — un buscador
+              nativo (datalist, sin librería nueva) sugiere mientras se escribe y
+              reduce el "sin dato" por una errata. Mismo PAISES que ya usa el
+              selector de Step3 de /es/solicitar: una sola lista, no se duplica. */}
           <input
             type="text"
+            list="nacionalidad-paises"
             value={pais}
             onChange={(e) => setPais(e.target.value)}
             placeholder={t.nacionalidadFinder.placeholder}
+            autoComplete="off"
             style={{ padding: '0.5rem 0.75rem', border: '1px solid #ccc', borderRadius: '8px', minWidth: '220px' }}
           />
+          <datalist id="nacionalidad-paises">
+            {PAISES.filter((p) => p !== 'Otro').map((p) => (
+              <option key={p} value={p} />
+            ))}
+          </datalist>
           {key && dato && (
             <p style={{ margin: '0.75rem 0 0' }}>
               {tpl(t.nacionalidadFinder.datoReal, { dato, pais: pais.trim() })}
@@ -420,7 +433,7 @@ function EntradaDual({ ciudad, requestUrl, servicesUrl, t }: { ciudad: string; r
                 </div>
               )}
               {necesidad === 'seguro' && (
-                <Link href={`${requestUrl}?desde=ruta-directo${qCiudad}${qPerfil}`} className="btn">
+                <Link href={`${requestUrl}?servicio=seguros&desde=ruta-directo${qCiudad}${qPerfil}`} className="btn">
                   {t.entradaDualHablarAsesor}
                 </Link>
               )}
@@ -638,7 +651,9 @@ export default function RutaExplorer({ ciudad, requestUrl, servicesUrl, t, local
                           ) : extra.cta === t.blogTitulo ? (
                             <Link href={`/${locale}/blog`} className="btn-outline">{extra.cta} →</Link>
                           ) : (
-                            <Link href={`${requestUrl}?desde=ruta${qCiudad}${qPerfil}`} className="btn">{extra.cta} →</Link>
+                            // único cta restante en las paradas es "hablar con un asesor" (ver tu
+                            // seguro): siempre de seguros, nunca pasa por "¿qué servicio necesitas?"
+                            <Link href={`${requestUrl}?servicio=seguros&desde=ruta${qCiudad}${qPerfil}`} className="btn">{extra.cta} →</Link>
                           )}
                         </div>
                       </div>
