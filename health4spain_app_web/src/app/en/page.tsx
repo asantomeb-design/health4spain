@@ -1,211 +1,107 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { Metadata } from 'next';
-import { HERO_IMAGES, LOGO_PATHS } from '@/lib/constants';
-import { getCiudades } from '@/lib/ciudades';
-import { getDictionary } from '@/lib/dictionaries';
-import type { Locale } from '@/lib/routes';
 import { organizationJsonLd, websiteJsonLd, JsonLd, buildAlternates } from '@/lib/seo';
+import { ROUTES, type Locale } from '@/lib/routes';
+import AnimatedStat from '@/components/AnimatedStat';
 
-const locale: Locale = 'en';
-const t = getDictionary(locale);
+const LOCALE: Locale = 'en';
+const r = ROUTES[LOCALE];
 
+// 04/12/2026 (Taller): migración de la home EN al mismo patrón que /es/
+// desde el 02/12 (fase 4 del roadmap de migración opción A) — hero + UN
+// solo CTA hacia /en/route, sin el grid de servicios/audiencias ni las
+// listas de ciudades a mano de la versión "marketplace" anterior. El cierre
+// en azul prioriza el seguro de salud a propósito (negocio directo vía
+// ASISA/Claudia): es lo único que la web resuelve ella misma, todo lo demás
+// se cualifica y deriva desde /route.
 export const metadata: Metadata = {
-  title: t.home.metaTitle,
-  description: t.home.metaDesc,
-  alternates: buildAlternates(locale, ''),
+  title: 'Your route to Spain: visa, insurance, kit',
+  description:
+    "Spain granted 108,253 study-residence permits in 2025 (OPI). Tell us why you're coming and we'll show your full route: visa, health insurance and arrival kit.",
+  keywords: 'spain visa route, health insurance for visa, spain arrival kit, spain residency foreigners',
+  alternates: buildAlternates(LOCALE, ''),
 };
 
-const SERVICIOS = [
-  { id: 'seguros', number: '01', titleKey: 'insurance' as const, descKey: 'insuranceDesc' as const },
-  { id: 'abogados', number: '02', titleKey: 'lawyers' as const, descKey: 'lawyersDesc' as const },
-  { id: 'inmobiliarias', number: '03', titleKey: 'realEstate' as const, descKey: 'realEstateDesc' as const },
-  { id: 'gestorias', number: '04', titleKey: 'admin' as const, descKey: 'adminDesc' as const },
-];
-
-const AUDIENCIAS = [
-  { id: 'jubilados', labelKey: 'retirees' as const, descKey: 'retireesDesc' as const },
-  { id: 'trabajadores', labelKey: 'workers' as const, descKey: 'workersDesc' as const },
-  { id: 'inversores', labelKey: 'investors' as const, descKey: 'investorsDesc' as const },
-  { id: 'estudiantes', labelKey: 'students' as const, descKey: 'studentsDesc' as const },
-];
-
-const CIUDADES_MURCIA = [
-  { slug: 'murcia', nombre: 'Murcia' },
-  { slug: 'cartagena', nombre: 'Cartagena' },
-  { slug: 'lorca', nombre: 'Lorca' },
-  { slug: 'mazarron', nombre: 'Mazarrón' },
-  { slug: 'torre-pacheco', nombre: 'Torre Pacheco' },
-  { slug: 'san-javier', nombre: 'San Javier' },
-  { slug: 'san-pedro-pinatar', nombre: 'San Pedro del Pinatar' },
-  { slug: 'molina-de-segura', nombre: 'Molina de Segura' },
-  { slug: 'aguilas', nombre: 'Águilas' },
-  { slug: 'cieza', nombre: 'Cieza' },
-  { slug: 'jumilla', nombre: 'Jumilla' },
-  { slug: 'yecla', nombre: 'Yecla' },
-];
-
-const CIUDADES_ALICANTE = [
-  { slug: 'alicante', nombre: 'Alicante' },
-  { slug: 'elche', nombre: 'Elche' },
-  { slug: 'torrevieja', nombre: 'Torrevieja' },
-  { slug: 'orihuela', nombre: 'Orihuela' },
-  { slug: 'rojales', nombre: 'Rojales' },
-  { slug: 'benidorm', nombre: 'Benidorm' },
-  { slug: 'denia', nombre: 'Denia' },
-];
-
-export default async function HomePage() {
-  const ciudades = await getCiudades();
+export default function HomePage() {
   return (
-    <>
+    <div id="itin-root">
       <JsonLd data={organizationJsonLd()} />
-      <JsonLd data={websiteJsonLd(locale)} />
-      <section className="hero-with-image">
-        <div className="absolute inset-0 z-0">
-          <Image src={HERO_IMAGES.home} alt="Health4Spain - Spain simplified for foreigners" fill priority fetchPriority="high" sizes="100vw" className="object-cover object-center" />
-        </div>
-        <div className="hero-content-box">
-          <Image src={LOGO_PATHS.vertical} alt="Health 4 Spain" height={100} width={150} className="h-20 md:h-24 w-auto mb-5" priority fetchPriority="high" />
-          <h1 className="mb-6" style={{ lineHeight: '0.95' }} dangerouslySetInnerHTML={{ __html: t.home.heroTitle.replace('\n', '<br />') }} />
-          <h2 className="sr-only">{t.home.brandH2}</h2>
-          <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl">{t.home.heroSubtitle}</p>
-          <div className="flex gap-6 md:gap-10 mb-8 pt-6 border-t border-gray-300">
-            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-2">150+</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.professionals}</div></div>
-            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-2">{ciudades.length}</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cities}</div></div>
-            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-2">0€</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cost}</div></div>
-          </div>
-          <Link href="/en/request" className="btn-minimal-lg">{t.home.requestInfo}</Link>
-        </div>
-      </section>
+      <JsonLd data={websiteJsonLd(LOCALE)} />
+      <link rel="stylesheet" href="/itinerario/styles.css" />
 
-      <section className="section">
-        <div className="container-narrow text-center mb-16">
-          <h2 className="mb-6">{t.home.servicesTitle}</h2>
-          <p className="text-xl md:text-2xl text-gray-600 max-w-2xl mx-auto">{t.home.servicesSubtitle}</p>
-        </div>
-        <div className="container-narrow">
-          <div className="service-grid-2x2">
-            {SERVICIOS.map((s) => (
-              <Link key={s.id} href={`/en/request?servicio=${s.id}`} className="service-card">
-                <div className="service-number">{s.number}</div>
-                <h3>{t.services[s.titleKey]}</h3>
-                <p>{t.services[s.descKey]}</p>
-                <span className="service-arrow">{t.home.request} →</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-blue-light">
-        <div className="container-narrow text-center mb-16">
-          <h2 className="mb-6">{t.home.whoAreYou}</h2>
-          <p className="text-xl md:text-2xl text-gray-600 max-w-2xl mx-auto">{t.home.whoAreYouSubtitle}</p>
-        </div>
-        <div className="container-narrow">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {AUDIENCIAS.map((a) => (
-              <Link key={a.id} href={`/en/request?perfil=${a.id}`} className="profile-card">
-                <h3 className="text-2xl md:text-3xl font-bold mb-4">{t.audiences[a.labelKey]}</h3>
-                <p className="text-base md:text-lg text-gray-600 leading-relaxed">{t.audiences[a.descKey]}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container-narrow text-center mb-16">
-          <h2 className="mb-6">{t.home.ourDestinations}</h2>
-          <p className="text-xl md:text-2xl text-gray-600 max-w-2xl mx-auto">{t.home.ourDestinationsSubtitle}</p>
-        </div>
-        <div className="destinos-columnas">
-          <div>
-            <h3>{t.home.regionMurcia}</h3>
-            <div className="destinos-lista">
-              {CIUDADES_MURCIA.map((c) => (
-                <Link key={c.slug} href={`/en/request?ciudad=${c.slug}`}>{c.nombre} <span>{t.home.request} →</span></Link>
-              ))}
+      <section className="hero">
+        <div className="container">
+          <div className="hero-copy">
+            <h1>where you're from. where you'll stay.</h1>
+            <p className="lead">
+              Health4Spain is your route to settling in Spain: visa, health insurance and arrival kit, in one place.
+              Tell us why you're coming and we'll show you the full route, step by step —
+              and we only step in where we genuinely solve something: your health insurance.
+            </p>
+            <div className="hero-ctas">
+              <Link href={`/${LOCALE}/${r.route}`} className="btn">see my route →</Link>
             </div>
-          </div>
-          <div>
-            <h3>{t.home.provinceAlicante}</h3>
-            <div className="destinos-lista">
-              {CIUDADES_ALICANTE.map((c) => (
-                <Link key={c.slug} href={`/en/request?ciudad=${c.slug}`}>{c.nombre} <span>{t.home.request} →</span></Link>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="text-center mt-12">
-          <Link href="/en/destinations" className="text-lg font-semibold text-black border-b-2 border-accent pb-1 hover:border-b-4 transition-all inline-block">{t.home.viewAllCities} →</Link>
-        </div>
-      </section>
-
-      <section className="section-alt">
-        <div className="container-narrow text-center mb-16">
-          <h2 className="mb-6">{t.home.howItWorks}</h2>
-          <p className="text-xl md:text-2xl text-gray-600 max-w-2xl mx-auto">{t.home.howItWorksSubtitle}</p>
-        </div>
-        <div className="timeline">
-          <div className="timeline-item"><div className="timeline-number">1</div><div><h3 className="text-xl md:text-2xl font-bold mb-4">{t.home.step1Title}</h3><p className="text-base md:text-lg text-gray-600 leading-relaxed">{t.home.step1Desc}</p></div></div>
-          <div className="timeline-item"><div className="timeline-number">2</div><div><h3 className="text-xl md:text-2xl font-bold mb-4">{t.home.step2Title}</h3><p className="text-base md:text-lg text-gray-600 leading-relaxed">{t.home.step2Desc}</p></div></div>
-          <div className="timeline-item"><div className="timeline-number">3</div><div><h3 className="text-xl md:text-2xl font-bold mb-4">{t.home.step3Title}</h3><p className="text-base md:text-lg text-gray-600 leading-relaxed">{t.home.step3Desc}</p></div></div>
-        </div>
-      </section>
-
-      <section className="section-blue-dark">
-        <div className="container-base">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
-            <div>
-              <h2 className="mb-8" style={{ color: 'white' }}>{t.home.whyChooseUs}</h2>
-              <p className="text-lg md:text-xl text-gray-200 mb-8">{t.home.whyChooseUsDesc}</p>
-              <Link href="/en/request" className="btn-minimal-white">{t.home.requestContactNow}</Link>
-            </div>
-            <div className="flex flex-col gap-6">
-              {[
-                { title: t.home.noCost, desc: t.home.noCostDesc },
-                { title: t.home.response24h, desc: t.home.response24hDesc },
-                { title: t.home.verifiedProfessionals, desc: t.home.verifiedProfessionalsDesc },
-                { title: t.home.yourLanguage, desc: t.home.yourLanguageDesc },
-              ].map((b, i) => (
-                <div key={i} className="benefit-item">
-                  <div className="benefit-icon">✓</div>
-                  <div><div className="font-bold text-lg text-white mb-1">{b.title}</div><div className="text-gray-300">{b.desc}</div></div>
+            <div className="ph-row hero-pair">
+              <div className="hero-pair-info">
+                <Link href={`/${LOCALE}/${r.route}#carpetaBox`} className="jump-card">
+                  <span className="jc-ico">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" /></svg>
+                  </span>
+                  <span className="jc-tt">your folder</span>
+                  <span className="jc-ds">track your case step by step — direct access</span>
+                </Link>
+                <div className="trust-strip trust-strip--cards">
+                  <Link href={`/${LOCALE}/${r.services}`} className="trust-card">
+                    <span className="tc-ico">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></svg>
+                    </span>
+                    <span className="tc-label">verified partner network</span>
+                  </Link>
+                  <Link href={`/${LOCALE}/${r.request}`} className="trust-card">
+                    <span className="tc-ico">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>
+                    </span>
+                    <span className="tc-label">reply within 24 business hours</span>
+                  </Link>
+                  <Link href={`/${LOCALE}/${r.privacy}`} className="trust-card">
+                    <span className="tc-ico">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+                    </span>
+                    <span className="tc-label">your data, protected (GDPR)</span>
+                  </Link>
                 </div>
-              ))}
+              </div>
+              <div className="reel-embed featured reel-embed--paired">
+                <video className="reel-video" autoPlay muted loop playsInline aria-hidden="true">
+                  <source src="/itinerario/hero-reel-visado.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+            <div className="stat-strip">
+              <div className="stat">
+                <div className="num"><AnimatedStat value={108253} /></div>
+                <div className="lbl">study-residence permits granted in Spain in 2025</div>
+                <div className="src">source: Spanish Permanent Immigration Observatory (OPI), 06/07/2026</div>
+              </div>
+              <div className="stat">
+                <div className="num"><AnimatedStat value={94465} /></div>
+                <div className="lbl">people with a valid study permit as of 30/06/2026</div>
+                <div className="src">source: OPI</div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section-blue-light text-center">
-        <div className="container-base">
-          <div className="max-w-4xl mx-auto mb-16">
-            <h2 className="mb-6">{t.home.ourNetwork}</h2>
-            <p className="text-xl md:text-2xl text-gray-600">{t.home.ourNetworkSubtitle}</p>
-          </div>
-          <div className="trust-grid">
-            <div className="trust-item"><div className="trust-number">150+</div><p className="trust-label">{t.home.verifiedProfessionals}</p></div>
-            <div className="trust-item"><div className="trust-number">{ciudades.length}</div><p className="trust-label">{t.home.spanishCities}</p></div>
-            <div className="trust-item"><div className="trust-number">4</div><p className="trust-label">{t.home.essentialServices}</p></div>
-            <div className="trust-item"><div className="trust-number">0€</div><p className="trust-label">{t.home.costForYou}</p></div>
-            <div className="trust-item"><div className="trust-number">&lt;24h</div><p className="trust-label">{t.home.responseTime}</p></div>
-            <div className="trust-item"><div className="trust-number">2</div><p className="trust-label">{t.home.activeRegions}</p></div>
-            <div className="trust-item"><div className="trust-number">5+</div><p className="trust-label">{t.home.availableLanguages}</p></div>
-            <div className="trust-item"><div className="trust-number">100%</div><p className="trust-label">{t.home.verifiedProfessionals}</p></div>
-          </div>
+      <section className="section-blue text-center">
+        <div className="container" style={{ maxWidth: '34rem' }}>
+          <h2 style={{ marginBottom: '1rem' }}>the insurance is handled by an agent</h2>
+          <p className="lead" style={{ color: 'rgba(255,255,255,0.8)', margin: '0 auto 1.5rem' }}>
+            of the whole route, health insurance is the only part we handle ourselves — no cost to get in touch, reply within 24h.
+          </p>
+          <Link href={`/${LOCALE}/${r.route}`} className="btn-outline-white">start my route →</Link>
         </div>
       </section>
-
-      <section className="section text-center">
-        <div className="container-narrow">
-          <h2 className="mb-8">{t.home.readyToStart}</h2>
-          <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-2xl mx-auto">{t.home.readyToStartDesc}</p>
-          <Link href="/en/request" className="btn-minimal-lg">{t.home.requestInfoNow}</Link>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }
