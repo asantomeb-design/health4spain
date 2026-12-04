@@ -124,7 +124,7 @@ const es = {
     subtext: 'Sin compromiso · Respuesta en 24h',
   },
   contact: {
-    metaTitle: 'Contacto | Health4Spain',
+    metaTitle: 'Contacto en la Costa Blanca | Health4Spain',
     metaDesc: 'Contacta con Health4Spain. Te ayudamos a conectar con abogados, seguros, inmobiliarias y gestorías verificados. Respuesta en 24h. Sin coste para ti.',
     title: 'Contacto',
     heroTitle: 'Contacta con Health4Spain',
@@ -814,7 +814,7 @@ const en: typeof es = {
     subtext: 'No commitment · Response in 24h',
   },
   contact: {
-    metaTitle: 'Contact | Health4Spain',
+    metaTitle: 'Contact Us – Costa Blanca, Spain | Health4Spain',
     metaDesc: 'Contact Health4Spain. We help you connect with verified lawyers, insurance, real estate and admin services. Response in 24h. Free for you.',
     title: 'Contact',
     heroTitle: 'Contact Health4Spain',
@@ -861,10 +861,10 @@ const en: typeof es = {
   },
   about: {
     metaTitle: 'About Us - Health4Spain',
-    metaDesc: 'Health4Spain is technology and marketing by COASEMED, S.L.: your health insurance is reviewed by a broker registered with the DGSFP, and everything else, by a real network of collaborators.',
+    metaDesc: 'Health4Spain is technology and marketing by COASEMED, S.L. Health insurance: a DGSFP-registered broker. Everything else: a real network of collaborators.',
     title: 'About Us',
     subtitle: 'your route to settling in Spain: health insurance handled by a broker registered with the DGSFP, and a real network of collaborators for everything else.',
-    intro: 'Every year, thousands of people decide to settle in Spain. The process can be complex: health insurance, visas, finding a home, administrative procedures. Health4Spain is a brand of COASEMED, S.L., a technology and digital marketing company — we are not insurance brokers or advisors. Your health insurance is always reviewed by a broker registered with the DGSFP, never by COASEMED directly; for everything else we have a real network of collaborators: lawyers, admin agencies and estate agents.',
+    intro: 'In 2025 alone, Spain granted 108,253 study-residence authorisations (OPI). Every year, thousands of people decide to settle in Spain. The process can be complex: health insurance, visas, finding a home, administrative procedures. Health4Spain is a brand of COASEMED, S.L., a technology and digital marketing company — we are not insurance brokers or advisors. Your health insurance is always reviewed by a broker registered with the DGSFP, never by COASEMED directly; for everything else we have a real network of collaborators: lawyers, admin agencies and estate agents.',
     mission: 'Mission',
     missionDesc: 'Simplify the process of settling in Spain: your insurance, reviewed by a broker registered with the DGSFP, and everything else, by a real network of collaborators.',
     vision: 'Vision',
@@ -1395,7 +1395,7 @@ const fr: typeof es = {
   footer: { description: 'Votre route pour vous installer en Espagne : l\'assurance santé est confiée à un agent agréé, et pour le reste (logement, démarches, avocats...) un vrai réseau de collaborateurs. Sans frais pour le contact.', services: 'Services', viewAllServices: 'Voir tous les services', mainDestinations: 'Destinations Principales', viewAllDestinations: 'Voir toutes les destinations', company: 'Entreprise', aboutUs: 'À propos', legal: 'Légal', privacy: 'Confidentialité', terms: 'Conditions', cookies: 'Cookies', followUs: 'Suivez-nous', rights: 'Tous droits réservés.', copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.', madeIn: 'Fait avec ❤️ en Espagne' },
   stickyCta: { text: 'Demander des informations gratuites', subtext: 'Sans engagement · Réponse en 24h' },
   contact: {
-    metaTitle: 'Contact | Health4Spain', metaDesc: 'Contactez Health4Spain. Nous vous mettons en relation avec des avocats, assurances, agences immobilières et gestorías vérifiés. Réponse en 24h. Sans frais.',
+    metaTitle: 'Contact – Costa Blanca, Espagne | Health4Spain', metaDesc: 'Contactez Health4Spain. Nous vous mettons en relation avec des avocats, assurances, agences immobilières et gestorías vérifiés. Réponse en 24h. Sans frais.',
     title: 'Contact', heroTitle: 'Contactez Health4Spain',
     subtitle: 'Nous sommes là pour vous aider. Dites-nous ce dont vous avez besoin et nous vous mettons en relation avec les bons professionnels.',
     response: 'Réponse', verified: 'Vérifiés',
@@ -1418,9 +1418,9 @@ const fr: typeof es = {
     ],
   },
   about: {
-    metaTitle: 'À Propos - Health4Spain', metaDesc: 'Health4Spain est la technologie et le marketing de COASEMED, S.L. : votre assurance santé est examinée par un courtier inscrit à la DGSFP, le reste par un vrai réseau de partenaires.',
+    metaTitle: 'À Propos - Health4Spain', metaDesc: 'Health4Spain, technologie et marketing de COASEMED, S.L. Assurance santé : un courtier inscrit à la DGSFP. Le reste : un vrai réseau de partenaires.',
     title: 'À Propos', subtitle: 'votre route pour vous installer en Espagne : l\'assurance santé confiée à un courtier inscrit à la DGSFP, et un vrai réseau de partenaires pour le reste.',
-    intro: 'Chaque année, des milliers de personnes décident de s\'installer en Espagne. Le processus peut être complexe. Health4Spain est une marque de COASEMED, S.L., une entreprise de technologie et de marketing digital — nous ne sommes ni courtiers ni conseillers en assurance. Votre assurance santé est toujours examinée par un courtier inscrit à la DGSFP, jamais par COASEMED directement ; pour le reste, un vrai réseau de partenaires : avocats, gestorías et agences immobilières.',
+    intro: 'Rien qu\'en 2025, l\'Espagne a accordé 108 253 autorisations de séjour pour études (OPI). Chaque année, des milliers de personnes décident de s\'installer en Espagne. Le processus peut être complexe. Health4Spain est une marque de COASEMED, S.L., une entreprise de technologie et de marketing digital — nous ne sommes ni courtiers ni conseillers en assurance. Votre assurance santé est toujours examinée par un courtier inscrit à la DGSFP, jamais par COASEMED directement ; pour le reste, un vrai réseau de partenaires : avocats, gestorías et agences immobilières.',
     mission: 'Mission', missionDesc: 'Simplifier l\'installation en Espagne : votre assurance, examinée par un courtier inscrit à la DGSFP, et le reste, par un vrai réseau de partenaires.', vision: 'Vision', visionDesc: 'Être la plateforme de référence pour les étrangers.', values: 'Valeurs', valuesDesc: 'Transparence, clarté sur qui fait quoi, et un « non » quand nous ne pouvons pas aider.',
     howWeWork: 'Comment Nous Travaillons', howWeWorkSubtitle: 'Pour vous et pour les partenaires du réseau',
     forYou: 'Pour Vous', forYouItems: ['Sans frais pour le contact', 'Votre assurance santé examinée par un courtier inscrit à la DGSFP, pas un algorithme', 'Vous décidez librement avec qui continuer', 'Sans engagement'],
@@ -1761,7 +1761,7 @@ const de: typeof es = {
   footer: { description: 'Ihr Weg zum Leben in Spanien: die Krankenversicherung übernimmt ein zugelassener Vermittler, und für alles andere (Wohnen, Behördengänge, Anwälte...) ein echtes Kollaborateur-Netzwerk. Kostenloser Erstkontakt.', services: 'Dienstleistungen', viewAllServices: 'Alle Dienstleistungen anzeigen', mainDestinations: 'Hauptreiseziele', viewAllDestinations: 'Alle Reiseziele anzeigen', company: 'Unternehmen', aboutUs: 'Über uns', legal: 'Rechtliches', privacy: 'Datenschutz', terms: 'AGB', cookies: 'Cookies', followUs: 'Folgen Sie uns', rights: 'Alle Rechte vorbehalten.', copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.', madeIn: 'Mit ❤️ in Spanien gemacht' },
   stickyCta: { text: 'Kostenlose Informationen anfordern', subtext: 'Ohne Verpflichtung · Antwort in 24h' },
   contact: {
-    metaTitle: 'Kontakt | Health4Spain', metaDesc: 'Kontaktieren Sie Health4Spain. Wir verbinden Sie mit geprüften Anwälten, Versicherungen, Immobilienmaklern und Behördenagenturen. Antwort in 24h. Kostenlos.',
+    metaTitle: 'Kontakt – Costa Blanca, Spanien | Health4Spain', metaDesc: 'Kontaktieren Sie Health4Spain. Wir verbinden Sie mit geprüften Anwälten, Versicherungen, Immobilienmaklern und Behördenagenturen. Antwort in 24h. Kostenlos.',
     title: 'Kontakt', heroTitle: 'Kontakt mit Health4Spain',
     subtitle: 'Wir sind hier, um Ihnen zu helfen. Erzählen Sie uns, was Sie brauchen.',
     response: 'Antwort', verified: 'Verifiziert',
@@ -1784,9 +1784,9 @@ const de: typeof es = {
     ],
   },
   about: {
-    metaTitle: 'Über Uns - Health4Spain', metaDesc: 'Health4Spain ist Technologie und Marketing von COASEMED, S.L.: Ihre Krankenversicherung prüft ein bei der DGSFP registrierter Vermittler, den Rest ein echtes Partner-Netzwerk.',
+    metaTitle: 'Über Uns - Health4Spain', metaDesc: 'Health4Spain: Technologie und Marketing der COASEMED, S.L. Krankenversicherung: ein DGSFP-registrierter Vermittler. Alles andere: ein echtes Partner-Netzwerk.',
     title: 'Über Uns', subtitle: 'Ihr Weg zum Leben in Spanien: die Krankenversicherung übernimmt ein bei der DGSFP registrierter Vermittler, für alles andere ein echtes Partner-Netzwerk.',
-    intro: 'Jedes Jahr entscheiden sich Tausende von Menschen, sich in Spanien niederzulassen. Der Prozess kann komplex sein. Health4Spain ist eine Marke der COASEMED, S.L., ein Unternehmen für Technologie und digitales Marketing — wir sind weder Versicherungsvermittler noch Berater. Ihre Krankenversicherung prüft immer ein bei der DGSFP registrierter Vermittler, niemals COASEMED direkt; für alles andere gibt es ein echtes Partner-Netzwerk: Anwälte, Behördenagenturen und Immobilienmakler.',
+    intro: 'Allein 2025 erteilte Spanien 108.253 Aufenthaltserlaubnisse für Studienzwecke (OPI). Jedes Jahr entscheiden sich Tausende von Menschen, sich in Spanien niederzulassen. Der Prozess kann komplex sein. Health4Spain ist eine Marke der COASEMED, S.L., ein Unternehmen für Technologie und digitales Marketing — wir sind weder Versicherungsvermittler noch Berater. Ihre Krankenversicherung prüft immer ein bei der DGSFP registrierter Vermittler, niemals COASEMED direkt; für alles andere gibt es ein echtes Partner-Netzwerk: Anwälte, Behördenagenturen und Immobilienmakler.',
     mission: 'Mission', missionDesc: 'Die Ansiedlung in Spanien vereinfachen: Ihre Versicherung, geprüft von einem bei der DGSFP registrierten Vermittler, und alles andere von einem echten Partner-Netzwerk.', vision: 'Vision', visionDesc: 'Die Referenzplattform für Ausländer sein.', values: 'Werte', valuesDesc: 'Transparenz, Klarheit darüber, wer was macht, und ein „Nein", wenn wir nicht helfen können.',
     howWeWork: 'Wie Wir Arbeiten', howWeWorkSubtitle: 'Für Sie und für die Partner im Netzwerk',
     forYou: 'Für Sie', forYouItems: ['Kein Aufpreis für die Kontaktaufnahme', 'Ihre Krankenversicherung prüft ein bei der DGSFP registrierter Vermittler, kein Algorithmus', 'Sie entscheiden frei, mit wem Sie weitermachen', 'Ohne Verpflichtung'],
@@ -2127,7 +2127,7 @@ const pt: typeof es = {
   footer: { description: 'A sua rota para se instalar em Espanha: o seguro de saúde fica a cargo de um agente licenciado, e para o resto (habitação, burocracia, advogados...) tem uma rede real de colaboradores. Sem custo no contacto.', services: 'Serviços', viewAllServices: 'Ver todos os serviços', mainDestinations: 'Destinos Principais', viewAllDestinations: 'Ver todos os destinos', company: 'Empresa', aboutUs: 'Sobre Nós', legal: 'Legal', privacy: 'Privacidade', terms: 'Termos', cookies: 'Cookies', followUs: 'Siga-nos', rights: 'Todos os direitos reservados.', copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.', madeIn: 'Feito com ❤️ em Espanha' },
   stickyCta: { text: 'Solicitar informação gratuita', subtext: 'Sem compromisso · Resposta em 24h' },
   contact: {
-    metaTitle: 'Contacto | Health4Spain', metaDesc: 'Contacte a Health4Spain. Ajudamo-lo a conectar-se com advogados, seguros, imobiliárias e gestorías verificados. Resposta em 24h. Sem custo para si.',
+    metaTitle: 'Contacto na Costa Blanca | Health4Spain', metaDesc: 'Contacte a Health4Spain. Ajudamo-lo a conectar-se com advogados, seguros, imobiliárias e gestorías verificados. Resposta em 24h. Sem custo para si.',
     title: 'Contacto', heroTitle: 'Contacte a Health4Spain',
     subtitle: 'Estamos aqui para ajudá-lo. Diga-nos o que precisa e conectamos com os profissionais adequados.',
     response: 'Resposta', verified: 'Verificados',
@@ -2150,9 +2150,9 @@ const pt: typeof es = {
     ],
   },
   about: {
-    metaTitle: 'Sobre Nós - Health4Spain', metaDesc: 'A Health4Spain é tecnologia e marketing da COASEMED, S.L.: o seu seguro de saúde é analisado por um mediador inscrito na DGSFP, e o resto, por uma rede real de colaboradores.',
+    metaTitle: 'Sobre Nós - Health4Spain', metaDesc: 'A Health4Spain é tecnologia e marketing da COASEMED, S.L. Seguro de saúde: um mediador inscrito na DGSFP. O resto: uma rede real de colaboradores.',
     title: 'Sobre Nós', subtitle: 'a sua rota para se instalar em Espanha: o seguro de saúde a cargo de um mediador inscrito na DGSFP, e uma rede real de colaboradores para o resto.',
-    intro: 'Todos os anos, milhares de pessoas decidem estabelecer-se em Espanha. O processo pode ser complexo. A Health4Spain é uma marca da COASEMED, S.L., uma empresa de tecnologia e marketing digital — não somos mediadores de seguros nem consultores. O seu seguro de saúde é sempre analisado por um mediador inscrito na DGSFP, nunca pela COASEMED diretamente; para o resto, temos uma rede real de colaboradores: advogados, gestorías e imobiliárias.',
+    intro: 'Só em 2025, a Espanha concedeu 108.253 autorizações de residência por estudos (OPI). Todos os anos, milhares de pessoas decidem estabelecer-se em Espanha. O processo pode ser complexo. A Health4Spain é uma marca da COASEMED, S.L., uma empresa de tecnologia e marketing digital — não somos mediadores de seguros nem consultores. O seu seguro de saúde é sempre analisado por um mediador inscrito na DGSFP, nunca pela COASEMED diretamente; para o resto, temos uma rede real de colaboradores: advogados, gestorías e imobiliárias.',
     mission: 'Missão', missionDesc: 'Simplificar a instalação em Espanha: o seu seguro, analisado por um mediador inscrito na DGSFP, e o resto, por uma rede real de colaboradores.', vision: 'Visão', visionDesc: 'Ser a plataforma de referência para estrangeiros.', values: 'Valores', valuesDesc: 'Transparência, clareza sobre quem faz o quê, e um «não» quando não podemos ajudar.',
     howWeWork: 'Como Trabalhamos', howWeWorkSubtitle: 'Para si e para os colaboradores da rede',
     forYou: 'Para Si', forYouItems: ['Sem custo no contacto', 'O seu seguro de saúde analisado por um mediador inscrito na DGSFP, não um algoritmo', 'Você decide livremente com quem continuar', 'Sem compromisso'],

@@ -1,3 +1,4 @@
+- 2026-12-04: fix(seo): G3 — title de Contacto (5 idiomas) sin entidad geográfica → añadida "Costa Blanca"; Nosotros EN/FR/DE/PT con metaDesc fuera de 140-160 y sin cifra GEO citable en el intro → recortado y añadida la cifra OPI (108.253 autorizaciones de estudios 2025) que ya usa la home
 - 2026-12-04: fix(itinerario): <link> de itinerario/styles.css duplicado en 18 páginas → movido al layout de cada idioma (5 sitios); se desmontaba/remontaba en cada navegación cliente dentro del mismo idioma, causando un parpadeo real sin estilos (iconos sin tamaño ni color) — reportado por Adol desde la home
 - 2026-12-04: fix(nosotros): contador de ciudades fijo en "19" en EN/FR/DE/PT — ahora lee getCiudades() como ya hacía ES
 - 2026-12-04: fix(destinos): LandingPageView de EN sin JSON-LD (breadcrumb+FAQ) a diferencia de FR/DE/PT — añadido el mismo bloque
