@@ -397,7 +397,6 @@ export default function ItinerarioClient() {
 
   return (
     <>
-      <link rel="stylesheet" href="/itinerario/styles.css" />
       <div id="itin-root" dangerouslySetInnerHTML={{ __html: BODY_HTML }} />
       <Script src="/itinerario/app.js" strategy="afterInteractive" />
     </>

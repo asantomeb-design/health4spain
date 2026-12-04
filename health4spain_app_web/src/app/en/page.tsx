@@ -27,7 +27,6 @@ export default function HomePage() {
     <div id="itin-root">
       <JsonLd data={organizationJsonLd()} />
       <JsonLd data={websiteJsonLd(LOCALE)} />
-      <link rel="stylesheet" href="/itinerario/styles.css" />
 
       <section className="hero">
         <div className="container">
