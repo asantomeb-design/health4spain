@@ -67,15 +67,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
 
+    // 04/12/2026 (Taller): cada landing compuesta (servicio+ciudad) vivía por
+    // partida doble en /destinos/{slug} y /servicios/{slug} — misma fila de
+    // landing_pages, contenido duplicado, sin canonical cruzado. Decisión de
+    // Adol: /destinos/{slug} es la canónica (satélite de ciudad, el patrón de
+    // clusters SEO del proyecto); /servicios/{slug} ahora redirige allí con
+    // 308, así que ya no se publica como URL propia en el sitemap.
     for (const landing of landings) {
       entries.push({
         url: `${BASE_URL}/${locale}/${routes.destinations}/${landing.slug}`,
-        lastModified: landing.updated_at || now,
-        changeFrequency: 'weekly',
-        priority: 0.7,
-      });
-      entries.push({
-        url: `${BASE_URL}/${locale}/${routes.services}/${landing.slug}`,
         lastModified: landing.updated_at || now,
         changeFrequency: 'weekly',
         priority: 0.7,
