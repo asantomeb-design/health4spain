@@ -12,6 +12,8 @@ import {
   type KitItem,
   type SeguroSlug,
 } from '@/lib/kit-familias';
+import { KIT_I18N, type KitLocale } from '@/lib/kit-familias-i18n';
+import type { Locale } from '@/lib/routes';
 
 // 04/12/2026 (Taller, Fase 3 — traspaso de la maqueta validada
 // https://claude.ai/artifact/F5Pxb45QoH373n8vbrf4rg): "arma tu kit" real de
@@ -22,6 +24,14 @@ import {
 // nuevo. La carpeta del kit usa su propia clave de localStorage
 // ('h4s_kit_servicios'), distinta de 'h4s_carpeta_ruta' (RutaExplorer) para
 // no pisarse con la carpeta de la ruta.
+//
+// 04/12/2026 (Adol, Taller): ahora también en EN/FR/DE/PT, vía el prop
+// `locale` opcional — kit-familias.ts (slugs, estructura, rutaReal) sigue
+// siendo una sola verdad en español; el texto que lee el usuario (label,
+// paraQue, nombre de familia/grupo/seguro, y todo el texto fijo de este
+// componente) se traduce con la capa KIT_I18N, con fallback automático al
+// español si a algún slug le falta traducción — nunca rompe, nunca queda
+// en blanco.
 
 const KIT_KEY = 'h4s_kit_servicios';
 
@@ -90,9 +100,26 @@ interface ArmaTuKitProps {
    * solicitud que usan las dos tarjetas de cabecera (salud / KUBEO³). */
   hrefSalud?: string;
   hrefKubeo?: string;
+  /** Ruta de "enviar mi kit": por defecto /es/solicitar; EN/FR/DE/PT pasan
+   * la suya (p.ej. /en/request) para no enviar siempre a la versión ES. */
+  hrefSolicitar?: string;
+  /** Idioma de la página — se admite el Locale completo (incluido 'es') para
+   * poder pasar directamente la constante LOCALE de cada page.tsx sin cast.
+   * Sin esto, o con 'es', todo el texto es español (comportamiento previo,
+   * sin cambios). Con en/fr/de/pt, usa KIT_I18N con fallback a español por
+   * slug/campo que no tenga traducción todavía. */
+  locale?: Locale;
 }
 
-export default function ArmaTuKit({ ciudad, hrefSalud, hrefKubeo }: ArmaTuKitProps) {
+export default function ArmaTuKit({ ciudad, hrefSalud, hrefKubeo, hrefSolicitar, locale }: ArmaTuKitProps) {
+  const dict = locale && locale !== 'es' ? KIT_I18N[locale as KitLocale] : null;
+  const ui = dict?.ui;
+  const tFamilia = (f: Familia) => dict?.familias[f.id] || f.nombre;
+  const tItemLabel = (i: KitItem) => dict?.items[i.slug]?.label || i.label;
+  const tItemParaQue = (i: KitItem) => dict?.items[i.slug]?.paraQue ?? i.paraQue;
+  const tGrupo = (g: string) => dict?.grupos[g] || g;
+  const tSeguro = (s: SeguroSlug) => dict?.seguros[s] || NOMBRE_SEGURO[s];
+
   const [kit, setKit] = useState<Set<string>>(new Set());
   const [abiertas, setAbiertas] = useState<Set<string>>(new Set());
   const [busquedaSalud, setBusquedaSalud] = useState('');
@@ -158,14 +185,14 @@ export default function ArmaTuKit({ ciudad, hrefSalud, hrefKubeo }: ArmaTuKitPro
     const params = new URLSearchParams();
     if (categorias) params.set('categorias', categorias);
     if (ciudad) params.set('ciudad', ciudad);
-    return `/es/solicitar?${params.toString()}`;
-  }, [itemsSeleccionados, ciudad]);
+    return `${hrefSolicitar || '/es/solicitar'}?${params.toString()}`;
+  }, [itemsSeleccionados, ciudad, hrefSolicitar]);
 
   return (
     <div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
         <span style={{ fontSize: '0.78rem', color: 'var(--color-gray-muted)', alignSelf: 'center' }}>
-          probarlo rápido con un kit de ejemplo:
+          {ui?.tryExample || 'probarlo rápido con un kit de ejemplo:'}
         </span>
         {(Object.keys(KITS_EJEMPLO) as Array<keyof typeof KITS_EJEMPLO>).map((perfil) => (
           <button
@@ -177,7 +204,7 @@ export default function ArmaTuKit({ ciudad, hrefSalud, hrefKubeo }: ArmaTuKitPro
               background: 'var(--color-white)', fontSize: '0.78rem', fontWeight: 600, color: 'var(--color-blue)', cursor: 'pointer',
             }}
           >
-            {perfil}
+            {ui?.perfiles[perfil] || perfil}
           </button>
         ))}
       </div>
@@ -196,6 +223,12 @@ export default function ArmaTuKit({ ciudad, hrefSalud, hrefKubeo }: ArmaTuKitPro
             onBusqueda={familia.buscador ? setBusquedaSalud : undefined}
             hrefSalud={hrefSalud}
             hrefKubeo={hrefKubeo}
+            tFamilia={tFamilia}
+            tItemLabel={tItemLabel}
+            tItemParaQue={tItemParaQue}
+            tGrupo={tGrupo}
+            tSeguro={tSeguro}
+            ui={ui}
           />
         ))}
       </div>
@@ -206,31 +239,33 @@ export default function ArmaTuKit({ ciudad, hrefSalud, hrefKubeo }: ArmaTuKitPro
         <div className="carpeta-head">
           <IconoCarpeta />
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div className="carpeta-tt">{nombreCarpeta ? `el kit de ${nombreCarpeta}` : 'tu kit de servicios'}</div>
+            <div className="carpeta-tt">
+              {nombreCarpeta ? `${ui?.kitOfPrefix || 'el kit de'} ${nombreCarpeta}` : (ui?.yourKit || 'tu kit de servicios')}
+            </div>
             <input
               type="text"
               className="carpeta-nombre-input"
               value={nombreCarpeta}
               onChange={(e) => setNombreCarpeta(e.target.value)}
-              placeholder="ponle tu nombre (opcional) — solo para ti, no se envía a ningún sitio"
+              placeholder={ui?.namePlaceholder || 'ponle tu nombre (opcional) — solo para ti, no se envía a ningún sitio'}
               maxLength={40}
             />
-            <div className="carpeta-sub">se guarda solo en este navegador — no lo vemos ni lo guardamos nosotros</div>
+            <div className="carpeta-sub">{ui?.savedLocally || 'se guarda solo en este navegador — no lo vemos ni lo guardamos nosotros'}</div>
           </div>
-          <button type="button" className="carpeta-clear" onClick={vaciar}>vaciar</button>
+          <button type="button" className="carpeta-clear" onClick={vaciar}>{ui?.clear || 'vaciar'}</button>
         </div>
         <div className="carpeta-count">
           {itemsSeleccionados.length === 0
-            ? 'nada en el kit todavía — marca lo que necesites en las familias de arriba'
-            : `${itemsSeleccionados.length} servicio${itemsSeleccionados.length === 1 ? '' : 's'} en tu kit`}
+            ? (ui?.emptyKit || 'nada en el kit todavía — marca lo que necesites en las familias de arriba')
+            : (ui?.servicesInKit(itemsSeleccionados.length) || `${itemsSeleccionados.length} servicio${itemsSeleccionados.length === 1 ? '' : 's'} en tu kit`)}
         </div>
         {itemsSeleccionados.length > 0 && (
           <div className="carpeta-list">
             {itemsSeleccionados.map((item) => (
               <div className="carpeta-item" key={item.slug}>
-                <label>{item.label}</label>
-                <button type="button" className="carpeta-ver" onClick={() => toggleItem(item.slug)} aria-label={`quitar ${item.label}`}>
-                  quitar
+                <label>{tItemLabel(item)}</label>
+                <button type="button" className="carpeta-ver" onClick={() => toggleItem(item.slug)} aria-label={ui?.removeAria(tItemLabel(item)) || `quitar ${item.label}`}>
+                  {ui?.remove || 'quitar'}
                 </button>
               </div>
             ))}
@@ -244,7 +279,7 @@ export default function ArmaTuKit({ ciudad, hrefSalud, hrefKubeo }: ArmaTuKitPro
               fontWeight: 700, padding: '0.75rem 1.4rem', borderRadius: 999, textDecoration: 'none', fontSize: '0.9rem',
             }}
           >
-            enviar mi kit →
+            {ui?.sendKit || 'enviar mi kit'} →
           </a>
         )}
       </div>
@@ -254,6 +289,7 @@ export default function ArmaTuKit({ ciudad, hrefSalud, hrefKubeo }: ArmaTuKitPro
 
 function FamiliaCard({
   familia, numero, abierta, onToggle, kit, onToggleItem, busqueda, onBusqueda, hrefSalud, hrefKubeo,
+  tFamilia, tItemLabel, tItemParaQue, tGrupo, tSeguro, ui,
 }: {
   familia: Familia;
   numero: number;
@@ -265,12 +301,20 @@ function FamiliaCard({
   onBusqueda?: (v: string) => void;
   hrefSalud?: string;
   hrefKubeo?: string;
+  tFamilia: (f: Familia) => string;
+  tItemLabel: (i: KitItem) => string;
+  tItemParaQue: (i: KitItem) => string | undefined;
+  tGrupo: (g: string) => string;
+  tSeguro: (s: SeguroSlug) => string;
+  ui: import('@/lib/kit-familias-i18n').KitUiText | null | undefined;
 }) {
   const seleccionadosEnFamilia = familia.items.filter((i) => kit.has(i.slug)).length;
 
-  // familia Salud: agrupa por .grupo y filtra por el buscador propio.
+  // familia Salud: agrupa por .grupo y filtra por el buscador propio
+  // (el buscador compara contra la etiqueta YA traducida, para que
+  // "cardiology" encuentre "Cardiology" en EN igual que "cardiología" en ES).
   const itemsFiltrados = familia.buscador && busqueda.trim()
-    ? familia.items.filter((i) => i.label.toLowerCase().includes(busqueda.trim().toLowerCase()))
+    ? familia.items.filter((i) => tItemLabel(i).toLowerCase().includes(busqueda.trim().toLowerCase()))
     : familia.items;
 
   const grupos = useMemo(() => {
@@ -298,9 +342,10 @@ function FamiliaCard({
         <span className="fam-ico"><IconoFamilia icono={familia.icono} /></span>
         <span className="fam-num">{numero}</span>
         <span style={{ flex: 1 }}>
-          <span className="fam-tt">{familia.nombre}</span>
+          <span className="fam-tt">{tFamilia(familia)}</span>
           <span className="fam-sub">
-            {seleccionadosEnFamilia > 0 ? `${seleccionadosEnFamilia} en tu kit · ` : ''}{familia.items.length} servicios
+            {seleccionadosEnFamilia > 0 ? (ui?.selectedPrefix(seleccionadosEnFamilia) || `${seleccionadosEnFamilia} en tu kit · `) : ''}
+            {ui?.servicesCount(familia.items.length) || `${familia.items.length} servicios`}
           </span>
         </span>
         <span className="fam-chev">
@@ -313,7 +358,7 @@ function FamiliaCard({
             type="text"
             value={busqueda}
             onChange={(e) => onBusqueda(e.target.value)}
-            placeholder="busca una especialidad o prueba (p. ej. «cardiología», «análisis»)"
+            placeholder={ui?.searchSpecialty || 'busca una especialidad o prueba (p. ej. «cardiología», «análisis»)'}
             style={{
               width: '100%', marginBottom: '0.8rem', padding: '0.6rem 0.9rem', borderRadius: 8,
               border: '1.5px solid var(--color-gray-border)', fontSize: '0.85rem', fontFamily: 'inherit',
@@ -324,11 +369,11 @@ function FamiliaCard({
           ? [...grupos.entries()].map(([nombreGrupo, items]) => (
             <div key={nombreGrupo} style={{ marginBottom: '0.9rem' }}>
               <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-gray-muted)', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                {nombreGrupo}
+                {tGrupo(nombreGrupo)}
               </div>
               <div className="fam-items">
                 {items.map((item) => (
-                  <ItemChip key={item.slug} item={item} seleccionado={kit.has(item.slug)} onToggle={() => onToggleItem(item.slug)} />
+                  <ItemChip key={item.slug} item={item} seleccionado={kit.has(item.slug)} onToggle={() => onToggleItem(item.slug)} label={tItemLabel(item)} paraQue={tItemParaQue(item)} nuevoLabel={ui?.new} />
                 ))}
               </div>
             </div>
@@ -336,20 +381,25 @@ function FamiliaCard({
           : (
             <div className="fam-items">
               {itemsFiltrados.map((item) => (
-                <ItemChip key={item.slug} item={item} seleccionado={kit.has(item.slug)} onToggle={() => onToggleItem(item.slug)} />
+                <ItemChip key={item.slug} item={item} seleccionado={kit.has(item.slug)} onToggle={() => onToggleItem(item.slug)} label={tItemLabel(item)} paraQue={tItemParaQue(item)} nuevoLabel={ui?.new} />
               ))}
             </div>
           )}
         {segurosSalud.length > 0 && (
           <p style={{ fontSize: '0.78rem', color: 'var(--color-gray-muted)', marginTop: '0.9rem' }}>
-            puede estar incluido en tu {segurosSalud.map((s) => NOMBRE_SEGURO[s]).join(' o ')} —{' '}
-            {hrefSalud ? <a href={hrefSalud}>habla con un asesor</a> : 'habla con un asesor'} para comprobarlo.
+            {ui
+              ? ui.includedIn(segurosSalud.map(tSeguro).join(` ${ui.orWord} `))
+              : `puede estar incluido en tu ${segurosSalud.map((s) => NOMBRE_SEGURO[s]).join(' o ')} — `}
+            {hrefSalud ? <a href={hrefSalud}>{ui?.talkToAdvisor || 'habla con un asesor'}</a> : (ui?.talkToAdvisor || 'habla con un asesor')}
+            {!ui && ' para comprobarlo'}.
           </p>
         )}
         {segurosKubeo.length > 0 && (
           <p style={{ fontSize: '0.78rem', color: 'var(--color-gray-muted)', marginTop: '0.4rem' }}>
-            puede estar incluido en tu {segurosKubeo.map((s) => NOMBRE_SEGURO[s]).join(' o ')} —{' '}
-            {hrefKubeo ? <a href={hrefKubeo}>compruébalo con KUBEO³</a> : 'compruébalo con KUBEO³'}.
+            {ui
+              ? ui.includedIn(segurosKubeo.map(tSeguro).join(` ${ui.orWord} `))
+              : `puede estar incluido en tu ${segurosKubeo.map((s) => NOMBRE_SEGURO[s]).join(' o ')} — `}
+            {hrefKubeo ? <a href={hrefKubeo}>{ui?.checkWithKubeo || 'compruébalo con KUBEO³'}</a> : (ui?.checkWithKubeo || 'compruébalo con KUBEO³')}.
           </p>
         )}
       </div>
@@ -357,14 +407,18 @@ function FamiliaCard({
   );
 }
 
-function ItemChip({ item, seleccionado, onToggle }: { item: KitItem; seleccionado: boolean; onToggle: () => void }) {
+function ItemChip({
+  item, seleccionado, onToggle, label, paraQue, nuevoLabel,
+}: {
+  item: KitItem; seleccionado: boolean; onToggle: () => void; label: string; paraQue?: string; nuevoLabel?: string;
+}) {
   return (
-    <button type="button" className={`item-chip${seleccionado ? ' sel' : ''}`} onClick={onToggle} title={item.paraQue}>
+    <button type="button" className={`item-chip${seleccionado ? ' sel' : ''}`} onClick={onToggle} title={paraQue}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         {seleccionado ? <path d="M20 6 9 17l-5-5" /> : <circle cx="12" cy="12" r="9" />}
       </svg>
-      {item.label}
-      {item.nuevo && <span className="reco">nuevo</span>}
+      {label}
+      {item.nuevo && <span className="reco">{nuevoLabel || 'nuevo'}</span>}
     </button>
   );
 }
