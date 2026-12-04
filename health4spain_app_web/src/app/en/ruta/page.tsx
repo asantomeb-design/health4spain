@@ -55,7 +55,7 @@ export default function RutaPage({ searchParams }: { searchParams: { ciudad?: st
           <p className="lead" style={{ color: 'rgba(255,255,255,0.8)', margin: '0 auto 1.5rem' }}>
             {t.ruta.ctaLead}
           </p>
-          <Link href={`${requestUrl}${ciudad ? `?ciudad=${encodeURIComponent(ciudad)}` : ''}`} className="btn-outline-white">{t.ruta.ctaButton}</Link>
+          <Link href={`${requestUrl}?servicio=seguros${ciudad ? `&ciudad=${encodeURIComponent(ciudad)}` : ''}`} className="btn-outline-white">{t.ruta.ctaButton}</Link>
         </div>
       </section>
     </div>
