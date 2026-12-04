@@ -353,9 +353,23 @@ export default function ContactFormClient({ ciudades, servicios, locale = 'es' }
     // 02/12/2026 (Adol): "mi caso es otro" en /es/ruta manda el texto libre
     // (escrito o dictado) aquí, precargado en el campo mensaje ya existente.
     const mensaje = searchParams.get('mensaje') || '';
-    const utm_source = searchParams.get('utm_source') || '';
-    const utm_medium = searchParams.get('utm_medium') || '';
-    const utm_campaign = searchParams.get('utm_campaign') || '';
+    // 04/12/2026 (Taller): si esta URL no lleva los UTM (caso típico: se
+    // llega por un CTA interno desde Destinos/Servicios, que no los
+    // reconstruye), se cae al primer toque de la sesión que capturó
+    // UtmCapture.tsx en el layout raíz — así no se pierde la atribución
+    // de campaña solo por pasar por una página intermedia.
+    const readUtm = (key: string) => {
+      const fromUrl = searchParams.get(key);
+      if (fromUrl) return fromUrl;
+      try {
+        return sessionStorage.getItem(`h4s_${key}`) || '';
+      } catch {
+        return '';
+      }
+    };
+    const utm_source = readUtm('utm_source');
+    const utm_medium = readUtm('utm_medium');
+    const utm_campaign = readUtm('utm_campaign');
 
     // Si servicio viene como "abogados-elche" (slug combinado), extraer servicio y ciudad
     if (servicio && servicio.includes('-') && !ciudad) {
