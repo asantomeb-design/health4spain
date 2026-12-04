@@ -1,0 +1,1 @@
+- 2026-12-04: fix(nosotros): contador de ciudades fijo en "19" en EN/FR/DE/PT — ahora lee getCiudades() como ya hacía ES

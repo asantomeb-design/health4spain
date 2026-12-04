@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Metadata } from 'next';
 import { HERO_IMAGES } from '@/lib/constants';
+import { getCiudades } from '@/lib/ciudades';
 import { getDictionary } from '@/lib/dictionaries';
 import { ROUTES, type Locale } from '@/lib/routes';
 import { buildAlternates, faqPageJsonLd, JsonLd } from '@/lib/seo';
@@ -15,7 +16,8 @@ export const metadata: Metadata = { title: t.about.metaTitle, description: t.abo
 
 // 03/12/2026 (Taller): misma reescritura que /es/sobre-nosotros — fuera el
 // lenguaje de marketplace/comisión, FAQPage JSON-LD y datos registrales.
-export default function AboutPage() {
+export default async function AboutPage() {
+  const ciudades = await getCiudades();
   return (
     <>
       <JsonLd data={faqPageJsonLd(t.about.trustItems.map((item) => ({ question: item.title, answer: item.desc })))} />
@@ -27,7 +29,7 @@ export default function AboutPage() {
           <p className="text-lg md:text-xl text-gray-600 mb-6 max-w-2xl">{t.about.subtitle}</p>
           <div className="flex gap-6 md:gap-8 mb-6 pt-4 border-t border-gray-300">
             <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">150+</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.professionals}</div></div>
-            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">19</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cities}</div></div>
+            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">{ciudades.length}</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cities}</div></div>
             <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">0€</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cost}</div></div>
           </div>
           <Link href="/en/request" className="btn-minimal-lg">{t.home.requestInfo}</Link>
@@ -59,7 +61,7 @@ export default function AboutPage() {
         <div className="container-narrow text-center mb-16"><h2 className="mb-6">{t.about.inNumbers}</h2></div>
         <div className="container-narrow">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[{ value: '150+', label: t.home.verifiedProfessionals }, { value: '19', label: t.home.spanishCities }, { value: '5+', label: t.home.availableLanguages }, { value: '0€', label: t.home.costForYou }].map((item, i) => (
+            {[{ value: '150+', label: t.home.verifiedProfessionals }, { value: String(ciudades.length), label: t.home.spanishCities }, { value: '5+', label: t.home.availableLanguages }, { value: '0€', label: t.home.costForYou }].map((item, i) => (
               <div key={i} className="text-center"><div className="text-5xl md:text-6xl font-bold text-accent mb-2">{item.value}</div><div className="text-sm uppercase tracking-widest text-gray-500">{item.label}</div></div>
             ))}
           </div>
