@@ -1048,8 +1048,24 @@ function CityViewBasic({
   slug: string; 
   ciudadData: any;
 }) {
+  const breadcrumbsBasic = [
+    { name: t.common.breadcrumbHome, url: `/${LOCALE}` },
+    { name: t.destinations.title, url: `/${LOCALE}/${r.destinations}` },
+    { name: ciudadData.nombre, url: `/${LOCALE}/${r.destinations}/${slug}` },
+  ];
+
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(breadcrumbsBasic)} />
+      <JsonLd data={cityPlaceJsonLd({
+        name: ciudadData.nombre,
+        slug,
+        provincia: ciudadData.provincia,
+        comunidad: ciudadData.comunidad,
+        poblacion: ciudadData.poblacion,
+        porcentajeExtranjeros: ciudadData.porcentaje_extranjeros,
+        locale: LOCALE,
+      })} />
       <section className="section">
         <div className="container-narrow">
           <Breadcrumbs items={[
