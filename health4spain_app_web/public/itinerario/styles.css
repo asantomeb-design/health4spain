@@ -431,15 +431,34 @@
    padding-left y el resto del grid llega solo hasta el borde. */
 #itin-root .home-hero{padding:clamp(2.5rem,6vw,4.5rem) 0 0;}
 #itin-root .home-hero-grid{display:grid;grid-template-columns:1fr;gap:1.75rem;align-items:center;}
-/* 04/12/2026 (parche, Adol: "ese hueco en blanco no puede existir"): la
-   columna 1 pasaba por 1.35fr — una proporción del ancho total — mientras
-   .home-hero-copy va limitado a max-width:34rem. En pantallas anchas el
-   1.35fr reservaba mucho más sitio del que el texto llega a ocupar, y el
-   vídeo arrancaba donde terminaba la columna, no donde terminaba el texto:
-   hueco muerto entre los dos. minmax() ata la columna al tamaño real del
-   contenido (hasta 38rem, por encima del max-width del texto) y el vídeo
-   (1fr) entra en cuanto esa columna termina, pegado al bloque de texto. */
-@media(min-width:860px){#itin-root .home-hero-grid{grid-template-columns:minmax(26rem,38rem) 1fr;gap:clamp(2rem,4vw,4rem);}}
+/* 04/12/2026 (tercer parche el mismo día, Adol: "fuera de escala" en una
+   pantalla muy ancha): el grid nunca tuvo max-width — bleed hasta el borde
+   a propósito (comentario de abajo) — así que en monitores anchos (>1800px
+   de ancho real, o un navegador con zoom bajo que reporta un ancho lógico
+   igual de grande) el vídeo (1fr) sigue creciendo sin límite mientras el
+   texto, el menú y el botón del chat de Mar-IA se quedan a tamaño fijo:
+   todo lo demás se ve diminuto al lado de un vídeo cada vez más enorme.
+   100rem (1600px) tapa ese crecimiento — por debajo de ese ancho no cambia
+   nada (sigue sangrando hasta el borde en pantallas normales); por encima,
+   el grid se centra y el sobrante queda como margen en vez de alimentar
+   más al vídeo. */
+#itin-root .home-hero-grid{max-width:100rem;margin-inline:auto;}
+/* 04/12/2026 (parche, Adol: "ese hueco en blanco no puede existir" →
+   segundo parche el mismo día, "no tienes proporcionalidad"): la columna 1
+   pasó primero por 1.35fr (un % fijo del ancho total) — con pantallas
+   anchas eso dejaba mucho más sitio del que el texto (max-width:34rem)
+   llega a ocupar, y el vídeo arrancaba donde terminaba la columna, no
+   donde terminaba el texto: hueco muerto. El arreglo con minmax(26rem,38rem)
+   quitó el hueco pero se pasó al otro lado: en pantallas muy anchas esa
+   columna queda fija en 38rem mientras el vídeo (1fr) se come todo lo
+   demás — el texto se ve como una astilla pegada a la izquierda frente a
+   un vídeo desproporcionado. minmax(26rem,42%) ata el mínimo al tamaño
+   real del texto (26rem, igual que antes, nunca más estrecho) pero deja
+   que el máximo crezca con el propio ancho del grid (42% del total) en
+   vez de quedarse fijo en rem — la columna de texto escala junto con la
+   del vídeo según crece la pantalla, sin volver a abrir el hueco de antes
+   ni quedarse enana frente al vídeo en pantallas grandes. */
+@media(min-width:860px){#itin-root .home-hero-grid{grid-template-columns:minmax(26rem,42%) 1fr;gap:clamp(2rem,4vw,4rem);}}
 #itin-root .home-hero-copy{padding-left:1.25rem;max-width:34rem;order:2;}
 @media(min-width:860px){#itin-root .home-hero-copy{padding-left:2.5rem;order:0;}}
 #itin-root .home-eyebrow{display:flex;align-items:center;gap:0.6rem;font-size:var(--fs-xs);color:var(--color-accent);font-weight:500;margin-bottom:1.1rem;text-transform:none;letter-spacing:normal;}
