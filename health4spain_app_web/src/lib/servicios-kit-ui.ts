@@ -11,6 +11,12 @@ export type Cobertura = 'transversal' | 'local';
 
 export const COBERTURA_POR_SERVICIO: Record<string, Cobertura> = {
   seguros: 'transversal',
+  seguro_hogar: 'transversal',
+  seguro_vida: 'transversal',
+  seguro_decesos: 'transversal',
+  seguro_mascota: 'transversal',
+  seguro_dental: 'transversal',
+  seguro_accidentes: 'transversal',
   abogados: 'transversal',
   gestorias: 'transversal',
   cuenta_bancaria: 'transversal',
@@ -34,13 +40,40 @@ export const COBERTURA_POR_SERVICIO: Record<string, Cobertura> = {
   alpinismo: 'local',
 };
 
+// 04/12/2026 (Taller): 6 seguros nuevos de KUBEO como filas reales del catálogo
+// (servicios_catalogo en Supabase — pendiente de insertar, ver CHANGELOG). Van
+// justo después de 'seguros' (salud/ASISA) para mantener los seguros juntos al
+// principio. Nunca se manda ninguno de estos 6 como valor de h4s_categoria_necesidad
+// (ese picklist no se toca — decisión de Adol 04/12): el aviso de "hablar con un
+// asesor de KUBEO" va por tag (servicio-seguro-<tipo>), igual que 'seguros' ya
+// usa el tag servicio-seguros.
 export const SERVICIOS_ORDER_UI = [
-  'seguros', 'abogados', 'gestorias', 'cuenta_bancaria',
+  'seguros', 'seguro_hogar', 'seguro_vida', 'seguro_decesos', 'seguro_mascota', 'seguro_dental', 'seguro_accidentes',
+  'abogados', 'gestorias', 'cuenta_bancaria',
   'inmobiliarias', 'telefonia_sim', 'alquiler_coches', 'traslados_aeropuerto',
   'guarda_llaves', 'mantenimiento_hogar', 'guardacoches',
   'clinica_dental', 'fisioterapia', 'optica', 'peluqueria_estetica', 'veterinario',
   'gimnasios', 'clubs_deportivos', 'campos_golf', 'senderismo', 'yoga', 'alpinismo',
 ];
+
+/** Los 6 seguros KUBEO nuevos: para saber si un slug es "seguro directo" sin
+ * tocar la tabla de cobertura (todos transversales, igual que 'seguros'). */
+export const SEGUROS_KUBEO = [
+  'seguro_hogar', 'seguro_vida', 'seguro_decesos', 'seguro_mascota', 'seguro_dental', 'seguro_accidentes',
+] as const;
+
+/** 04/12/2026 (Adol): "que también enlace desde los otros sitios" — qué
+ * servicio del catálogo de siempre lleva a cuál de los 6 seguros nuevos. Un
+ * servicio puede apuntar a varios (mantenimiento_hogar y guarda_llaves → hogar
+ * Y accidentes del hogar no se inventa, solo hogar). Se usa para la coletilla
+ * "puede estar incluido en tu seguro de X" en la ficha del servicio. */
+export const SEGURO_RELACIONADO: Record<string, (typeof SEGUROS_KUBEO)[number]> = {
+  guarda_llaves: 'seguro_hogar',
+  mantenimiento_hogar: 'seguro_hogar',
+  guardacoches: 'seguro_hogar',
+  veterinario: 'seguro_mascota',
+  clinica_dental: 'seguro_dental',
+};
 
 export function ordenarPorFamilia<T extends { slug: string }>(servicios: T[]): T[] {
   return [...servicios].sort((a, b) => {
@@ -56,6 +89,14 @@ export function ordenarPorFamilia<T extends { slug: string }>(servicios: T[]): T
 const BENEFICIOS: Record<Locale, Record<string, string[]>> = {
   es: {
     seguros: ['Pólizas obligatorias para visados', 'Cobertura completa sin copagos', 'Atención en tu idioma', 'Aprobación en 24-48 horas'],
+    // 04/12/2026: los 4 beneficios de cada seguro KUBEO, en español — sirven de
+    // fallback para los otros 4 idiomas (ver getBeneficios) hasta traducirlos.
+    seguro_hogar: ['Cubre continente y contenido', 'Asistencia 24h en casa', 'Responsabilidad civil incluida', 'Alta en 24-48 horas'],
+    seguro_vida: ['Capital para tu familia', 'Sin preguntas médicas invasivas', 'Beneficiario a tu elección', 'Alta en 24-48 horas'],
+    seguro_decesos: ['Todos los trámites resueltos', 'Sin coste añadido para tu familia', 'Válido desde el primer día', 'Traslado nacional incluido'],
+    seguro_mascota: ['Consultas y vacunación', 'Urgencias veterinarias', 'Responsabilidad civil del animal', 'Alta en 24-48 horas'],
+    seguro_dental: ['Revisión y limpieza anual', 'Precios cerrados en tratamientos', 'Red de clínicas dentales', 'Sin carencias en lo básico'],
+    seguro_accidentes: ['Cobertura 24h, dentro y fuera del trabajo', 'Indemnización por invalidez', 'Capital por fallecimiento', 'Alta en 24-48 horas'],
     abogados: ['Familia: divorcio, custodia, herencias', 'Civil: contratos, reclamaciones', 'Laboral: despido, conflictos', 'Extranjería: visados, NIE, nacionalidad'],
     gestorias: ['Empadronamiento', 'Trámites administrativos', 'Gestión de documentación', 'Experiencia con extranjeros'],
     cuenta_bancaria: ['Apertura para no residentes y residentes', 'Banca online en tu idioma', 'Tarjeta y transferencias internacionales', 'Sin domicilio fijo previo en España'],

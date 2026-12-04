@@ -2,7 +2,9 @@
 
 // 02/12/2026 (Adol): Seguros es lo único obligatorio y transversal (se vende
 // desde cualquier sitio — un agente en Murcia le vende a uno en Almería) y lo
-// único que es negocio real garantizado (ASISA, código de Claudia). Por eso
+// único que es negocio real garantizado (código personal de Claudia). Nunca
+// se nombra aquí la compañía aseguradora ni el mediador: ni mediadores, ni
+// marcas de seguros, ni publicidad de nadie (regla del Taller). Por eso
 // va siempre primero en Servicios y con 3 caminos, no un único botón:
 // hablar con un agente ahora, guardarlo para más tarde (sin dato de cliente,
 // solo interés — no hay backend aquí, ver regla 2 del Taller), o seguir
@@ -21,16 +23,23 @@ interface SegurosCTAProps {
     saved: string;
     keepLooking: string;
   };
+  // 04/12/2026 (Taller): slug del seguro (seguros | seguro_hogar | ...) para
+  // distinguir el interés guardado por tipo — mismo mecanismo, sin backend.
+  tipo?: string;
 }
 
 const DEFAULT_LABELS = {
-  talkNow: 'hablar con un agente ahora',
+  // 04/12/2026 (Adol): el seguro de salud va SIEMPRE por un canal propio,
+  // genérico — "un asesor", nunca una marca ni un mediador por su nombre —
+  // y nunca mezclado con el canal de KUBEO³, aunque detrás pueda acabar en
+  // el mismo mediador: aquí hablamos de extranjeros, no de KUBEO³.
+  talkNow: 'hablar con un asesor ahora',
   saveLater: 'guardarlo para más tarde',
   saved: 'guardado — te contactamos para seguirlo',
   keepLooking: 'seguir mirando el resto',
 };
 
-export default function SegurosCTA({ requestUrl, ciudad, labels }: SegurosCTAProps) {
+export default function SegurosCTA({ requestUrl, ciudad, labels, tipo }: SegurosCTAProps) {
   const [guardado, setGuardado] = useState(false);
   const l = labels || DEFAULT_LABELS;
 
@@ -38,7 +47,7 @@ export default function SegurosCTA({ requestUrl, ciudad, labels }: SegurosCTAPro
     try {
       const raw = localStorage.getItem('h4s_interes_seguro');
       const lista = raw ? JSON.parse(raw) : [];
-      lista.push({ ciudad: ciudad || null, ts: Date.now() });
+      lista.push({ ciudad: ciudad || null, tipo: tipo || 'seguros', ts: Date.now() });
       localStorage.setItem('h4s_interes_seguro', JSON.stringify(lista.slice(-5)));
     } catch {
       // localStorage puede fallar (modo privado, cuota) — no es crítico, seguimos sin romper la página
