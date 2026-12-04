@@ -399,10 +399,10 @@ export default async function ServicioPage({
                         href={`/${LOCALE}/${r.request}?servicio=${slug}&ciudad=${ciudadSlug}`}
                         className="flex items-center justify-between py-2 border-b border-gray-200 last:border-0 hover:pl-2 transition-all group"
                       >
-                        <span className="text-gray-700 font-medium group-hover:text-accent">
+                        <span className="text-gray-700 font-medium group-hover:text-accent-700">
                           {CIUDADES_NOMBRES[ciudadSlug]}
                         </span>
-                        <svg className="w-4 h-4 text-gray-400 group-hover:text-accent group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-4 h-4 text-gray-400 group-hover:text-accent-700 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                         </svg>
                       </Link>
@@ -474,7 +474,7 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
             <div className="flex flex-wrap gap-8 mb-12 pt-8 border-t border-gray-300">
               {landing.hero_bullets.slice(0, 3).map((bullet, idx) => (
                 <div key={idx} className="flex items-center gap-3">
-                  <svg className="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                   <span className="text-gray-700 font-medium">{bullet}</span>
@@ -518,7 +518,7 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
                   <div className="space-y-4">
                     {landing.problems.map((problem, idx) => (
                       <div key={idx} className="flex items-start gap-4 pb-4 border-b border-gray-200 last:border-0">
-<svg className="w-6 h-6 text-accent mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<svg className="w-6 h-6 text-accent-700 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
                         <p className="text-gray-700 text-lg">{problem}</p>
@@ -589,7 +589,7 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                       {landing.why_city_stats.map((stat, idx) => (
                         <div key={idx} className="text-center">
-                          <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent mb-2">
+                          <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent-700 mb-2">
                             {stat.value}
                           </div>
                           <div className="text-sm uppercase tracking-widest text-gray-500">{stat.label}</div>
@@ -646,19 +646,19 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
                 </Link>
                 <div className="space-y-2 text-xs text-gray-500">
                   <div className="flex items-center gap-2">
-                    <svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     {t.landingUI.noCommitment}
                   </div>
                   <div className="flex items-center gap-2">
-                    <svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     {t.landingUI.free100}
                   </div>
                   <div className="flex items-center gap-2">
-                    <svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     {t.landingUI.verifiedProf}
@@ -687,19 +687,19 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
           </Link>
           <div className="mt-12 flex flex-wrap justify-center gap-8 text-sm text-gray-600">
             <div className="flex items-center gap-2">
-              <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
               {t.landingUI.response24h}
             </div>
             <div className="flex items-center gap-2">
-              <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
               {t.landingUI.inYourLang}
             </div>
             <div className="flex items-center gap-2">
-              <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
               {t.landingUI.noCommitment}
