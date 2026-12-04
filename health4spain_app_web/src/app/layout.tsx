@@ -3,6 +3,7 @@ import { Roboto_Slab, Ubuntu } from "next/font/google";
 import { headers } from "next/headers";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import MetaPixel from "@/components/MetaPixel";
+import UtmCapture from "@/components/UtmCapture";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
@@ -91,6 +92,7 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <GoogleAnalytics />
         <MetaPixel />
+        <UtmCapture />
         <SpeedInsights />
         {children}
       </body>
