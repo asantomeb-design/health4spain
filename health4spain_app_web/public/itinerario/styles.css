@@ -431,7 +431,15 @@
    padding-left y el resto del grid llega solo hasta el borde. */
 #itin-root .home-hero{padding:clamp(2.5rem,6vw,4.5rem) 0 0;}
 #itin-root .home-hero-grid{display:grid;grid-template-columns:1fr;gap:1.75rem;align-items:center;}
-@media(min-width:860px){#itin-root .home-hero-grid{grid-template-columns:1.35fr 1fr;gap:clamp(2rem,4vw,4rem);}}
+/* 04/12/2026 (parche, Adol: "ese hueco en blanco no puede existir"): la
+   columna 1 pasaba por 1.35fr — una proporción del ancho total — mientras
+   .home-hero-copy va limitado a max-width:34rem. En pantallas anchas el
+   1.35fr reservaba mucho más sitio del que el texto llega a ocupar, y el
+   vídeo arrancaba donde terminaba la columna, no donde terminaba el texto:
+   hueco muerto entre los dos. minmax() ata la columna al tamaño real del
+   contenido (hasta 38rem, por encima del max-width del texto) y el vídeo
+   (1fr) entra en cuanto esa columna termina, pegado al bloque de texto. */
+@media(min-width:860px){#itin-root .home-hero-grid{grid-template-columns:minmax(26rem,38rem) 1fr;gap:clamp(2rem,4vw,4rem);}}
 #itin-root .home-hero-copy{padding-left:1.25rem;max-width:34rem;order:2;}
 @media(min-width:860px){#itin-root .home-hero-copy{padding-left:2.5rem;order:0;}}
 #itin-root .home-eyebrow{display:flex;align-items:center;gap:0.6rem;font-size:var(--fs-xs);color:var(--color-accent);font-weight:500;margin-bottom:1.1rem;text-transform:none;letter-spacing:normal;}
