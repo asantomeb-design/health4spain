@@ -161,34 +161,6 @@ export default async function ServiciosPage({ searchParams }: { searchParams: { 
         </div>
       </section>
 
-      {/* Homologación de título — 02/12/2026 (fase 5 roadmap): migrado del
-          home antiguo (ItinerarioClient, #carrera), que ya no se renderiza.
-          Va aquí porque es un trámite real de extranjería, en la misma
-          familia que abogados/gestorías — y cierra con el mismo CTA de
-          hablar con un asesor, no solo con el enlace al ministerio. */}
-      <section className="section-alt">
-        <div className="container">
-          <div className="carrera-homolog">
-            <span className="eyebrow">si vienes a estudiar o a trabajar</span>
-            <h2 style={{ marginBottom: '0.6rem' }}>cómo se homologa un título extranjero en españa</h2>
-            <ol className="carrera-steps">
-              <li><strong>legaliza o apostilla</strong> tu título en tu país de origen (Convenio de La Haya si tu país lo firmó).</li>
-              <li><strong>traducción jurada</strong> al español por traductor/a jurado reconocido por el Ministerio de Asuntos Exteriores.</li>
-              <li><strong>solicitud y tasa 790</strong> en la sede electrónica del Ministerio de Educación, Formación Profesional y Deportes.</li>
-              <li><strong>certificado de plan de estudios</strong> sellado por tu universidad de origen, con horas y contenidos por asignatura.</li>
-              <li><strong>resolución</strong>: homologación directa, equivalencia a nivel académico, o pruebas de aptitud, según el título y la rama.</li>
-            </ol>
-            <p className="carrera-nota">si tu título es de medicina y quieres ejercer en España, la vía es homologación + examen MIR, no la homologación general.</p>
-            <div className="hero-ctas" style={{ marginTop: '1.25rem' }}>
-              <a href="https://universidades.sede.gob.es/procedimientos/index/categoria/1355" target="_blank" rel="noopener noreferrer" className="btn-outline">ir a la sede electrónica del ministerio</a>
-              <Link href={`/${LOCALE}/${r.request}?servicio=abogados${ciudad ? `&ciudad=${encodeURIComponent(ciudad)}` : ''}`} className="btn">
-                que alguien me ayude con el trámite →
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CTA final — mismo bloque azul de cierre que /es */}
       <section className="section-blue text-center">
         <div className="container" style={{ maxWidth: '34rem' }}>

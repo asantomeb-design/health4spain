@@ -199,53 +199,82 @@ function CarreraFinder({ ciudad, requestUrl, t, locale }: { ciudad: string; requ
   }
 
   return (
-    <div className="fam-card abierto" style={{ marginBottom: '1.5rem' }}>
-      <div className="fam-body" style={{ display: 'block' }}>
-        <div className="fam-items" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
-          <strong style={{ display: 'block', marginBottom: '0.5rem' }}>{t.carreraFinder.pregunta}</strong>
-          <div className="fam-items">
-            {t.carreras.map((c) => (
-              <button key={c.id} type="button" className="item-chip" onClick={() => elegir(c.id)} style={{ cursor: 'pointer', fontWeight: sel === c.id ? 600 : 400 }}>
-                {c.label}
+    <>
+      <div className="fam-card abierto" style={{ marginBottom: '1.5rem' }}>
+        <div className="fam-body" style={{ display: 'block' }}>
+          <div className="fam-items" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
+            <strong style={{ display: 'block', marginBottom: '0.5rem' }}>{t.carreraFinder.pregunta}</strong>
+            <div className="fam-items">
+              {t.carreras.map((c) => (
+                <button key={c.id} type="button" className="item-chip" onClick={() => elegir(c.id)} style={{ cursor: 'pointer', fontWeight: sel === c.id ? 600 : 400 }}>
+                  {c.label}
+                </button>
+              ))}
+              <button type="button" className="item-chip" onClick={() => { setOtra(true); setSel(null); }} style={{ cursor: 'pointer' }}>
+                {t.carreraFinder.otraOpcion}
               </button>
-            ))}
-            <button type="button" className="item-chip" onClick={() => { setOtra(true); setSel(null); }} style={{ cursor: 'pointer' }}>
-              {t.carreraFinder.otraOpcion}
-            </button>
+            </div>
+
+            {carrera && (
+              <p style={{ margin: '0.75rem 0 0' }}>
+                {carrera.ciudades.length === 1
+                  ? tpl(t.carreraFinder.unaCiudad, { ciudad: carrera.ciudades[0] })
+                  : tpl(t.carreraFinder.variasCiudades, { ciudades: carrera.ciudades.join(' y ') })}{' '}
+                {carrera.ciudades.includes(ciudad) ? (
+                  <span>{tpl(t.carreraFinder.vasBien, { ciudad })}</span>
+                ) : (
+                  carrera.ciudades.map((c, i) => (
+                    <span key={c}>
+                      {i > 0 ? ' · ' : ''}
+                      <Link href={`/${locale}/ruta?ciudad=${encodeURIComponent(c)}&perfil=estudiante`}>{tpl(t.zonaFinder.verRutaEn, { ciudad: c })}</Link>
+                    </span>
+                  ))
+                )}
+              </p>
+            )}
+
+            {otra && (
+              <p style={{ margin: '0.75rem 0 0' }}>
+                {t.carreraFinder.otraTexto}{' '}
+                {/* 03/12/2026 (Adol): esta ciudad ya se conoce aquí (prop `ciudad`,
+                    la misma que usan las líneas de arriba) — si no viaja en el
+                    enlace, /es/solicitar la vuelve a preguntar desde cero. Mismo
+                    patrón qCiudad que EntradaDual/CasoOtro (regla 4 del Taller:
+                    "lo que se puede calcular no se pide"). */}
+                <Link href={`${requestUrl}?desde=ruta${ciudad ? `&ciudad=${encodeURIComponent(ciudad)}` : ''}&motivo=carrera`}>{t.carreraFinder.hablarAsesor}</Link>
+              </p>
+            )}
           </div>
-
-          {carrera && (
-            <p style={{ margin: '0.75rem 0 0' }}>
-              {carrera.ciudades.length === 1
-                ? tpl(t.carreraFinder.unaCiudad, { ciudad: carrera.ciudades[0] })
-                : tpl(t.carreraFinder.variasCiudades, { ciudades: carrera.ciudades.join(' y ') })}{' '}
-              {carrera.ciudades.includes(ciudad) ? (
-                <span>{tpl(t.carreraFinder.vasBien, { ciudad })}</span>
-              ) : (
-                carrera.ciudades.map((c, i) => (
-                  <span key={c}>
-                    {i > 0 ? ' · ' : ''}
-                    <Link href={`/${locale}/ruta?ciudad=${encodeURIComponent(c)}&perfil=estudiante`}>{tpl(t.zonaFinder.verRutaEn, { ciudad: c })}</Link>
-                  </span>
-                ))
-              )}
-            </p>
-          )}
-
-          {otra && (
-            <p style={{ margin: '0.75rem 0 0' }}>
-              {t.carreraFinder.otraTexto}{' '}
-              {/* 03/12/2026 (Adol): esta ciudad ya se conoce aquí (prop `ciudad`,
-                  la misma que usan las líneas de arriba) — si no viaja en el
-                  enlace, /es/solicitar la vuelve a preguntar desde cero. Mismo
-                  patrón qCiudad que EntradaDual/CasoOtro (regla 4 del Taller:
-                  "lo que se puede calcular no se pide"). */}
-              <Link href={`${requestUrl}?desde=ruta${ciudad ? `&ciudad=${encodeURIComponent(ciudad)}` : ''}&motivo=carrera`}>{t.carreraFinder.hablarAsesor}</Link>
-            </p>
-          )}
         </div>
       </div>
-    </div>
+
+      {/* 04/12/2026 (Adol): reubicado desde /es/servicios — ese catálogo es solo
+          el kit de servicios, no el sitio para la guía de homologación. Este es
+          el momento real "vengo a estudiar" (eje === 'estudios'), así que vive
+          aquí, justo debajo del buscador de carrera. Mismo contenido textual que
+          ya tenía health4spain.com (sin inventar nada nuevo); solo ES por ahora
+          — el resto de /ruta ya está traducido a 5 idiomas pero este bloque no,
+          así que se oculta en los otros 4 en vez de enseñar español suelto. */}
+      {locale === 'es' && (
+        <div className="carrera-homolog">
+          <h3 style={{ marginBottom: '0.6rem' }}>cómo se homologa un título extranjero en españa</h3>
+          <ol className="carrera-steps">
+            <li><strong>legaliza o apostilla</strong> tu título en tu país de origen (Convenio de La Haya si lo firmó).</li>
+            <li><strong>traducción jurada</strong> al español por traductor/a jurado reconocido por Asuntos Exteriores.</li>
+            <li><strong>solicitud y tasa 790</strong> en la sede electrónica del Ministerio de Educación, Formación Profesional y Deportes.</li>
+            <li><strong>certificado de plan de estudios</strong> sellado por tu universidad de origen, con horas y contenidos por asignatura.</li>
+            <li><strong>resolución</strong>: homologación directa, equivalencia a nivel académico, o pruebas de aptitud, según el título y la rama.</li>
+          </ol>
+          <p className="carrera-nota">si tu título es de medicina y quieres ejercer en España, la vía es homologación + examen MIR, no la homologación general.</p>
+          <div className="hero-ctas" style={{ marginTop: '1.25rem' }}>
+            <a href="https://universidades.sede.gob.es/procedimientos/index/categoria/1355" target="_blank" rel="noopener noreferrer" className="btn-outline">ir a la sede electrónica del ministerio</a>
+            <Link href={`${requestUrl}?desde=ruta${ciudad ? `&ciudad=${encodeURIComponent(ciudad)}` : ''}&motivo=homologacion`} className="btn">
+              que alguien me ayude con el trámite →
+            </Link>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
