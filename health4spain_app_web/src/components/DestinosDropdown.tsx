@@ -94,7 +94,7 @@ export default function DestinosDropdown({
                       <span className="block font-semibold text-sm sm:text-base text-gray-900 group-hover/card:text-black mb-1">
                         {ciudad.nombre}
                       </span>
-                      <span className="block text-xs font-semibold text-accent mt-2 group-hover/card:text-accent transition-colors">
+                      <span className="block text-xs font-semibold text-accent-700 mt-2 group-hover/card:text-accent-700 transition-colors">
                         {requestLabel} →
                       </span>
                     </Link>
