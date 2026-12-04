@@ -12,8 +12,10 @@ import CookieConsentLink from './CookieConsentLink';
 // 03/12/2026 (Taller): el enlace de WhatsApp del footer iba pelado (sin texto
 // ni origen) — no se podía distinguir en GHL un contacto que viene del pie de
 // página de cualquier otro. Mensaje corto con el origen, en el idioma de la
-// página; no sustituye al widget WhatsAppButton (ese ya manda mensajes reales
-// elegidos por el usuario).
+// página. Es el único punto de entrada de WhatsApp del sitio (04/12: se quitó
+// el widget flotante WhatsAppButton, que era código muerto — nunca se montó
+// en ningún layout, y revivirlo sin el mismo origen por página habría vuelto
+// a abrir el hueco de atribución que este enlace ya resuelve).
 const WHATSAPP_FOOTER_TEXT: Record<Locale, string> = {
   es: 'Hola, vengo desde la web de Health4Spain (pie de página)',
   en: 'Hi, I\'m coming from the Health4Spain website (footer)',
