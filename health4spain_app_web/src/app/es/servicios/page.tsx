@@ -7,7 +7,8 @@ import SegurosCTA from '@/components/SegurosCTA';
 import { getDictionary } from '@/lib/dictionaries';
 import { ROUTES, type Locale } from '@/lib/routes';
 import { buildAlternates } from '@/lib/seo';
-import { getBeneficios, COBERTURA_POR_SERVICIO, ordenarPorFamilia, avisoLocal } from '@/lib/servicios-kit-ui';
+import { getBeneficios, ordenarPorFamilia, SEGUROS_KUBEO } from '@/lib/servicios-kit-ui';
+import ArmaTuKit from '@/components/ArmaTuKit';
 
 const LOCALE: Locale = 'es';
 const t = getDictionary(LOCALE);
@@ -28,6 +29,20 @@ export default async function ServiciosPage({ searchParams }: { searchParams: { 
   const ciudades = await getCiudades();
   const ciudad = searchParams?.ciudad || '';
   const qCiudad = ciudad ? `?ciudad=${encodeURIComponent(ciudad)}` : '';
+  // 04/12/2026 (Taller, Fase 3): el seguro de salud y el de KUBEO³ siguen
+  // siendo DOS tarjetas "seguro-destacado" aparte del kit (como en la
+  // maqueta validada) — cada seguro KUBEO³ concreto (hogar/vida/decesos/
+  // mascota/accidentes/dental) vive DENTRO de su familia en ArmaTuKit, con
+  // su propia coletilla "puede estar incluido en tu seguro de X", y esta
+  // tarjeta combinada es el único CTA directo a KUBEO³. Ninguna de las dos
+  // nombra compañía aseguradora ni mediador concreto (regla del Taller: ni
+  // mediadores, ni marcas de seguros, ni publicidad de nadie — solo
+  // nuestras propias marcas, H4S y KUBEO³).
+  const servicioSalud = servicios.find((s) => s.slug === 'seguros');
+  const serviciosKubeo = servicios.filter((s) => (SEGUROS_KUBEO as readonly string[]).includes(s.slug));
+  const nombresKubeo = serviciosKubeo.map((s) => (s.nombre_plural || s.nombre).toLowerCase().replace(/^seguros? de /, ''));
+  const requestHrefSalud = `/${LOCALE}/${r.request}?servicio=seguros${ciudad ? `&ciudad=${encodeURIComponent(ciudad)}` : ''}`;
+  const requestHrefKubeo = `/${LOCALE}/${r.request}?servicio=${serviciosKubeo.map((s) => s.slug).join(',')}${ciudad ? `&ciudad=${encodeURIComponent(ciudad)}` : ''}`;
 
   return (
     <div id="itin-root">
@@ -72,71 +87,77 @@ export default async function ServiciosPage({ searchParams }: { searchParams: { 
         </div>
       </section>
 
-      {/* Lista de servicios — Seguros siempre primero (transversal, obligatorio,
-          negocio real) con su propio CTA de 3 caminos. Abogados/Gestorías son
-          transversales también: se muestran con la misma confianza en cualquier
-          ciudad. Inmobiliarias es la única que depende de colaborador local. */}
+      {/* Dos tarjetas "seguro-destacado", aparte del kit — igual que en la
+          maqueta validada: una para ASISA (salud) y una combinada para
+          KUBEO (hogar, vida, decesos, mascotas, accidentes y dental). Cada
+          seguro KUBEO concreto aparece también DENTRO de su familia más
+          abajo, con su propia coletilla — no como tarjeta suelta. */}
       <section className="section-alt">
         <div className="container">
           <Breadcrumbs items={[
             { label: t.common.breadcrumbHome, href: `/${LOCALE}` },
             { label: t.servicesPage.title }
           ]} />
-          <div className="fam-grid" style={{ marginTop: '1.5rem' }}>
-            {servicios.map((servicio, index) => {
-              const beneficios = getBeneficios(LOCALE, servicio.slug);
-              const cobertura = COBERTURA_POR_SERVICIO[servicio.slug] || 'transversal';
-              const esSeguros = servicio.slug === 'seguros';
-              const esLocal = cobertura === 'local';
-              const numero = String(index + 1).padStart(2, '0');
-              const requestHref = `/${LOCALE}/${r.request}?servicio=${servicio.slug}${ciudad ? `&ciudad=${encodeURIComponent(ciudad)}` : ''}`;
-
-              return (
-                <div className="fam-card abierto" key={servicio.slug} id={index === 1 ? 'resto-del-kit' : undefined}>
-                  {esSeguros ? (
-                    <div className="fam-head" style={{ cursor: 'default' }}>
-                      <span className="fam-ico" aria-hidden="true">
-                        <img src={`/images/servicios/${servicio.slug}.png`} alt="" />
-                      </span>
-                      <span className="fam-num">{numero}</span>
-                      <span>
-                        <span className="fam-tt">{servicio.nombre_plural || servicio.nombre}</span>
-                        <span className="fam-sub">{servicio.descripcion_corta}</span>
-                      </span>
-                    </div>
-                  ) : (
-                    <Link href={requestHref} className="fam-head" style={{ textDecoration: 'none' }}>
-                      <span className="fam-ico" aria-hidden="true">
-                        <img src={`/images/servicios/${servicio.slug}.png`} alt="" />
-                      </span>
-                      <span className="fam-num">{numero}</span>
-                      <span>
-                        <span className="fam-tt">{servicio.nombre_plural || servicio.nombre}</span>
-                        <span className="fam-sub">{servicio.descripcion_corta}</span>
-                      </span>
-                    </Link>
-                  )}
-                  <div className="fam-body" style={{ display: 'block' }}>
-                    {esLocal ? (
-                      <p className="fam-sub" style={{ marginTop: '0.5rem' }}>
-                        {avisoLocal(LOCALE, ciudad)}
-                      </p>
-                    ) : beneficios.length > 0 ? (
-                      <div className="fam-items">
-                        {beneficios.map((beneficio, idx) => (
-                          <span className="item-chip" key={idx} style={{ cursor: 'default' }}>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l4 4L19 7" /></svg>
-                            {beneficio}
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
-                    {esSeguros && <SegurosCTA requestUrl={requestHref} ciudad={ciudad} />}
-                  </div>
+          <div className="fam-grid" style={{ marginTop: '1.5rem', marginBottom: '1.5rem' }}>
+            {servicioSalud && (
+              <div className="fam-card abierto">
+                <div className="fam-head" style={{ cursor: 'default' }}>
+                  <span className="fam-ico" aria-hidden="true"><img src={`/images/servicios/${servicioSalud.slug}.png`} alt="" /></span>
+                  <span className="fam-num">01</span>
+                  <span>
+                    <span className="fam-tt">{servicioSalud.nombre_plural || servicioSalud.nombre}</span>
+                    <span className="fam-sub">{servicioSalud.descripcion_corta}</span>
+                  </span>
                 </div>
-              );
-            })}
+                <div className="fam-body" style={{ display: 'block' }}>
+                  {getBeneficios(LOCALE, servicioSalud.slug).length > 0 && (
+                    <div className="fam-items">
+                      {getBeneficios(LOCALE, servicioSalud.slug).map((beneficio, idx) => (
+                        <span className="item-chip" key={idx} style={{ cursor: 'default' }}>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l4 4L19 7" /></svg>
+                          {beneficio}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <SegurosCTA requestUrl={requestHrefSalud} ciudad={ciudad} tipo="seguros" />
+                </div>
+              </div>
+            )}
+            {serviciosKubeo.length > 0 && (
+              <div className="fam-card abierto" id="seguro-kubeo-destacado">
+                <div className="fam-head" style={{ cursor: 'default' }}>
+                  <span className="fam-ico" aria-hidden="true"><span style={{ fontSize: '1.5rem', lineHeight: 1 }}>🛡️</span></span>
+                  <span className="fam-num">02</span>
+                  <span>
+                    <span className="fam-tt">Seguro con KUBEO³</span>
+                    <span className="fam-sub">{nombresKubeo.join(', ')} — los seis, accionables desde aquí</span>
+                  </span>
+                </div>
+                <div className="fam-body" style={{ display: 'block' }}>
+                  <SegurosCTA
+                    requestUrl={requestHrefKubeo}
+                    ciudad={ciudad}
+                    tipo="kubeo"
+                    labels={{
+                      talkNow: 'hablar con KUBEO³ ahora',
+                      saveLater: 'guardarlo para más tarde',
+                      saved: 'guardado — te contactamos para seguirlo',
+                      keepLooking: 'seguir mirando el resto',
+                    }}
+                  />
+                </div>
+              </div>
+            )}
           </div>
+
+          {/* Arma tu kit — familias y sub-servicios, traspaso 1:1 de la
+              maqueta validada (src/lib/kit-familias.ts). */}
+          <h2 style={{ marginBottom: '0.3rem' }}>arma tu kit de servicios</h2>
+          <p className="fam-sub" style={{ marginBottom: '1.25rem' }}>
+            marca lo que necesitas por familia — lo guardamos en tu carpeta y lo envías todo junto cuando quieras.
+          </p>
+          <ArmaTuKit ciudad={ciudad} hrefSalud={requestHrefSalud} hrefKubeo={requestHrefKubeo} />
         </div>
       </section>
 

@@ -350,6 +350,13 @@ export default function ContactFormClient({ ciudades, servicios, locale = 'es' }
   useEffect(() => {
     let servicio = searchParams.get('servicio') || '';
     let ciudad = searchParams.get('ciudad') || '';
+    // 04/12/2026 (Taller, Fase 3 — "arma tu kit" de /es/servicios): el kit
+    // manda varios slugs a la vez en "categorias" (CSV), no uno solo en
+    // "servicio". El formulario ya soporta multiservicio (formData.servicios
+    // es un array — "la web envía un POST del webhook por cada servicio",
+    // ver .env.example) así que solo hace falta precargar el array entero.
+    const categorias = searchParams.get('categorias') || '';
+    const serviciosDelKit = categorias ? categorias.split(',').map((s) => s.trim()).filter(Boolean) : [];
     // 02/12/2026 (Adol): "mi caso es otro" en /es/ruta manda el texto libre
     // (escrito o dictado) aquí, precargado en el campo mensaje ya existente.
     const mensaje = searchParams.get('mensaje') || '';
@@ -383,7 +390,7 @@ export default function ContactFormClient({ ciudades, servicios, locale = 'es' }
 
     setFormData((prev) => ({
       ...prev,
-      servicios: servicio ? [servicio] : prev.servicios,
+      servicios: serviciosDelKit.length > 0 ? serviciosDelKit : servicio ? [servicio] : prev.servicios,
       ciudad_interes: ciudad || prev.ciudad_interes,
       mensaje: mensaje || prev.mensaje,
       utm_source,
@@ -393,12 +400,12 @@ export default function ContactFormClient({ ciudades, servicios, locale = 'es' }
     }));
 
     // Determinar el tipo de flujo
-    if (servicio && ciudad) {
+    if ((servicio || serviciosDelKit.length > 0) && ciudad) {
       // Ambos preseleccionados: saltar a paso 3 (datos personales)
       setCurrentStep(3);
       setFlowType('default');
-    } else if (servicio) {
-      // Viene desde página de servicio: primero elegir ciudad
+    } else if (servicio || serviciosDelKit.length > 0) {
+      // Viene desde página de servicio (o del kit): primero elegir ciudad
       setFlowType('from-service');
       setCurrentStep(1);
     } else if (ciudad) {
