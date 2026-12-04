@@ -418,3 +418,48 @@
 #itin-root .footer-links{display:flex;gap:1.25rem;flex-wrap:wrap;}
 #itin-root .footer-links a{color:var(--color-gray-text);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;}
 #itin-root .footer-links a:hover{color:var(--color-blue);}
+
+/* 04/12/2026 (Adol, rediseño de Inicio ES): "esto es una mierda, cámbialo
+   todo... deslumbrante, disruptivo, diseño a nivel mundial". Solo /es por
+   ahora (comentario abajo); en/fr/de/pt siguen con .hero-pair/.stat-strip/
+   .trust-strip--cards de arriba, que no se tocan. Titular en mayúsculas
+   Ubuntu Condensed (regla real de marca, Taller §6, que la home no seguía) y
+   una sola palabra en cian (misma regla: un acento por pieza). El vídeo
+   sangra hasta el borde derecho del viewport porque .home-hero-grid no
+   tiene padding propio — nunca con un margen negativo calculado a mano
+   (frágil en anchos intermedios): .home-hero-copy pone su propio
+   padding-left y el resto del grid llega solo hasta el borde. */
+#itin-root .home-hero{padding:clamp(2.5rem,6vw,4.5rem) 0 0;}
+#itin-root .home-hero-grid{display:grid;grid-template-columns:1fr;gap:1.75rem;align-items:center;}
+@media(min-width:860px){#itin-root .home-hero-grid{grid-template-columns:1.35fr 1fr;gap:clamp(2rem,4vw,4rem);}}
+#itin-root .home-hero-copy{padding-left:1.25rem;max-width:34rem;order:2;}
+@media(min-width:860px){#itin-root .home-hero-copy{padding-left:2.5rem;order:0;}}
+#itin-root .home-eyebrow{display:flex;align-items:center;gap:0.6rem;font-size:var(--fs-xs);color:var(--color-accent);font-weight:500;margin-bottom:1.1rem;text-transform:none;letter-spacing:normal;}
+#itin-root .home-eyebrow::before{content:'';width:1.6rem;height:2px;background:var(--color-accent);display:inline-block;}
+#itin-root .home-hero-copy h1{text-transform:uppercase;font-size:clamp(2.6rem,5.4vw,4.1rem);line-height:0.98;}
+#itin-root .home-hero-copy .lead{max-width:30rem;margin:1.6rem 0 0;font-size:1.1rem;color:var(--color-black);opacity:0.82;}
+#itin-root .home-hero-cta{margin-top:2rem;}
+
+#itin-root .home-waylist{margin-top:2.75rem;display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--color-gray-border);}
+#itin-root .home-waylist a,#itin-root .home-waylist .way-item{display:flex;align-items:center;gap:0.55rem;padding:0.85rem 1.1rem 0.85rem 0;font-size:0.86rem;color:var(--color-black);text-decoration:none;border-right:1px solid var(--color-gray-border);min-height:44px;}
+#itin-root .home-waylist a:last-child,#itin-root .home-waylist .way-item:last-child{border-right:none;}
+#itin-root .home-waylist svg{width:1.05rem;height:1.05rem;flex-shrink:0;color:var(--color-blue);opacity:0.75;}
+#itin-root .home-waylist a{font-weight:500;}
+#itin-root .home-waylist a:hover svg{color:var(--color-accent);opacity:1;}
+@media(max-width:700px){#itin-root .home-waylist{flex-direction:column;}#itin-root .home-waylist a,#itin-root .home-waylist .way-item{border-right:none;border-bottom:1px solid var(--color-gray-border);}#itin-root .home-waylist a:last-child,#itin-root .home-waylist .way-item:last-child{border-bottom:none;}}
+
+#itin-root .home-video-wrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--color-blue);order:1;border-radius:2px;}
+@media(min-width:860px){#itin-root .home-video-wrap{order:0;}}
+#itin-root .home-video-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+#itin-root .home-video-tab{position:absolute;left:0;bottom:0;background:var(--color-white);padding:0.5rem 0.9rem;font-size:0.78rem;font-weight:500;color:var(--color-blue);display:flex;align-items:center;gap:0.4rem;}
+#itin-root .home-video-tab .dot{width:0.4rem;height:0.4rem;border-radius:50%;background:var(--color-accent);display:inline-block;}
+
+#itin-root .home-stats{margin-top:clamp(3.5rem,7vw,6rem);padding:clamp(2.5rem,5vw,3.5rem) 0;position:relative;}
+#itin-root .home-stats::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--color-accent) 0 8%,var(--color-gray-border) 8% 100%);}
+#itin-root .home-stat-row{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--color-gray-border);}
+#itin-root .home-stat-row:last-child{border-bottom:none;}
+#itin-root .home-stat-label{max-width:24rem;}
+#itin-root .home-stat-label .tt{font-size:1.02rem;font-weight:500;color:var(--color-black);}
+#itin-root .home-stat-label .src{display:block;margin-top:0.3rem;font-size:0.78rem;color:var(--color-gray-muted);}
+#itin-root .home-stat-num{font-variant-numeric:tabular-nums;font-size:clamp(2.4rem,5.5vw,3.6rem);font-weight:700;color:var(--color-blue);white-space:nowrap;letter-spacing:-0.01em;}
+@media(max-width:640px){#itin-root .home-stat-row{flex-direction:column;align-items:flex-start;gap:0.4rem;}}
