@@ -53,9 +53,9 @@ export default async function SobreNosotrosPage() {
           <h1 className="mb-4" style={{ lineHeight: '0.95' }}>{t.about.title}</h1>
           <p className="text-lg md:text-xl text-gray-600 mb-6 max-w-2xl">{t.about.subtitle}</p>
           <div className="flex gap-6 md:gap-8 mb-6 pt-4 border-t border-gray-300">
-            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">150+</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.professionals}</div></div>
-            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">{ciudades.length}</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.cityCount}</div></div>
-            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">0€</div><div className="text-xs uppercase tracking-widest text-gray-500">coste por el contacto</div></div>
+            <div><div className="text-3xl md:text-4xl font-bold text-accent-700 mb-1">150+</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.professionals}</div></div>
+            <div><div className="text-3xl md:text-4xl font-bold text-accent-700 mb-1">{ciudades.length}</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.cityCount}</div></div>
+            <div><div className="text-3xl md:text-4xl font-bold text-accent-700 mb-1">0€</div><div className="text-xs uppercase tracking-widest text-gray-500">coste por el contacto</div></div>
           </div>
           <Link href={`/${LOCALE}/${r.request}`} className="btn-minimal-lg">{t.home.requestInfo}</Link>
         </div>
@@ -95,7 +95,7 @@ export default async function SobreNosotrosPage() {
               <ul className="space-y-4">
                 {t.about.forYouItems.map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <svg className="w-6 h-6 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                    <svg className="w-6 h-6 text-accent-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                     <span className="text-gray-700">{item}</span>
                   </li>
                 ))}
@@ -106,7 +106,7 @@ export default async function SobreNosotrosPage() {
               <ul className="space-y-4">
                 {t.about.forProfessionalItems.map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <svg className="w-6 h-6 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                    <svg className="w-6 h-6 text-accent-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                     <span className="text-gray-700">{item}</span>
                   </li>
                 ))}
@@ -131,7 +131,7 @@ export default async function SobreNosotrosPage() {
               { value: '0€', label: t.home.costForYou },
             ].map((item, i) => (
               <div key={i} className="text-center">
-                <div className="text-5xl md:text-6xl font-bold text-accent mb-2">{item.value}</div>
+                <div className="text-5xl md:text-6xl font-bold text-accent-700 mb-2">{item.value}</div>
                 <div className="text-sm uppercase tracking-widest text-gray-500">{item.label}</div>
               </div>
             ))}

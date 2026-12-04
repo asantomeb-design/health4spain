@@ -30,9 +30,9 @@ export default async function AboutPage() {
           <h1 className="mb-4" style={{ lineHeight: '0.95' }}>{t.about.title}</h1>
           <p className="text-lg md:text-xl text-gray-600 mb-6 max-w-2xl">{t.about.subtitle}</p>
           <div className="flex gap-6 md:gap-8 mb-6 pt-4 border-t border-gray-300">
-            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">150+</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.professionals}</div></div>
-            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">{ciudades.length}</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cities}</div></div>
-            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">0€</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cost}</div></div>
+            <div><div className="text-3xl md:text-4xl font-bold text-accent-700 mb-1">150+</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.professionals}</div></div>
+            <div><div className="text-3xl md:text-4xl font-bold text-accent-700 mb-1">{ciudades.length}</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cities}</div></div>
+            <div><div className="text-3xl md:text-4xl font-bold text-accent-700 mb-1">0€</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cost}</div></div>
           </div>
           <Link href="/fr/demande" className="btn-minimal-lg">{t.home.requestInfo}</Link>
         </div>
@@ -53,8 +53,8 @@ export default async function AboutPage() {
         <div className="container-narrow text-center mb-16"><h2 className="mb-6">{t.about.howWeWork}</h2><p className="text-xl md:text-2xl text-gray-600 max-w-2xl mx-auto">{t.about.howWeWorkSubtitle}</p></div>
         <div className="container-narrow">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="profile-card"><h3 className="text-2xl font-bold mb-6">{t.about.forYou}</h3><ul className="space-y-4">{t.about.forYouItems.map((item: string, i: number) => (<li key={i} className="flex items-start gap-3"><svg className="w-6 h-6 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg><span className="text-gray-700">{item}</span></li>))}</ul></div>
-            <div className="profile-card"><h3 className="text-2xl font-bold mb-6">{t.about.forProfessionals}</h3><ul className="space-y-4">{t.about.forProfessionalItems.map((item: string, i: number) => (<li key={i} className="flex items-start gap-3"><svg className="w-6 h-6 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg><span className="text-gray-700">{item}</span></li>))}</ul></div>
+            <div className="profile-card"><h3 className="text-2xl font-bold mb-6">{t.about.forYou}</h3><ul className="space-y-4">{t.about.forYouItems.map((item: string, i: number) => (<li key={i} className="flex items-start gap-3"><svg className="w-6 h-6 text-accent-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg><span className="text-gray-700">{item}</span></li>))}</ul></div>
+            <div className="profile-card"><h3 className="text-2xl font-bold mb-6">{t.about.forProfessionals}</h3><ul className="space-y-4">{t.about.forProfessionalItems.map((item: string, i: number) => (<li key={i} className="flex items-start gap-3"><svg className="w-6 h-6 text-accent-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg><span className="text-gray-700">{item}</span></li>))}</ul></div>
           </div>
         </div>
       </section>
@@ -64,7 +64,7 @@ export default async function AboutPage() {
         <div className="container-narrow">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[{ value: '150+', label: t.home.verifiedProfessionals }, { value: String(ciudades.length), label: t.home.spanishCities }, { value: '5+', label: t.home.availableLanguages }, { value: '0€', label: t.home.costForYou }].map((item, i) => (
-              <div key={i} className="text-center"><div className="text-5xl md:text-6xl font-bold text-accent mb-2">{item.value}</div><div className="text-sm uppercase tracking-widest text-gray-500">{item.label}</div></div>
+              <div key={i} className="text-center"><div className="text-5xl md:text-6xl font-bold text-accent-700 mb-2">{item.value}</div><div className="text-sm uppercase tracking-widest text-gray-500">{item.label}</div></div>
             ))}
           </div>
         </div>

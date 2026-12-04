@@ -198,7 +198,7 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
             <div className="flex flex-wrap gap-8 mb-12 pt-8 border-t border-gray-300">
               {landing.hero_bullets.slice(0, 3).map((bullet, idx) => (
                 <div key={idx} className="flex items-center gap-3">
-                  <svg className="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                   <span className="text-gray-700 font-medium">{bullet}</span>
@@ -240,7 +240,7 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
                   <div className="space-y-4">
                     {landing.problems.map((problem, idx) => (
                       <div key={idx} className="flex items-start gap-4 pb-4 border-b border-gray-200 last:border-0">
-<svg className="w-6 h-6 text-accent mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<svg className="w-6 h-6 text-accent-700 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
                         <p className="text-gray-700 text-lg">{problem}</p>
@@ -311,7 +311,7 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                       {landing.why_city_stats.map((stat, idx) => (
                         <div key={idx} className="text-center">
-                          <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent mb-2">{stat.value}</div>
+                          <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent-700 mb-2">{stat.value}</div>
                           <div className="text-sm uppercase tracking-widest text-gray-500">{stat.label}</div>
                         </div>
                       ))}
@@ -363,19 +363,19 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
                 </Link>
                 <div className="mt-6 pt-6 border-t border-gray-200 space-y-2 text-sm text-gray-500">
                   <div className="flex items-center gap-2">
-                    <svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     {t.landingUI.noCommitment}
                   </div>
                   <div className="flex items-center gap-2">
-                    <svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     {t.landingUI.free100}
                   </div>
                   <div className="flex items-center gap-2">
-                    <svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     {t.landingUI.verifiedProf}
@@ -403,19 +403,19 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
           </Link>
           <div className="mt-12 flex flex-wrap justify-center gap-8 text-sm text-gray-600">
             <div className="flex items-center gap-2">
-              <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
               {t.landingUI.response24h}
             </div>
             <div className="flex items-center gap-2">
-              <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
               {t.landingUI.inYourLang}
             </div>
             <div className="flex items-center gap-2">
-              <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
               {t.landingUI.noCommitment}
@@ -524,14 +524,14 @@ async function CityView({
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-12 border-t border-gray-300">
             <div>
-              <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent mb-2">
+              <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent-700 mb-2">
                 {Math.round(ciudadData.poblacion / 1000)}K
               </div>
               <div className="text-sm uppercase tracking-widest text-gray-500">{t.landingUI.inhabitants}</div>
             </div>
             {contenidoDB.temperatura_media && (
               <div>
-                <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent mb-2">
+                <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent-700 mb-2">
                   {contenidoDB.temperatura_media}
                 </div>
                 <div className="text-sm uppercase tracking-widest text-gray-500">{t.landingUI.temperature}</div>
@@ -539,7 +539,7 @@ async function CityView({
             )}
             {ciudadData.porcentaje_extranjeros && (
               <div>
-                <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent mb-2">
+                <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent-700 mb-2">
                   {ciudadData.porcentaje_extranjeros}%
                 </div>
                 <div className="text-sm uppercase tracking-widest text-gray-500">{t.landingUI.foreignPopulation}</div>
@@ -547,7 +547,7 @@ async function CityView({
             )}
             {contenidoDB.dias_sol && (
               <div>
-                <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent mb-2">
+                <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent-700 mb-2">
                   {contenidoDB.dias_sol}
                 </div>
                 <div className="text-sm uppercase tracking-widest text-gray-500">{t.landingUI.sunDays}</div>
@@ -579,7 +579,7 @@ async function CityView({
                   <ul className="service-list-minimal">
                     {contenidoDB.ventajas.map((ventaja: string, idx: number) => (
                       <li key={idx} className="py-6 border-b border-gray-300 flex items-start gap-4">
-                        <svg className="w-6 h-6 text-accent mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-6 h-6 text-accent-700 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
                         <span className="text-gray-700 text-lg font-medium">{ventaja}</span>
@@ -616,7 +616,7 @@ async function CityView({
                   {contenidoDB.coste_vida_alquiler && (
                     <div className="border-t-3 border-gray-300 pt-6">
                       <h3 className="text-xl font-bold mb-3 flex items-center gap-3">
-                        <svg className="w-8 h-8 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+                        <svg className="w-8 h-8 text-accent-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
                         {t.landingUI.housingRent}
                       </h3>
                       <p className="text-gray-600 leading-relaxed whitespace-pre-line">{contenidoDB.coste_vida_alquiler}</p>
@@ -678,15 +678,15 @@ async function CityView({
                 </p>
                 <div className="space-y-3 mb-8">
                   <div className="flex items-center gap-3">
-                    <svg className="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                    <svg className="w-5 h-5 text-accent-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                     <span className="text-gray-700">{t.landingUI.insuranceBlockBullet1}</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <svg className="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                    <svg className="w-5 h-5 text-accent-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                     <span className="text-gray-700">{t.landingUI.insuranceBlockBullet2}</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <svg className="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                    <svg className="w-5 h-5 text-accent-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                     <span className="text-gray-700">{t.landingUI.insuranceBlockBullet3}</span>
                   </div>
                 </div>
@@ -705,7 +705,7 @@ async function CityView({
                   <div className="space-y-6">
                     {contenidoDB.primeros_30_dias.map((semana: any, idx: number) => (
                       <div key={idx} className="border-l-4 border-accent pl-6 py-4">
-                        <div className="text-sm font-bold text-accent uppercase tracking-wider mb-1">{semana.dias}</div>
+                        <div className="text-sm font-bold text-accent-700 uppercase tracking-wider mb-1">{semana.dias}</div>
                         <h3 className="text-xl font-bold mb-2">{semana.titulo}</h3>
                         <p className="text-gray-600 leading-relaxed">{semana.descripcion}</p>
                       </div>
@@ -743,7 +743,7 @@ async function CityView({
                         <div key={idx} className="border-t border-gray-300 pt-4">
                           <h3 className="font-bold text-lg">{c.pais}</h3>
                           <p className="text-gray-600 text-sm">{c.direccion}</p>
-                          {c.web && <a href={c.web.startsWith('http') ? c.web : `https://${c.web}`} target="_blank" rel="noopener noreferrer" className="text-accent text-sm hover:underline">{c.web}</a>}
+                          {c.web && <a href={c.web.startsWith('http') ? c.web : `https://${c.web}`} target="_blank" rel="noopener noreferrer" className="text-accent-700 text-sm hover:underline">{c.web}</a>}
                         </div>
                       ))}
                     </div>
@@ -753,7 +753,7 @@ async function CityView({
                       <h4 className="font-bold mb-3">{t.landingUI.consulatesDocTitle}</h4>
                       <ul className="space-y-2">
                         {contenidoDB.consulados_embajadas.documentos_basicos.map((doc: string, idx: number) => (
-                          <li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent mt-1">•</span> {doc}</li>
+                          <li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent-700 mt-1">•</span> {doc}</li>
                         ))}
                       </ul>
                     </div>
@@ -770,7 +770,7 @@ async function CityView({
                       <div className="grid sm:grid-cols-2 gap-3">
                         {contenidoDB.trabajo_emprendimiento.sectores_principales.map((s: string, idx: number) => (
                           <div key={idx} className="flex items-center gap-2 p-3 bg-gray-50 rounded">
-                            <svg className="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                            <svg className="w-5 h-5 text-accent-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                             <span className="text-gray-700">{s}</span>
                           </div>
                         ))}
@@ -782,7 +782,7 @@ async function CityView({
                       <h3 className="text-xl font-bold mb-4">{t.landingUI.workWhereToFind}</h3>
                       <ul className="space-y-2">
                         {contenidoDB.trabajo_emprendimiento.donde_buscar.map((d: string, idx: number) => (
-                          <li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent mt-1">→</span> {d}</li>
+                          <li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent-700 mt-1">→</span> {d}</li>
                         ))}
                       </ul>
                     </div>
@@ -792,7 +792,7 @@ async function CityView({
                       <h3 className="text-xl font-bold mb-4">{t.landingUI.workEntrepreneurship}</h3>
                       <ul className="space-y-2">
                         {contenidoDB.trabajo_emprendimiento.tips_emprendimiento.map((tip: string, idx: number) => (
-                          <li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent mt-1">💼</span> {tip}</li>
+                          <li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent-700 mt-1">💼</span> {tip}</li>
                         ))}
                       </ul>
                     </div>
@@ -804,8 +804,8 @@ async function CityView({
                 <div>
                   <h2 className="mb-8">{t.landingUI.entryConditionsTitle}</h2>
                   {contenidoDB.condiciones_entrada.sin_visa?.length > 0 && (<div className="mb-6"><h3 className="text-xl font-bold mb-3">{t.landingUI.entryWithoutVisa}</h3><ul className="space-y-2">{contenidoDB.condiciones_entrada.sin_visa.map((item: string, idx: number) => (<li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-green-500 mt-1">✓</span> {item}</li>))}</ul></div>)}
-                  {contenidoDB.condiciones_entrada.con_visa?.length > 0 && (<div className="mb-6"><h3 className="text-xl font-bold mb-3">{t.landingUI.entryWithVisa}</h3><ul className="space-y-2">{contenidoDB.condiciones_entrada.con_visa.map((item: string, idx: number) => (<li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent mt-1">→</span> {item}</li>))}</ul></div>)}
-                  {contenidoDB.condiciones_entrada.documentos_requeridos?.length > 0 && (<div className="bg-gray-50 p-6 rounded"><h3 className="font-bold mb-3">{t.landingUI.entryDocsRequired}</h3><ul className="space-y-2">{contenidoDB.condiciones_entrada.documentos_requeridos.map((doc: string, idx: number) => (<li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent">📄</span> {doc}</li>))}</ul></div>)}
+                  {contenidoDB.condiciones_entrada.con_visa?.length > 0 && (<div className="mb-6"><h3 className="text-xl font-bold mb-3">{t.landingUI.entryWithVisa}</h3><ul className="space-y-2">{contenidoDB.condiciones_entrada.con_visa.map((item: string, idx: number) => (<li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent-700 mt-1">→</span> {item}</li>))}</ul></div>)}
+                  {contenidoDB.condiciones_entrada.documentos_requeridos?.length > 0 && (<div className="bg-gray-50 p-6 rounded"><h3 className="font-bold mb-3">{t.landingUI.entryDocsRequired}</h3><ul className="space-y-2">{contenidoDB.condiciones_entrada.documentos_requeridos.map((doc: string, idx: number) => (<li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent-700">📄</span> {doc}</li>))}</ul></div>)}
                 </div>
               )}
 
@@ -822,17 +822,17 @@ async function CityView({
                 <div>
                   <h2 className="mb-8">{t.landingUI.residencyTitle}</h2>
                   {contenidoDB.residencia_nacionalidad.tipos_residencia?.length > 0 && (<div className="mb-6"><h3 className="text-xl font-bold mb-3">{t.landingUI.residencyTypes}</h3><ul className="space-y-3">{contenidoDB.residencia_nacionalidad.tipos_residencia.map((tipo: string, idx: number) => (<li key={idx} className="flex items-start gap-3 p-3 bg-gray-50 rounded text-gray-700"><div className="w-6 h-6 rounded-full bg-accent text-white flex items-center justify-center shrink-0 text-sm font-bold">{idx + 1}</div>{tipo}</li>))}</ul></div>)}
-                  {contenidoDB.residencia_nacionalidad.proceso_nacionalidad?.length > 0 && (<div className="mb-6"><h3 className="text-xl font-bold mb-3">{t.landingUI.residencyNationality}</h3><ul className="space-y-2">{contenidoDB.residencia_nacionalidad.proceso_nacionalidad.map((p: string, idx: number) => (<li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent mt-1">🏛️</span> {p}</li>))}</ul></div>)}
+                  {contenidoDB.residencia_nacionalidad.proceso_nacionalidad?.length > 0 && (<div className="mb-6"><h3 className="text-xl font-bold mb-3">{t.landingUI.residencyNationality}</h3><ul className="space-y-2">{contenidoDB.residencia_nacionalidad.proceso_nacionalidad.map((p: string, idx: number) => (<li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent-700 mt-1">🏛️</span> {p}</li>))}</ul></div>)}
                 </div>
               )}
 
               {contenidoDB.integracion_practica && (
                 <div>
                   <h2 className="mb-8">{t.landingUI.integrationTitle}</h2>
-                  {contenidoDB.integracion_practica.asociaciones?.length > 0 && (<div className="mb-6"><h3 className="text-xl font-bold mb-3">{t.landingUI.integrationAssociations}</h3><ul className="space-y-2">{contenidoDB.integracion_practica.asociaciones.map((a: string, idx: number) => (<li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent mt-1">🤝</span> {a}</li>))}</ul></div>)}
-                  {contenidoDB.integracion_practica.cursos_idiomas?.length > 0 && (<div className="mb-6"><h3 className="text-xl font-bold mb-3">{t.landingUI.integrationLanguage}</h3><ul className="space-y-2">{contenidoDB.integracion_practica.cursos_idiomas.map((c: string, idx: number) => (<li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent mt-1">📚</span> {c}</li>))}</ul></div>)}
-                  {contenidoDB.integracion_practica.apps_utiles?.length > 0 && (<div className="mb-6"><h3 className="text-xl font-bold mb-3">{t.landingUI.integrationApps}</h3><ul className="space-y-2">{contenidoDB.integracion_practica.apps_utiles.map((app: string, idx: number) => (<li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent mt-1">📱</span> {app}</li>))}</ul></div>)}
-                  {contenidoDB.integracion_practica.comunidades_online?.length > 0 && (<div><h3 className="text-xl font-bold mb-3">{t.landingUI.integrationOnline}</h3><ul className="space-y-2">{contenidoDB.integracion_practica.comunidades_online.map((co: string, idx: number) => (<li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent mt-1">🌐</span> {co}</li>))}</ul></div>)}
+                  {contenidoDB.integracion_practica.asociaciones?.length > 0 && (<div className="mb-6"><h3 className="text-xl font-bold mb-3">{t.landingUI.integrationAssociations}</h3><ul className="space-y-2">{contenidoDB.integracion_practica.asociaciones.map((a: string, idx: number) => (<li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent-700 mt-1">🤝</span> {a}</li>))}</ul></div>)}
+                  {contenidoDB.integracion_practica.cursos_idiomas?.length > 0 && (<div className="mb-6"><h3 className="text-xl font-bold mb-3">{t.landingUI.integrationLanguage}</h3><ul className="space-y-2">{contenidoDB.integracion_practica.cursos_idiomas.map((c: string, idx: number) => (<li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent-700 mt-1">📚</span> {c}</li>))}</ul></div>)}
+                  {contenidoDB.integracion_practica.apps_utiles?.length > 0 && (<div className="mb-6"><h3 className="text-xl font-bold mb-3">{t.landingUI.integrationApps}</h3><ul className="space-y-2">{contenidoDB.integracion_practica.apps_utiles.map((app: string, idx: number) => (<li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent-700 mt-1">📱</span> {app}</li>))}</ul></div>)}
+                  {contenidoDB.integracion_practica.comunidades_online?.length > 0 && (<div><h3 className="text-xl font-bold mb-3">{t.landingUI.integrationOnline}</h3><ul className="space-y-2">{contenidoDB.integracion_practica.comunidades_online.map((co: string, idx: number) => (<li key={idx} className="flex items-start gap-2 text-gray-700"><span className="text-accent-700 mt-1">🌐</span> {co}</li>))}</ul></div>)}
                 </div>
               )}
 
@@ -900,19 +900,19 @@ async function CityView({
           </div>
           <div className="flex flex-wrap justify-center gap-8 text-sm text-gray-600">
             <div className="flex items-center gap-2">
-              <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
               {t.landingUI.verifiedProf}
             </div>
             <div className="flex items-center gap-2">
-              <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
               {t.landingUI.inYourLang}
             </div>
             <div className="flex items-center gap-2">
-              <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
               {t.landingUI.noCommitment}
@@ -969,18 +969,18 @@ function CityViewBasic({
         <div className="container-narrow">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mb-12">
             <div>
-              <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent mb-2">{Math.round(ciudadData.poblacion / 1000)}K</div>
+              <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent-700 mb-2">{Math.round(ciudadData.poblacion / 1000)}K</div>
               <div className="text-sm uppercase tracking-widest text-gray-500">{t.landingUI.inhabitants}</div>
             </div>
             {ciudadData.porcentaje_extranjeros && (
               <div>
-                <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent mb-2">{ciudadData.porcentaje_extranjeros}%</div>
+                <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent-700 mb-2">{ciudadData.porcentaje_extranjeros}%</div>
                 <div className="text-sm uppercase tracking-widest text-gray-500">{t.landingUI.foreignPopulation}</div>
               </div>
             )}
             {ciudadData.datos_extra?.aeropuerto_cercano && (
               <div>
-                <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent mb-2">{ciudadData.datos_extra.distancia_aeropuerto}km</div>
+                <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent-700 mb-2">{ciudadData.datos_extra.distancia_aeropuerto}km</div>
                 <div className="text-sm uppercase tracking-widest text-gray-500">{t.landingUI.airport}</div>
               </div>
             )}
@@ -1007,15 +1007,15 @@ function CityViewBasic({
             </p>
             <div className="space-y-2 mb-6">
               <div className="flex items-center gap-2 text-gray-700 text-sm">
-                <svg className="w-4 h-4 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                <svg className="w-4 h-4 text-accent-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                 {t.landingUI.insuranceBlockBullet1}
               </div>
               <div className="flex items-center gap-2 text-gray-700 text-sm">
-                <svg className="w-4 h-4 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                <svg className="w-4 h-4 text-accent-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                 {t.landingUI.insuranceBlockBullet2}
               </div>
               <div className="flex items-center gap-2 text-gray-700 text-sm">
-                <svg className="w-4 h-4 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                <svg className="w-4 h-4 text-accent-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                 {t.landingUI.insuranceBlockBullet3}
               </div>
             </div>
