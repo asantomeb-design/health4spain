@@ -13,7 +13,7 @@ export default function MetaPixel() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!isMetaPixelConfigured() || pathname.startsWith('/administrator')) return;
+    if (!isMetaPixelConfigured() || pathname.startsWith('/administrator') || pathname.startsWith('/hub')) return;
 
     const syncPixel = () => {
       if (canUseMarketing()) {
@@ -27,13 +27,13 @@ export default function MetaPixel() {
   }, [pathname]);
 
   useEffect(() => {
-    if (!isMetaPixelConfigured() || pathname.startsWith('/administrator')) return;
+    if (!isMetaPixelConfigured() || pathname.startsWith('/administrator') || pathname.startsWith('/hub')) return;
     if (canUseMarketing()) {
       trackMetaPageView();
     }
   }, [pathname]);
 
-  if (!isMetaPixelConfigured() || pathname.startsWith('/administrator')) {
+  if (!isMetaPixelConfigured() || pathname.startsWith('/administrator') || pathname.startsWith('/hub')) {
     return null;
   }
 

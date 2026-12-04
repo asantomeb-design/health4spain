@@ -2,11 +2,20 @@
 
 import { GoogleAnalytics as GAScript } from '@next/third-parties/google';
 import Script from 'next/script';
+import { usePathname } from 'next/navigation';
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export default function GoogleAnalytics() {
-  if (!GA_ID) return null;
+  const pathname = usePathname();
+
+  // 04/12/2026 (Taller): lo interno nunca lleva analítica (regla 3 del
+  // proyecto) — faltaba esta exclusión aquí, GA se cargaba también en
+  // /hub y /administrator. MetaPixel ya excluía /administrator, pero
+  // tampoco /hub.
+  if (!GA_ID || pathname.startsWith('/administrator') || pathname.startsWith('/hub')) {
+    return null;
+  }
 
   return (
     <>
