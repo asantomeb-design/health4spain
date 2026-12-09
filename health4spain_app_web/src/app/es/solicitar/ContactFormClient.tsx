@@ -123,7 +123,8 @@ function Buscador({ id, value, onChange, placeholder, label, limpiar }: {
       <Lupa />
       <input
         id={id}
-        type="search"
+        type="text"
+        inputMode="search"
         enterKeyHint="search"
         autoComplete="off"
         value={value}
@@ -667,7 +668,7 @@ export default function ContactFormClient({ ciudades, servicios, locale = 'es' }
   const ciudadLabel = ciudades.find((c) => c.id === f.ciudad_interes)?.label;
 
   return (
-    <div className="py-4 md:py-10" ref={topRef}>
+    <div className="py-4 md:py-10 scroll-mt-20" ref={topRef}>
       <div className="container-narrow max-w-2xl">
         {/* progreso */}
         <div className="mb-4">
