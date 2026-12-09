@@ -124,7 +124,7 @@ const es = {
     subtext: 'Sin compromiso · Respuesta en 24h',
   },
   contact: {
-    metaTitle: 'Contacto en la Costa Blanca | Health4Spain',
+    metaTitle: 'Contacto en la Costa Blanca',
     metaDesc: 'Contacta con Health4Spain. Te ayudamos a conectar con abogados, seguros, inmobiliarias y gestorías verificados. Respuesta en 24h. Sin coste para ti.',
     title: 'Contacto',
     heroTitle: 'Contacta con Health4Spain',
@@ -182,7 +182,7 @@ const es = {
   // comisión). whyTrust/trustItems reutiliza, palabra por palabra, las 4
   // líneas ya aprobadas de ruta.antesDeDecidir — una sola verdad por dato.
   about: {
-    metaTitle: 'Quiénes somos - Health4Spain',
+    metaTitle: 'Quiénes somos',
     metaDesc: 'Health4Spain es tecnología y marketing de COASEMED, S.L.: tu seguro de salud lo revisa un mediador inscrito en la DGSFP, y el resto, una red real de colaboradores.',
     title: 'Nosotros',
     subtitle: 'tu ruta para instalarte en España: el seguro de salud te lo resuelve un mediador inscrito en la DGSFP, y para el resto, una red real de colaboradores.',
@@ -224,7 +224,7 @@ const es = {
     startNow: 'Empezar Ahora',
   },
   blog: {
-    metaTitle: 'Blog - Guías para Vivir en España | Health4Spain',
+    metaTitle: 'Blog - Guías para Vivir en España',
     metaDesc: 'Guías prácticas, consejos y recursos para extranjeros en España: visados, seguro de salud, finanzas, trámites de extranjería y guías de ciudades.',
     title: 'Blog',
     subtitle: 'Guías, consejos y recursos para vivir en España',
@@ -249,7 +249,7 @@ const es = {
     } as Record<string, string>,
   },
   destinations: {
-    metaTitle: 'Destinos - Ciudades para Vivir en España | Health4Spain',
+    metaTitle: 'Destinos - Ciudades para Vivir en España',
     metaDesc: 'Descubre las mejores ciudades de España para extranjeros. Guías completas de Murcia, Alicante, Torrevieja, Benidorm y más.',
     title: 'Destinos',
     cityCount: 'ciudades',
@@ -262,7 +262,7 @@ const es = {
     chooseCityDirectly: 'o elige tu ciudad directamente',
   },
   servicesPage: {
-    metaTitle: 'Servicios para Extranjeros en España | Health4Spain',
+    metaTitle: 'Servicios para Extranjeros en España',
     metaDesc: 'Encuentra seguros de salud, abogados, inmobiliarias y gestorías verificados para vivir en España.',
     title: 'Servicios',
     dontKnow: '¿No Sabes Qué Necesitas?',
@@ -375,7 +375,7 @@ const es = {
   // del seguro de salud, el lead es exclusivo de ASISA/Claudia, nunca de
   // COASEMED. benefitsItems reutiliza, palabra por palabra, about.forProfessionalItems.
   professionals: {
-    metaTitle: 'Red de Colaboradores - Health4Spain',
+    metaTitle: 'Red de Colaboradores',
     metaDesc: 'Únete a la red de colaboradores de Health4Spain: abogados, gestorías, inmobiliarias y otros servicios para extranjeros en España. Sin comisión, sin cuota de alta.',
     title: 'Red de Colaboradores',
     subtitle: 'Health4Spain detecta la necesidad real de cada persona — por categoría, ciudad e idioma — y la deriva a la red de colaboradores del grupo. Tú decides tus condiciones con cada cliente.',
@@ -406,30 +406,30 @@ const es = {
     ctaButton: 'Unirme a la Red',
   },
   quote: {
-    metaTitle: 'Presupuesto | Health4Spain',
+    metaTitle: 'Presupuesto',
     metaDesc: 'Solicita un presupuesto para tu landing page SEO.',
     title: 'Presupuesto',
   },
   privacy: {
-    metaTitle: 'Política de Privacidad | Health4Spain',
+    metaTitle: 'Política de Privacidad',
     metaDesc: 'Política de privacidad de Health4Spain.',
     title: 'Política de Privacidad',
     lastUpdate: 'Última actualización',
   },
   terms: {
-    metaTitle: 'Términos y Condiciones | Health4Spain',
+    metaTitle: 'Términos y Condiciones',
     metaDesc: 'Términos y condiciones de uso de Health4Spain.',
     title: 'Términos y Condiciones',
     lastUpdate: 'Última actualización',
   },
   cookies: {
-    metaTitle: 'Política de Cookies | Health4Spain',
+    metaTitle: 'Política de Cookies',
     metaDesc: 'Política de cookies de Health4Spain.',
     title: 'Política de Cookies',
     lastUpdate: 'Última actualización',
   },
   sitemap: {
-    metaTitle: 'Mapa del Sitio - Health4Spain',
+    metaTitle: 'Mapa del Sitio',
     metaDesc: 'Mapa completo del sitio web de Health4Spain.',
     title: 'Mapa del Sitio',
   },
@@ -441,7 +441,7 @@ const es = {
     popularPages: 'Páginas populares:',
   },
   request: {
-    metaTitle: 'Solicitar Información | Health4Spain',
+    metaTitle: 'Solicitar Información',
     metaDesc: 'Solicita información gratuita sobre servicios para extranjeros en España.',
     otherCity: 'Otra ciudad',
     loading: 'Cargando...',
@@ -814,7 +814,7 @@ const en: typeof es = {
     subtext: 'No commitment · Response in 24h',
   },
   contact: {
-    metaTitle: 'Contact Us – Costa Blanca, Spain | Health4Spain',
+    metaTitle: 'Contact Us – Costa Blanca, Spain',
     metaDesc: 'Contact Health4Spain. We help you connect with verified lawyers, insurance, real estate and admin services. Response in 24h. Free for you.',
     title: 'Contact',
     heroTitle: 'Contact Health4Spain',
@@ -860,7 +860,7 @@ const en: typeof es = {
     ],
   },
   about: {
-    metaTitle: 'About Us - Health4Spain',
+    metaTitle: 'About Us',
     metaDesc: 'Health4Spain is technology and marketing by COASEMED, S.L. Health insurance: a DGSFP-registered broker. Everything else: a real network of collaborators.',
     title: 'About Us',
     subtitle: 'your route to settling in Spain: health insurance handled by a broker registered with the DGSFP, and a real network of collaborators for everything else.',
@@ -902,7 +902,7 @@ const en: typeof es = {
     startNow: 'Start Now',
   },
   blog: {
-    metaTitle: 'Blog - Guides to Living in Spain | Health4Spain',
+    metaTitle: 'Blog - Guides to Living in Spain',
     metaDesc: 'Practical guides, tips and resources for foreigners living in Spain: visas, health insurance, finances, paperwork and city guides to settle in.',
     title: 'Blog',
     subtitle: 'Guides, tips and resources for living in Spain',
@@ -927,7 +927,7 @@ const en: typeof es = {
     },
   },
   destinations: {
-    metaTitle: 'Destinations - Cities to Live in Spain | Health4Spain',
+    metaTitle: 'Destinations - Cities to Live in Spain',
     metaDesc: 'Discover the best cities in Spain for foreigners. Complete guides to Murcia, Alicante, Torrevieja, Benidorm and more.',
     title: 'Destinations',
     cityCount: 'cities',
@@ -940,7 +940,7 @@ const en: typeof es = {
     chooseCityDirectly: 'or choose your city directly',
   },
   servicesPage: {
-    metaTitle: 'Services for Foreigners in Spain | Health4Spain',
+    metaTitle: 'Services for Foreigners in Spain',
     metaDesc: 'Find verified health insurance, lawyers, real estate and admin services to live in Spain.',
     title: 'Services',
     dontKnow: "Not Sure What You Need?",
@@ -1047,7 +1047,7 @@ const en: typeof es = {
     insuranceBlockBullet3: 'Accepted by consulates and immigration',
   },
   professionals: {
-    metaTitle: 'Collaborator Network - Health4Spain',
+    metaTitle: 'Collaborator Network',
     metaDesc: 'Join the Health4Spain collaborator network: lawyers, administrative agents, real estate and other services for foreigners in Spain. No commission, no sign-up fee.',
     title: 'Collaborator Network',
     subtitle: 'Health4Spain detects each person\'s real need — by category, city and language — and routes it to the group\'s collaborator network. You set your own terms with each client.',
@@ -1078,30 +1078,30 @@ const en: typeof es = {
     ctaButton: 'Join the Network',
   },
   quote: {
-    metaTitle: 'Quote | Health4Spain',
+    metaTitle: 'Quote',
     metaDesc: 'Request a quote for your SEO landing page.',
     title: 'Quote',
   },
   privacy: {
-    metaTitle: 'Privacy Policy | Health4Spain',
+    metaTitle: 'Privacy Policy',
     metaDesc: 'Health4Spain privacy policy.',
     title: 'Privacy Policy',
     lastUpdate: 'Last update',
   },
   terms: {
-    metaTitle: 'Terms and Conditions | Health4Spain',
+    metaTitle: 'Terms and Conditions',
     metaDesc: 'Health4Spain terms and conditions.',
     title: 'Terms and Conditions',
     lastUpdate: 'Last update',
   },
   cookies: {
-    metaTitle: 'Cookie Policy | Health4Spain',
+    metaTitle: 'Cookie Policy',
     metaDesc: 'Health4Spain cookie policy.',
     title: 'Cookie Policy',
     lastUpdate: 'Last update',
   },
   sitemap: {
-    metaTitle: 'Sitemap - Health4Spain',
+    metaTitle: 'Sitemap',
     metaDesc: 'Complete sitemap of Health4Spain website.',
     title: 'Sitemap',
   },
@@ -1113,7 +1113,7 @@ const en: typeof es = {
     popularPages: 'Popular pages:',
   },
   request: {
-    metaTitle: 'Request Information | Health4Spain',
+    metaTitle: 'Request Information',
     metaDesc: 'Request free information about services for foreigners in Spain.',
     otherCity: 'Other city',
     loading: 'Loading...',
@@ -1395,7 +1395,7 @@ const fr: typeof es = {
   footer: { description: 'Votre route pour vous installer en Espagne : l\'assurance santé est confiée à un agent agréé, et pour le reste (logement, démarches, avocats...) un vrai réseau de collaborateurs. Sans frais pour le contact.', services: 'Services', viewAllServices: 'Voir tous les services', mainDestinations: 'Destinations Principales', viewAllDestinations: 'Voir toutes les destinations', company: 'Entreprise', aboutUs: 'À propos', legal: 'Légal', privacy: 'Confidentialité', terms: 'Conditions', cookies: 'Cookies', followUs: 'Suivez-nous', rights: 'Tous droits réservés.', copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.', madeIn: 'Fait avec ❤️ en Espagne' },
   stickyCta: { text: 'Demander des informations gratuites', subtext: 'Sans engagement · Réponse en 24h' },
   contact: {
-    metaTitle: 'Contact – Costa Blanca, Espagne | Health4Spain', metaDesc: 'Contactez Health4Spain. Nous vous mettons en relation avec des avocats, assurances, agences immobilières et gestorías vérifiés. Réponse en 24h. Sans frais.',
+    metaTitle: 'Contact – Costa Blanca, Espagne', metaDesc: 'Contactez Health4Spain. Nous vous mettons en relation avec des avocats, assurances, agences immobilières et gestorías vérifiés. Réponse en 24h. Sans frais.',
     title: 'Contact', heroTitle: 'Contactez Health4Spain',
     subtitle: 'Nous sommes là pour vous aider. Dites-nous ce dont vous avez besoin et nous vous mettons en relation avec les bons professionnels.',
     response: 'Réponse', verified: 'Vérifiés',
@@ -1418,7 +1418,7 @@ const fr: typeof es = {
     ],
   },
   about: {
-    metaTitle: 'À Propos - Health4Spain', metaDesc: 'Health4Spain, technologie et marketing de COASEMED, S.L. Assurance santé : un courtier inscrit à la DGSFP. Le reste : un vrai réseau de partenaires.',
+    metaTitle: 'À Propos', metaDesc: 'Health4Spain, technologie et marketing de COASEMED, S.L. Assurance santé : un courtier inscrit à la DGSFP. Le reste : un vrai réseau de partenaires.',
     title: 'À Propos', subtitle: 'votre route pour vous installer en Espagne : l\'assurance santé confiée à un courtier inscrit à la DGSFP, et un vrai réseau de partenaires pour le reste.',
     intro: 'Rien qu\'en 2025, l\'Espagne a accordé 108 253 autorisations de séjour pour études (OPI). Chaque année, des milliers de personnes décident de s\'installer en Espagne. Le processus peut être complexe. Health4Spain est une marque de COASEMED, S.L., une entreprise de technologie et de marketing digital — nous ne sommes ni courtiers ni conseillers en assurance. Votre assurance santé est toujours examinée par un courtier inscrit à la DGSFP, jamais par COASEMED directement ; pour le reste, un vrai réseau de partenaires : avocats, gestorías et agences immobilières.',
     mission: 'Mission', missionDesc: 'Simplifier l\'installation en Espagne : votre assurance, examinée par un courtier inscrit à la DGSFP, et le reste, par un vrai réseau de partenaires.', vision: 'Vision', visionDesc: 'Être la plateforme de référence pour les étrangers.', values: 'Valeurs', valuesDesc: 'Transparence, clarté sur qui fait quoi, et un « non » quand nous ne pouvons pas aider.',
@@ -1436,19 +1436,19 @@ const fr: typeof es = {
     readyCta: 'Prêt Pour Votre Nouvelle Vie en Espagne ?', readyCtaDesc: 'Rejoignez des centaines de personnes qui ont déjà simplifié leur processus.', startNow: 'Commencer Maintenant',
   },
   blog: {
-    metaTitle: 'Blog - Guides pour Vivre en Espagne | Health4Spain', metaDesc: 'Guides pratiques, conseils et ressources pour les étrangers en Espagne : visas, assurance santé, finances, démarches administratives et guides de villes.',
+    metaTitle: 'Blog - Guides pour Vivre en Espagne', metaDesc: 'Guides pratiques, conseils et ressources pour les étrangers en Espagne : visas, assurance santé, finances, démarches administratives et guides de villes.',
     title: 'Blog', subtitle: 'Guides, conseils et ressources pour vivre en Espagne', mostRead: 'Plus Lus', categories: 'Catégories', allArticles: 'Tous les articles', readMore: 'Lire la suite', noArticles: 'Aucun article publié.', views: 'vues',
     needHelp: 'Besoin d\'aide pour vous installer en Espagne ?', needHelpDesc: 'Nous vous connectons avec des professionnels vérifiés.', talkToExpert: 'Parler à un Expert', relatedArticles: 'Articles Associés', editorialTeam: 'Équipe Éditoriale', articleNotFound: 'Article non trouvé',
     categoryLabels: { 'guias-ciudad': 'Guides de Ville', 'procedimientos': 'Procédures et Visas', 'salud': 'Santé et Bien-être', 'finanzas': 'Finances', 'vida-espana': 'Vivre en Espagne' },
   },
-  destinations: { metaTitle: 'Destinations - Villes pour Vivre en Espagne | Health4Spain', metaDesc: 'Découvrez les meilleures villes d\'Espagne pour les étrangers.', title: 'Destinations', cityCount: 'villes', professionals: 'Professionnels', servicesCount: 'Services', foreignPop: 'population étrangère', cantFindCity: 'Vous ne trouvez pas votre ville ?', selectPlaceholder: 'Choisissez votre ville', zonaHeading: 'vers quelle zone venez-vous ?', chooseCityDirectly: 'ou choisissez directement votre ville' },
-  servicesPage: { metaTitle: 'Services pour Étrangers en Espagne | Health4Spain', metaDesc: 'Trouvez des professionnels vérifiés.', title: 'Services', dontKnow: 'Vous Ne Savez Pas Ce Dont Vous Avez Besoin ?', dontKnowDesc: 'Expliquez-nous votre situation et nous vous orienterons sans engagement.', response24h: 'Réponse en 24h', noCommitment: 'Sans engagement' },
+  destinations: { metaTitle: 'Destinations - Villes pour Vivre en Espagne', metaDesc: 'Découvrez les meilleures villes d\'Espagne pour les étrangers.', title: 'Destinations', cityCount: 'villes', professionals: 'Professionnels', servicesCount: 'Services', foreignPop: 'population étrangère', cantFindCity: 'Vous ne trouvez pas votre ville ?', selectPlaceholder: 'Choisissez votre ville', zonaHeading: 'vers quelle zone venez-vous ?', chooseCityDirectly: 'ou choisissez directement votre ville' },
+  servicesPage: { metaTitle: 'Services pour Étrangers en Espagne', metaDesc: 'Trouvez des professionnels vérifiés.', title: 'Services', dontKnow: 'Vous Ne Savez Pas Ce Dont Vous Avez Besoin ?', dontKnowDesc: 'Expliquez-nous votre situation et nous vous orienterons sans engagement.', response24h: 'Réponse en 24h', noCommitment: 'Sans engagement' },
   landingUI: {
     requestInfo: 'Demander des informations', requestFreeInfo: 'Demander des informations gratuites', requestContact: 'Demander un contact', requestFreeAdvice: 'Demander un conseil gratuit', startNow: 'Commencer maintenant', connectProf: 'Contacter des professionnels', noCommitment: 'Sans engagement', free100: '100% gratuit', verifiedProf: 'Professionnels vérifiés', response24h: 'Réponse en 24h', inYourLang: 'Assistance dans votre langue', needHelp: 'Besoin d\'aide avec l\'un de ces services ?', faqs: 'Questions fréquemment posées', readyToStart: 'Prêt à commencer ?', connectMsg: 'Nous vous mettons en relation avec des professionnels qui parlent votre langue', profVerifiedIn: 'Professionnels vérifiés qui parlent votre langue à', connectBestProf: 'Nous vous mettons en relation avec les meilleurs professionnels de', livIn: 'Vivre à', allYouNeed: 'Tout ce que vous devez savoir pour vivre à', asExpat: 'en tant qu\'étranger', inhabitants: 'Habitants', temperature: 'Température', foreignPopulation: 'Population étrangère', sunDays: 'Jours de soleil/an', whyMoveTo: 'Pourquoi déménager à', mainAdvantages: 'Principaux avantages', bestZones: 'Meilleurs quartiers pour les étrangers', chooseNeighborhood: 'Choisir le bon quartier est essentiel pour votre expérience à', costOfLiving: 'Coût de la vie : Prix réels 2026', housingRent: 'Location de logement', housingBuy: 'Achat immobilier', foodGrocery: 'Alimentation et supermarché', transport: 'Transport', essentialProcedures: 'Démarches essentielles', proceduresDesc: 'S\'installer légalement en Espagne nécessite plusieurs démarches.', proceduresTip: 'Les démarches peuvent être complexes. Nous vous mettons en relation avec des professionnels spécialisés.', readyToMove: 'Prêt à déménager ?', readyToMoveDesc: 'Nous vous connectons avec des professionnels vérifiés à chaque étape.', startNewLife: 'Commencez votre nouvelle vie à', dontDoAlone: 'Vous n\'avez pas à le faire seul. Nous vous connectons avec des professionnels de confiance.', viewAllServices: 'Voir tous les services', personalizedInfo: 'Vous souhaitez des informations personnalisées sur', personalizedInfoDesc: 'Nous vous mettons en relation avec des professionnels locaux.', airport: 'Aéroport', in: 'à', forExpatsIn: 'pour Étrangers en Espagne', destinationNotFound: 'Destination non trouvée', serviceNotFound: 'Service non trouvé', sidebarTitle: 'Demander des informations', sidebarDesc: 'Nous vous connectons avec des professionnels vérifiés en moins de 24 heures.', formChange: 'Modifier', formBack: 'Retour', formSuccessTitle: 'Demande envoyée !', formSuccessMsg: 'Nous vous contacterons dans les 24 heures', formDataProtected: 'Données protégées', formContinue: 'Continuer →', recommendation: 'Recommandation',
     first30Days: 'Vos 30 premiers jours à', first30DaysDesc: 'Guide étape par étape pour votre premier mois. Ne perdez pas de temps : suivez ce plan.', consulatesTitle: 'Consulats et ambassades', consulatesDesc: 'Informations consulaires utiles pour les étrangers.', consulatesDocTitle: 'Documents de base pour les démarches consulaires', workTitle: 'Travail et entrepreneuriat', workSectors: 'Secteurs principaux', workWhereToFind: 'Où chercher un emploi', workEntrepreneurship: 'Entreprendre', entryConditionsTitle: 'Conditions d\'entrée en Espagne', entryWithoutVisa: 'Sans visa', entryWithVisa: 'Avec visa', entryDocsRequired: 'Documents requis', borderRisksTitle: 'Risques au passage de la frontière', borderCommonErrors: 'Erreurs courantes', borderDontDo: 'Ce qu\'il ne faut PAS faire', borderAdvice: 'Conseils', residencyTitle: 'Résidence légale et nationalité', residencyTypes: 'Types de résidence', residencyNationality: 'Processus de nationalité', residencyRequirements: 'Conditions', integrationTitle: 'Intégration pratique', integrationAssociations: 'Associations d\'aide', integrationOnline: 'Communautés en ligne', integrationApps: 'Applications utiles', integrationLanguage: 'Cours de langues', checklistTitle: 'Checklists', checklistBeforeTravel: 'Avant de voyager', checklistFirstDays: 'Premiers jours',     checklistProcedures: 'Démarches', checklistIntegration: 'Intégration', climate: 'Climat', utilities: 'Services (eau, électricité, internet)', insuranceBlockTitle: 'Assurance santé à', insuranceBlockDesc: 'En tant qu\'étranger en Espagne, vous avez besoin d\'une assurance santé privée sans franchise pour vos démarches de résidence. Nous comparons les meilleurs assureurs pour trouver la police qui répond aux exigences d\'immigration.', insuranceBlockCTA: 'Comparer les assurances santé', insuranceBlockBullet1: 'Sans franchise — acceptée pour les démarches de résidence', insuranceBlockBullet2: 'Couverture complète dès le premier jour', insuranceBlockBullet3: 'Acceptée par les consulats et l\'immigration',
   },
   professionals: {
-    metaTitle: 'Réseau de Collaborateurs - Health4Spain',
+    metaTitle: 'Réseau de Collaborateurs',
     metaDesc: 'Rejoignez le réseau de collaborateurs Health4Spain : avocats, gestionnaires, immobilier et autres services pour les étrangers en Espagne. Sans commission, sans frais d\'inscription.',
     title: 'Réseau de Collaborateurs',
     subtitle: 'Health4Spain détecte le besoin réel de chaque personne — par catégorie, ville et langue — et le transmet au réseau de collaborateurs du groupe. Vous fixez vos propres conditions avec chaque client.',
@@ -1478,14 +1478,14 @@ const fr: typeof es = {
     ctaDesc: 'Inscrivez-vous au réseau de collaborateurs de COASEMED. Sans commission d\'intermédiation, sans frais d\'inscription.',
     ctaButton: 'Rejoindre le Réseau',
   },
-  quote: { metaTitle: 'Devis | Health4Spain', metaDesc: 'Demandez un devis.', title: 'Devis' },
-  privacy: { metaTitle: 'Politique de Confidentialité | Health4Spain', metaDesc: 'Politique de confidentialité.', title: 'Politique de Confidentialité', lastUpdate: 'Dernière mise à jour' },
-  terms: { metaTitle: 'Conditions Générales | Health4Spain', metaDesc: 'Conditions générales.', title: 'Conditions Générales', lastUpdate: 'Dernière mise à jour' },
-  cookies: { metaTitle: 'Politique de Cookies | Health4Spain', metaDesc: 'Politique de cookies.', title: 'Politique de Cookies', lastUpdate: 'Dernière mise à jour' },
-  sitemap: { metaTitle: 'Plan du Site - Health4Spain', metaDesc: 'Plan complet du site Health4Spain.', title: 'Plan du Site' },
+  quote: { metaTitle: 'Devis', metaDesc: 'Demandez un devis.', title: 'Devis' },
+  privacy: { metaTitle: 'Politique de Confidentialité', metaDesc: 'Politique de confidentialité.', title: 'Politique de Confidentialité', lastUpdate: 'Dernière mise à jour' },
+  terms: { metaTitle: 'Conditions Générales', metaDesc: 'Conditions générales.', title: 'Conditions Générales', lastUpdate: 'Dernière mise à jour' },
+  cookies: { metaTitle: 'Politique de Cookies', metaDesc: 'Politique de cookies.', title: 'Politique de Cookies', lastUpdate: 'Dernière mise à jour' },
+  sitemap: { metaTitle: 'Plan du Site', metaDesc: 'Plan complet du site Health4Spain.', title: 'Plan du Site' },
   notFound: { title: 'Page non trouvée', desc: 'Désolé, la page que vous cherchez n\'existe pas.', backHome: 'Retour à l\'accueil', contactUs: 'Nous contacter', popularPages: 'Pages populaires :' },
   request: {
-    metaTitle: 'Demander des Informations | Health4Spain', metaDesc: 'Demandez des informations gratuites.', otherCity: 'Autre ville', loading: 'Chargement...',
+    metaTitle: 'Demander des Informations', metaDesc: 'Demandez des informations gratuites.', otherCity: 'Autre ville', loading: 'Chargement...',
     servicios: {
       seguros: 'Assurance Santé',
       abogados: 'Avocats',
@@ -1761,7 +1761,7 @@ const de: typeof es = {
   footer: { description: 'Ihr Weg zum Leben in Spanien: die Krankenversicherung übernimmt ein zugelassener Vermittler, und für alles andere (Wohnen, Behördengänge, Anwälte...) ein echtes Kollaborateur-Netzwerk. Kostenloser Erstkontakt.', services: 'Dienstleistungen', viewAllServices: 'Alle Dienstleistungen anzeigen', mainDestinations: 'Hauptreiseziele', viewAllDestinations: 'Alle Reiseziele anzeigen', company: 'Unternehmen', aboutUs: 'Über uns', legal: 'Rechtliches', privacy: 'Datenschutz', terms: 'AGB', cookies: 'Cookies', followUs: 'Folgen Sie uns', rights: 'Alle Rechte vorbehalten.', copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.', madeIn: 'Mit ❤️ in Spanien gemacht' },
   stickyCta: { text: 'Kostenlose Informationen anfordern', subtext: 'Ohne Verpflichtung · Antwort in 24h' },
   contact: {
-    metaTitle: 'Kontakt – Costa Blanca, Spanien | Health4Spain', metaDesc: 'Kontaktieren Sie Health4Spain. Wir verbinden Sie mit geprüften Anwälten, Versicherungen, Immobilienmaklern und Behördenagenturen. Antwort in 24h. Kostenlos.',
+    metaTitle: 'Kontakt – Costa Blanca, Spanien', metaDesc: 'Kontaktieren Sie Health4Spain. Wir verbinden Sie mit geprüften Anwälten, Versicherungen, Immobilienmaklern und Behördenagenturen. Antwort in 24h. Kostenlos.',
     title: 'Kontakt', heroTitle: 'Kontakt mit Health4Spain',
     subtitle: 'Wir sind hier, um Ihnen zu helfen. Erzählen Sie uns, was Sie brauchen.',
     response: 'Antwort', verified: 'Verifiziert',
@@ -1784,7 +1784,7 @@ const de: typeof es = {
     ],
   },
   about: {
-    metaTitle: 'Über Uns - Health4Spain', metaDesc: 'Health4Spain: Technologie und Marketing der COASEMED, S.L. Krankenversicherung: ein DGSFP-registrierter Vermittler. Alles andere: ein echtes Partner-Netzwerk.',
+    metaTitle: 'Über Uns', metaDesc: 'Health4Spain: Technologie und Marketing der COASEMED, S.L. Krankenversicherung: ein DGSFP-registrierter Vermittler. Alles andere: ein echtes Partner-Netzwerk.',
     title: 'Über Uns', subtitle: 'Ihr Weg zum Leben in Spanien: die Krankenversicherung übernimmt ein bei der DGSFP registrierter Vermittler, für alles andere ein echtes Partner-Netzwerk.',
     intro: 'Allein 2025 erteilte Spanien 108.253 Aufenthaltserlaubnisse für Studienzwecke (OPI). Jedes Jahr entscheiden sich Tausende von Menschen, sich in Spanien niederzulassen. Der Prozess kann komplex sein. Health4Spain ist eine Marke der COASEMED, S.L., ein Unternehmen für Technologie und digitales Marketing — wir sind weder Versicherungsvermittler noch Berater. Ihre Krankenversicherung prüft immer ein bei der DGSFP registrierter Vermittler, niemals COASEMED direkt; für alles andere gibt es ein echtes Partner-Netzwerk: Anwälte, Behördenagenturen und Immobilienmakler.',
     mission: 'Mission', missionDesc: 'Die Ansiedlung in Spanien vereinfachen: Ihre Versicherung, geprüft von einem bei der DGSFP registrierten Vermittler, und alles andere von einem echten Partner-Netzwerk.', vision: 'Vision', visionDesc: 'Die Referenzplattform für Ausländer sein.', values: 'Werte', valuesDesc: 'Transparenz, Klarheit darüber, wer was macht, und ein „Nein", wenn wir nicht helfen können.',
@@ -1802,19 +1802,19 @@ const de: typeof es = {
     readyCta: 'Bereit Für Ihr Neues Leben in Spanien?', readyCtaDesc: 'Schließen Sie sich Hunderten an, die ihren Prozess vereinfacht haben.', startNow: 'Jetzt Starten',
   },
   blog: {
-    metaTitle: 'Blog - Leitfäden zum Leben in Spanien | Health4Spain', metaDesc: 'Praktische Leitfäden, Tipps und Ressourcen für Ausländer in Spanien: Visa, Krankenversicherung, Finanzen, Behördengänge, Wohnen und Stadtführer.',
+    metaTitle: 'Blog - Leitfäden zum Leben in Spanien', metaDesc: 'Praktische Leitfäden, Tipps und Ressourcen für Ausländer in Spanien: Visa, Krankenversicherung, Finanzen, Behördengänge, Wohnen und Stadtführer.',
     title: 'Blog', subtitle: 'Leitfäden, Tipps und Ressourcen zum Leben in Spanien', mostRead: 'Meistgelesen', categories: 'Kategorien', allArticles: 'Alle Artikel', readMore: 'Weiterlesen', noArticles: 'Keine Artikel veröffentlicht.', views: 'Aufrufe',
     needHelp: 'Brauchen Sie Hilfe bei der Niederlassung in Spanien?', needHelpDesc: 'Wir verbinden Sie mit verifizierten Fachleuten.', talkToExpert: 'Mit einem Experten Sprechen', relatedArticles: 'Verwandte Artikel', editorialTeam: 'Redaktionsteam', articleNotFound: 'Artikel nicht gefunden',
     categoryLabels: { 'guias-ciudad': 'Stadtführer', 'procedimientos': 'Verfahren & Visa', 'salud': 'Gesundheit', 'finanzas': 'Finanzen', 'vida-espana': 'Leben in Spanien' },
   },
-  destinations: { metaTitle: 'Reiseziele - Städte zum Leben in Spanien | Health4Spain', metaDesc: 'Entdecken Sie die besten Städte Spaniens für Ausländer.', title: 'Reiseziele', cityCount: 'Städte', professionals: 'Fachleute', servicesCount: 'Dienstleistungen', foreignPop: 'ausländische Bevölkerung', cantFindCity: 'Ihre Stadt nicht gefunden?', selectPlaceholder: 'Wählen Sie Ihre Stadt', zonaHeading: 'in welche Region kommen Sie?', chooseCityDirectly: 'oder wählen Sie direkt Ihre Stadt' },
-  servicesPage: { metaTitle: 'Dienstleistungen für Ausländer in Spanien | Health4Spain', metaDesc: 'Finden Sie verifizierte Fachleute.', title: 'Dienstleistungen', dontKnow: 'Wissen Sie Nicht, Was Sie Brauchen?', dontKnowDesc: 'Erzählen Sie uns Ihre Situation und wir beraten Sie unverbindlich.', response24h: 'Antwort in 24h', noCommitment: 'Unverbindlich' },
+  destinations: { metaTitle: 'Reiseziele - Städte zum Leben in Spanien', metaDesc: 'Entdecken Sie die besten Städte Spaniens für Ausländer.', title: 'Reiseziele', cityCount: 'Städte', professionals: 'Fachleute', servicesCount: 'Dienstleistungen', foreignPop: 'ausländische Bevölkerung', cantFindCity: 'Ihre Stadt nicht gefunden?', selectPlaceholder: 'Wählen Sie Ihre Stadt', zonaHeading: 'in welche Region kommen Sie?', chooseCityDirectly: 'oder wählen Sie direkt Ihre Stadt' },
+  servicesPage: { metaTitle: 'Dienstleistungen für Ausländer in Spanien', metaDesc: 'Finden Sie verifizierte Fachleute.', title: 'Dienstleistungen', dontKnow: 'Wissen Sie Nicht, Was Sie Brauchen?', dontKnowDesc: 'Erzählen Sie uns Ihre Situation und wir beraten Sie unverbindlich.', response24h: 'Antwort in 24h', noCommitment: 'Unverbindlich' },
   landingUI: {
     requestInfo: 'Informationen anfordern', requestFreeInfo: 'Kostenlose Informationen anfordern', requestContact: 'Kontakt anfordern', requestFreeAdvice: 'Kostenlose Beratung anfordern', startNow: 'Jetzt starten', connectProf: 'Mit Fachleuten verbinden', noCommitment: 'Unverbindlich', free100: '100% kostenlos', verifiedProf: 'Verifizierte Fachleute', response24h: 'Antwort in 24h', inYourLang: 'Betreuung in Ihrer Sprache', needHelp: 'Brauchen Sie Hilfe bei einem dieser Dienste?', faqs: 'Häufig gestellte Fragen', readyToStart: 'Bereit zu beginnen?', connectMsg: 'Wir verbinden Sie mit Fachleuten, die Ihre Sprache sprechen', profVerifiedIn: 'Verifizierte Fachleute, die Ihre Sprache sprechen in', connectBestProf: 'Wir verbinden Sie mit den besten Fachleuten für', livIn: 'Leben in', allYouNeed: 'Alles, was Sie über das Leben in', asExpat: 'als Ausländer wissen müssen', inhabitants: 'Einwohner', temperature: 'Temperatur', foreignPopulation: 'Ausländische Bevölkerung', sunDays: 'Sonnentage/Jahr', whyMoveTo: 'Warum nach', mainAdvantages: 'Hauptvorteile', bestZones: 'Beste Viertel für Ausländer', chooseNeighborhood: 'Die Wahl des richtigen Viertels ist entscheidend für Ihre Erfahrung in', costOfLiving: 'Lebenshaltungskosten: Reale Preise 2026', housingRent: 'Wohnungsmiete', housingBuy: 'Immobilienkauf', foodGrocery: 'Lebensmittel und Supermarkt', transport: 'Transport', essentialProcedures: 'Wesentliche Verfahren', proceduresDesc: 'Sich legal in Spanien niederzulassen erfordert mehrere Verfahren.', proceduresTip: 'Verfahren können komplex sein. Wir verbinden Sie mit spezialisierten Fachleuten.', readyToMove: 'Bereit umzuziehen?', readyToMoveDesc: 'Wir verbinden Sie mit verifizierten Fachleuten bei jedem Schritt.', startNewLife: 'Beginnen Sie Ihr neues Leben in', dontDoAlone: 'Sie müssen es nicht allein machen. Wir verbinden Sie mit vertrauenswürdigen Fachleuten.', viewAllServices: 'Alle Dienstleistungen anzeigen', personalizedInfo: 'Möchten Sie personalisierte Informationen über', personalizedInfoDesc: 'Wir verbinden Sie mit lokalen Fachleuten.', airport: 'Flughafen', in: 'in', forExpatsIn: 'für Ausländer in Spanien', destinationNotFound: 'Reiseziel nicht gefunden', serviceNotFound: 'Dienstleistung nicht gefunden', sidebarTitle: 'Informationen anfordern', sidebarDesc: 'Wir verbinden Sie mit verifizierten Fachleuten in weniger als 24 Stunden.', formChange: 'Ändern', formBack: 'Zurück', formSuccessTitle: 'Anfrage gesendet!', formSuccessMsg: 'Wir werden Sie innerhalb von 24 Stunden kontaktieren', formDataProtected: 'Daten geschützt', formContinue: 'Weiter →', recommendation: 'Empfehlung',
     first30Days: 'Ihre ersten 30 Tage in', first30DaysDesc: 'Schritt-für-Schritt-Anleitung für Ihren ersten Monat. Keine Zeit verschwenden: Folgen Sie diesem Plan.', consulatesTitle: 'Konsulate und Botschaften', consulatesDesc: 'Nützliche konsularische Informationen für Ausländer.', consulatesDocTitle: 'Grundlegende Dokumente für konsularische Verfahren', workTitle: 'Arbeit und Unternehmertum', workSectors: 'Hauptsektoren', workWhereToFind: 'Wo Arbeit finden', workEntrepreneurship: 'Unternehmen gründen', entryConditionsTitle: 'Einreisebedingungen nach Spanien', entryWithoutVisa: 'Ohne Visum', entryWithVisa: 'Mit Visum', entryDocsRequired: 'Erforderliche Dokumente', borderRisksTitle: 'Risiken beim Grenzübertritt', borderCommonErrors: 'Häufige Fehler', borderDontDo: 'Was Sie NICHT tun sollten', borderAdvice: 'Ratschläge', residencyTitle: 'Legaler Aufenthalt und Staatsangehörigkeit', residencyTypes: 'Aufenthaltsarten', residencyNationality: 'Verfahren zur Staatsangehörigkeit', residencyRequirements: 'Anforderungen', integrationTitle: 'Praktische Integration', integrationAssociations: 'Hilfsorganisationen', integrationOnline: 'Online-Gemeinschaften', integrationApps: 'Nützliche Apps', integrationLanguage: 'Sprachkurse', checklistTitle: 'Checklisten', checklistBeforeTravel: 'Vor der Reise', checklistFirstDays: 'Erste Tage',     checklistProcedures: 'Verfahren', checklistIntegration: 'Integration', climate: 'Klima', utilities: 'Versorgung (Wasser, Strom, Internet)', insuranceBlockTitle: 'Krankenversicherung in', insuranceBlockDesc: 'Als Ausländer in Spanien benötigen Sie eine private Krankenversicherung ohne Zuzahlungen für Ihre Aufenthaltsverfahren. Wir vergleichen die besten Versicherer, um die Police zu finden, die alle Einwanderungsanforderungen erfüllt.', insuranceBlockCTA: 'Krankenversicherungen vergleichen', insuranceBlockBullet1: 'Ohne Zuzahlungen — anerkannt für Aufenthaltsverfahren', insuranceBlockBullet2: 'Volle Deckung ab dem ersten Tag', insuranceBlockBullet3: 'Akzeptiert von Konsulaten und Einwanderungsbehörden',
   },
   professionals: {
-    metaTitle: 'Kollaborateurs-Netzwerk - Health4Spain',
+    metaTitle: 'Kollaborateurs-Netzwerk',
     metaDesc: 'Treten Sie dem Health4Spain-Kollaborateurs-Netzwerk bei: Anwälte, Verwaltungsberater, Immobilien und weitere Dienstleistungen für Ausländer in Spanien. Ohne Provision, ohne Anmeldegebühr.',
     title: 'Kollaborateurs-Netzwerk',
     subtitle: 'Health4Spain erkennt den konkreten Bedarf jeder Person — nach Kategorie, Stadt und Sprache — und leitet ihn an das Kollaborateurs-Netzwerk der Gruppe weiter. Sie legen Ihre eigenen Konditionen mit jedem Kunden fest.',
@@ -1844,14 +1844,14 @@ const de: typeof es = {
     ctaDesc: 'Melden Sie sich beim COASEMED-Kollaborateurs-Netzwerk an. Ohne Vermittlungsprovision, ohne Anmeldegebühr.',
     ctaButton: 'Netzwerk Beitreten',
   },
-  quote: { metaTitle: 'Angebot | Health4Spain', metaDesc: 'Fordern Sie ein Angebot an.', title: 'Angebot' },
-  privacy: { metaTitle: 'Datenschutzrichtlinie | Health4Spain', metaDesc: 'Datenschutzrichtlinie.', title: 'Datenschutzrichtlinie', lastUpdate: 'Letzte Aktualisierung' },
-  terms: { metaTitle: 'AGB | Health4Spain', metaDesc: 'Allgemeine Geschäftsbedingungen.', title: 'Allgemeine Geschäftsbedingungen', lastUpdate: 'Letzte Aktualisierung' },
-  cookies: { metaTitle: 'Cookie-Richtlinie | Health4Spain', metaDesc: 'Cookie-Richtlinie.', title: 'Cookie-Richtlinie', lastUpdate: 'Letzte Aktualisierung' },
-  sitemap: { metaTitle: 'Seitenplan - Health4Spain', metaDesc: 'Vollständiger Seitenplan von Health4Spain.', title: 'Seitenplan' },
+  quote: { metaTitle: 'Angebot', metaDesc: 'Fordern Sie ein Angebot an.', title: 'Angebot' },
+  privacy: { metaTitle: 'Datenschutzrichtlinie', metaDesc: 'Datenschutzrichtlinie.', title: 'Datenschutzrichtlinie', lastUpdate: 'Letzte Aktualisierung' },
+  terms: { metaTitle: 'AGB', metaDesc: 'Allgemeine Geschäftsbedingungen.', title: 'Allgemeine Geschäftsbedingungen', lastUpdate: 'Letzte Aktualisierung' },
+  cookies: { metaTitle: 'Cookie-Richtlinie', metaDesc: 'Cookie-Richtlinie.', title: 'Cookie-Richtlinie', lastUpdate: 'Letzte Aktualisierung' },
+  sitemap: { metaTitle: 'Seitenplan', metaDesc: 'Vollständiger Seitenplan von Health4Spain.', title: 'Seitenplan' },
   notFound: { title: 'Seite nicht gefunden', desc: 'Entschuldigung, die gesuchte Seite existiert nicht.', backHome: 'Zurück zur Startseite', contactUs: 'Kontakt', popularPages: 'Beliebte Seiten:' },
   request: {
-    metaTitle: 'Informationen Anfordern | Health4Spain', metaDesc: 'Fordern Sie kostenlose Informationen an.', otherCity: 'Andere Stadt', loading: 'Laden...',
+    metaTitle: 'Informationen Anfordern', metaDesc: 'Fordern Sie kostenlose Informationen an.', otherCity: 'Andere Stadt', loading: 'Laden...',
     servicios: {
       seguros: 'Krankenversicherung',
       abogados: 'Anwälte',
@@ -2127,7 +2127,7 @@ const pt: typeof es = {
   footer: { description: 'A sua rota para se instalar em Espanha: o seguro de saúde fica a cargo de um agente licenciado, e para o resto (habitação, burocracia, advogados...) tem uma rede real de colaboradores. Sem custo no contacto.', services: 'Serviços', viewAllServices: 'Ver todos os serviços', mainDestinations: 'Destinos Principais', viewAllDestinations: 'Ver todos os destinos', company: 'Empresa', aboutUs: 'Sobre Nós', legal: 'Legal', privacy: 'Privacidade', terms: 'Termos', cookies: 'Cookies', followUs: 'Siga-nos', rights: 'Todos os direitos reservados.', copyrightLine: '©️ {year} Health4Spain — By COASEMED S.L.', madeIn: 'Feito com ❤️ em Espanha' },
   stickyCta: { text: 'Solicitar informação gratuita', subtext: 'Sem compromisso · Resposta em 24h' },
   contact: {
-    metaTitle: 'Contacto na Costa Blanca | Health4Spain', metaDesc: 'Contacte a Health4Spain. Ajudamo-lo a conectar-se com advogados, seguros, imobiliárias e gestorías verificados. Resposta em 24h. Sem custo para si.',
+    metaTitle: 'Contacto na Costa Blanca', metaDesc: 'Contacte a Health4Spain. Ajudamo-lo a conectar-se com advogados, seguros, imobiliárias e gestorías verificados. Resposta em 24h. Sem custo para si.',
     title: 'Contacto', heroTitle: 'Contacte a Health4Spain',
     subtitle: 'Estamos aqui para ajudá-lo. Diga-nos o que precisa e conectamos com os profissionais adequados.',
     response: 'Resposta', verified: 'Verificados',
@@ -2150,7 +2150,7 @@ const pt: typeof es = {
     ],
   },
   about: {
-    metaTitle: 'Sobre Nós - Health4Spain', metaDesc: 'A Health4Spain é tecnologia e marketing da COASEMED, S.L. Seguro de saúde: um mediador inscrito na DGSFP. O resto: uma rede real de colaboradores.',
+    metaTitle: 'Sobre Nós', metaDesc: 'A Health4Spain é tecnologia e marketing da COASEMED, S.L. Seguro de saúde: um mediador inscrito na DGSFP. O resto: uma rede real de colaboradores.',
     title: 'Sobre Nós', subtitle: 'a sua rota para se instalar em Espanha: o seguro de saúde a cargo de um mediador inscrito na DGSFP, e uma rede real de colaboradores para o resto.',
     intro: 'Só em 2025, a Espanha concedeu 108.253 autorizações de residência por estudos (OPI). Todos os anos, milhares de pessoas decidem estabelecer-se em Espanha. O processo pode ser complexo. A Health4Spain é uma marca da COASEMED, S.L., uma empresa de tecnologia e marketing digital — não somos mediadores de seguros nem consultores. O seu seguro de saúde é sempre analisado por um mediador inscrito na DGSFP, nunca pela COASEMED diretamente; para o resto, temos uma rede real de colaboradores: advogados, gestorías e imobiliárias.',
     mission: 'Missão', missionDesc: 'Simplificar a instalação em Espanha: o seu seguro, analisado por um mediador inscrito na DGSFP, e o resto, por uma rede real de colaboradores.', vision: 'Visão', visionDesc: 'Ser a plataforma de referência para estrangeiros.', values: 'Valores', valuesDesc: 'Transparência, clareza sobre quem faz o quê, e um «não» quando não podemos ajudar.',
@@ -2168,19 +2168,19 @@ const pt: typeof es = {
     readyCta: 'Pronto Para a Sua Nova Vida em Espanha?', readyCtaDesc: 'Junte-se a centenas de pessoas que já simplificaram o seu processo.', startNow: 'Começar Agora',
   },
   blog: {
-    metaTitle: 'Blog - Guias para Viver em Espanha | Health4Spain', metaDesc: 'Guias práticos, dicas e recursos para estrangeiros em Espanha: vistos, seguro de saúde, finanças, trâmites e guias de cidades para viver melhor.',
+    metaTitle: 'Blog - Guias para Viver em Espanha', metaDesc: 'Guias práticos, dicas e recursos para estrangeiros em Espanha: vistos, seguro de saúde, finanças, trâmites e guias de cidades para viver melhor.',
     title: 'Blog', subtitle: 'Guias, dicas e recursos para viver em Espanha', mostRead: 'Mais Lidos', categories: 'Categorias', allArticles: 'Todos os artigos', readMore: 'Ler mais', noArticles: 'Nenhum artigo publicado.', views: 'visualizações',
     needHelp: 'Precisa de ajuda para se estabelecer em Espanha?', needHelpDesc: 'Conectamos com profissionais verificados.', talkToExpert: 'Falar com um Especialista', relatedArticles: 'Artigos Relacionados', editorialTeam: 'Equipa Editorial', articleNotFound: 'Artigo não encontrado',
     categoryLabels: { 'guias-ciudad': 'Guias de Cidade', 'procedimientos': 'Procedimentos e Vistos', 'salud': 'Saúde e Bem-estar', 'finanzas': 'Finanças', 'vida-espana': 'Viver em Espanha' },
   },
-  destinations: { metaTitle: 'Destinos - Cidades para Viver em Espanha | Health4Spain', metaDesc: 'Descubra as melhores cidades de Espanha para estrangeiros.', title: 'Destinos', cityCount: 'cidades', professionals: 'Profissionais', servicesCount: 'Serviços', foreignPop: 'população estrangeira', cantFindCity: 'Não encontra a sua cidade?', selectPlaceholder: 'Escolha a sua cidade', zonaHeading: 'para que zona vem?', chooseCityDirectly: 'ou escolha diretamente a sua cidade' },
-  servicesPage: { metaTitle: 'Serviços para Estrangeiros em Espanha | Health4Spain', metaDesc: 'Encontre profissionais verificados.', title: 'Serviços', dontKnow: 'Não Sabe Do Que Precisa?', dontKnowDesc: 'Conte-nos a sua situação e orientamos sem compromisso.', response24h: 'Resposta em 24h', noCommitment: 'Sem compromisso' },
+  destinations: { metaTitle: 'Destinos - Cidades para Viver em Espanha', metaDesc: 'Descubra as melhores cidades de Espanha para estrangeiros.', title: 'Destinos', cityCount: 'cidades', professionals: 'Profissionais', servicesCount: 'Serviços', foreignPop: 'população estrangeira', cantFindCity: 'Não encontra a sua cidade?', selectPlaceholder: 'Escolha a sua cidade', zonaHeading: 'para que zona vem?', chooseCityDirectly: 'ou escolha diretamente a sua cidade' },
+  servicesPage: { metaTitle: 'Serviços para Estrangeiros em Espanha', metaDesc: 'Encontre profissionais verificados.', title: 'Serviços', dontKnow: 'Não Sabe Do Que Precisa?', dontKnowDesc: 'Conte-nos a sua situação e orientamos sem compromisso.', response24h: 'Resposta em 24h', noCommitment: 'Sem compromisso' },
   landingUI: {
     requestInfo: 'Solicitar informações', requestFreeInfo: 'Solicitar informações gratuitas', requestContact: 'Solicitar contacto', requestFreeAdvice: 'Solicitar aconselhamento gratuito', startNow: 'Começar agora', connectProf: 'Conectar com profissionais', noCommitment: 'Sem compromisso', free100: '100% gratuito', verifiedProf: 'Profissionais verificados', response24h: 'Resposta em 24h', inYourLang: 'Atendimento no seu idioma', needHelp: 'Precisa de ajuda com algum destes serviços?', faqs: 'Perguntas frequentes', readyToStart: 'Pronto para começar?', connectMsg: 'Conectamos com profissionais que falam o seu idioma', profVerifiedIn: 'Profissionais verificados que falam o seu idioma em', connectBestProf: 'Conectamos com os melhores profissionais de', livIn: 'Viver em', allYouNeed: 'Tudo o que precisa saber sobre viver em', asExpat: 'como estrangeiro', inhabitants: 'Habitantes', temperature: 'Temperatura', foreignPopulation: 'População estrangeira', sunDays: 'Dias de sol/ano', whyMoveTo: 'Porquê mudar-se para', mainAdvantages: 'Principais vantagens', bestZones: 'Melhores zonas para estrangeiros', chooseNeighborhood: 'Escolher o bairro certo é fundamental para a sua experiência em', costOfLiving: 'Custo de vida: Preços reais 2026', housingRent: 'Arrendamento de habitação', housingBuy: 'Compra de imóvel', foodGrocery: 'Alimentação e supermercado', transport: 'Transporte', essentialProcedures: 'Procedimentos essenciais', proceduresDesc: 'Estabelecer-se legalmente em Espanha requer vários procedimentos.', proceduresTip: 'Os procedimentos podem ser complexos. Conectamos com profissionais especializados.', readyToMove: 'Pronto para mudar-se?', readyToMoveDesc: 'Conectamos com profissionais verificados em cada passo.', startNewLife: 'Comece a sua nova vida em', dontDoAlone: 'Não tem de o fazer sozinho. Conectamos com profissionais de confiança.', viewAllServices: 'Ver todos os serviços', personalizedInfo: 'Quer informações personalizadas sobre', personalizedInfoDesc: 'Conectamos com profissionais locais.', airport: 'Aeroporto', in: 'em', forExpatsIn: 'para Estrangeiros em Espanha', destinationNotFound: 'Destino não encontrado', serviceNotFound: 'Serviço não encontrado', sidebarTitle: 'Solicitar informações', sidebarDesc: 'Conectamos com profissionais verificados em menos de 24 horas.', formChange: 'Alterar', formBack: 'Voltar', formSuccessTitle: 'Pedido enviado!', formSuccessMsg: 'Entraremos em contacto consigo dentro de 24 horas', formDataProtected: 'Dados protegidos', formContinue: 'Continuar →', recommendation: 'Recomendação',
     first30Days: 'Os seus primeiros 30 dias em', first30DaysDesc: 'Guia passo a passo para o seu primeiro mês. Não perca tempo: siga este plano.', consulatesTitle: 'Consulados e embaixadas', consulatesDesc: 'Informação consular útil para estrangeiros.', consulatesDocTitle: 'Documentos básicos para procedimentos consulares', workTitle: 'Trabalho e empreendedorismo', workSectors: 'Setores principais', workWhereToFind: 'Onde procurar emprego', workEntrepreneurship: 'Empreender', entryConditionsTitle: 'Condições de entrada em Espanha', entryWithoutVisa: 'Sem visto', entryWithVisa: 'Com visto', entryDocsRequired: 'Documentos necessários', borderRisksTitle: 'Riscos na passagem da fronteira', borderCommonErrors: 'Erros comuns', borderDontDo: 'O que NÃO fazer', borderAdvice: 'Conselhos', residencyTitle: 'Residência legal e nacionalidade', residencyTypes: 'Tipos de residência', residencyNationality: 'Processo de nacionalidade', residencyRequirements: 'Requisitos', integrationTitle: 'Integração prática', integrationAssociations: 'Associações de apoio', integrationOnline: 'Comunidades online', integrationApps: 'Apps úteis', integrationLanguage: 'Cursos de idiomas', checklistTitle: 'Checklists', checklistBeforeTravel: 'Antes de viajar', checklistFirstDays: 'Primeiros dias',     checklistProcedures: 'Procedimentos', checklistIntegration: 'Integração', climate: 'Clima', utilities: 'Serviços (água, eletricidade, internet)', insuranceBlockTitle: 'Seguro de saúde em', insuranceBlockDesc: 'Como estrangeiro em Espanha precisa de um seguro de saúde privado sem co-pagamentos para os seus trâmites de residência. Comparamos as melhores seguradoras para encontrar a apólice que cumpre os requisitos de imigração.', insuranceBlockCTA: 'Comparar seguros de saúde', insuranceBlockBullet1: 'Sem co-pagamentos — aceite para trâmites de residência', insuranceBlockBullet2: 'Cobertura completa desde o primeiro dia', insuranceBlockBullet3: 'Aceite por consulados e imigração',
   },
   professionals: {
-    metaTitle: 'Rede de Colaboradores - Health4Spain',
+    metaTitle: 'Rede de Colaboradores',
     metaDesc: 'Junte-se à rede de colaboradores da Health4Spain: advogados, gestorias, imobiliárias e outros serviços para estrangeiros em Espanha. Sem comissão, sem taxa de adesão.',
     title: 'Rede de Colaboradores',
     subtitle: 'A Health4Spain deteta a necessidade real de cada pessoa — por categoria, cidade e idioma — e encaminha-a para a rede de colaboradores do grupo. Você define as suas próprias condições com cada cliente.',
@@ -2210,14 +2210,14 @@ const pt: typeof es = {
     ctaDesc: 'Adira à rede de colaboradores da COASEMED. Sem comissão de intermediação, sem taxa de adesão.',
     ctaButton: 'Aderir à Rede',
   },
-  quote: { metaTitle: 'Orçamento | Health4Spain', metaDesc: 'Solicite um orçamento.', title: 'Orçamento' },
-  privacy: { metaTitle: 'Política de Privacidade | Health4Spain', metaDesc: 'Política de privacidade.', title: 'Política de Privacidade', lastUpdate: 'Última atualização' },
-  terms: { metaTitle: 'Termos e Condições | Health4Spain', metaDesc: 'Termos e condições.', title: 'Termos e Condições', lastUpdate: 'Última atualização' },
-  cookies: { metaTitle: 'Política de Cookies | Health4Spain', metaDesc: 'Política de cookies.', title: 'Política de Cookies', lastUpdate: 'Última atualização' },
-  sitemap: { metaTitle: 'Mapa do Site - Health4Spain', metaDesc: 'Mapa completo do site Health4Spain.', title: 'Mapa do Site' },
+  quote: { metaTitle: 'Orçamento', metaDesc: 'Solicite um orçamento.', title: 'Orçamento' },
+  privacy: { metaTitle: 'Política de Privacidade', metaDesc: 'Política de privacidade.', title: 'Política de Privacidade', lastUpdate: 'Última atualização' },
+  terms: { metaTitle: 'Termos e Condições', metaDesc: 'Termos e condições.', title: 'Termos e Condições', lastUpdate: 'Última atualização' },
+  cookies: { metaTitle: 'Política de Cookies', metaDesc: 'Política de cookies.', title: 'Política de Cookies', lastUpdate: 'Última atualização' },
+  sitemap: { metaTitle: 'Mapa do Site', metaDesc: 'Mapa completo do site Health4Spain.', title: 'Mapa do Site' },
   notFound: { title: 'Página não encontrada', desc: 'Desculpe, a página que procura não existe.', backHome: 'Voltar ao início', contactUs: 'Contactar', popularPages: 'Páginas populares:' },
   request: {
-    metaTitle: 'Solicitar Informação | Health4Spain', metaDesc: 'Solicite informação gratuita.', otherCity: 'Outra cidade', loading: 'Carregando...',
+    metaTitle: 'Solicitar Informação', metaDesc: 'Solicite informação gratuita.', otherCity: 'Outra cidade', loading: 'Carregando...',
     servicios: {
       seguros: 'Seguro de Saúde',
       abogados: 'Advogados',
