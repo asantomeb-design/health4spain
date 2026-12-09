@@ -33,9 +33,9 @@ export default function ContactPage() {
           <h1 className="mb-4" style={{ lineHeight: '0.95' }}>{t.contact.heroTitle}</h1>
           <p className="text-lg md:text-xl text-gray-600 mb-6 max-w-2xl">{t.contact.subtitle}</p>
           <div className="flex gap-6 md:gap-8 mb-6 pt-4 border-t border-gray-300">
-            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">24h</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.contact.response}</div></div>
-            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">0€</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cost}</div></div>
-            <div><div className="text-3xl md:text-4xl font-bold text-accent mb-1">100%</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.contact.verified}</div></div>
+            <div><div className="text-3xl md:text-4xl font-bold text-secondary mb-1">24h</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.contact.response}</div></div>
+            <div><div className="text-3xl md:text-4xl font-bold text-secondary mb-1">0€</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cost}</div></div>
+            <div><div className="text-3xl md:text-4xl font-bold text-secondary mb-1">5</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.contact.verified}</div></div>
           </div>
         </div>
       </section>
@@ -49,18 +49,18 @@ export default function ContactPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <a href={`mailto:${CONTACT_INFO.email}`} className="profile-card group hover:border-accent transition-all">
-              <div className="mb-4"><svg className="w-12 h-12 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg></div>
+              <div className="mb-4"><svg className="w-12 h-12 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg></div>
               <h3 className="text-xl font-bold mb-2">{t.contact.email}</h3>
-              <p className="text-accent text-lg mb-3">{CONTACT_INFO.email}</p>
+              <p className="text-secondary text-lg mb-3">{CONTACT_INFO.email}</p>
               <p className="text-sm text-gray-600">{t.contact.emailDesc}</p>
-              <div className="mt-4 text-sm text-accent group-hover:translate-x-2 transition-transform inline-flex items-center gap-1">{t.contact.sendEmail} →</div>
+              <div className="mt-4 text-sm text-secondary group-hover:translate-x-2 transition-transform inline-flex items-center gap-1">{t.contact.sendEmail} →</div>
             </a>
             <Link href="/de/anfrage" className="profile-card group hover:border-accent transition-all">
-              <div className="mb-4"><svg className="w-12 h-12 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></div>
+              <div className="mb-4"><svg className="w-12 h-12 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></div>
               <h3 className="text-xl font-bold mb-2">{t.contact.onlineForm}</h3>
-              <p className="text-accent text-lg mb-3">{t.contact.structuredRequest}</p>
+              <p className="text-secondary text-lg mb-3">{t.contact.structuredRequest}</p>
               <p className="text-sm text-gray-600">{t.contact.onlineFormDesc}</p>
-              <div className="mt-4 text-sm text-accent group-hover:translate-x-2 transition-transform inline-flex items-center gap-1">{t.contact.goToForm} →</div>
+              <div className="mt-4 text-sm text-secondary group-hover:translate-x-2 transition-transform inline-flex items-center gap-1">{t.contact.goToForm} →</div>
             </Link>
           </div>
         </div>

@@ -53,15 +53,15 @@ export default function ContactoPage() {
           </p>
           <div className="flex gap-6 md:gap-8 mb-6 pt-4 border-t border-gray-300">
             <div>
-              <div className="text-3xl md:text-4xl font-bold text-accent mb-1">24h</div>
+              <div className="text-3xl md:text-4xl font-bold text-secondary mb-1">24h</div>
               <div className="text-xs uppercase tracking-widest text-gray-500">{t.contact.response}</div>
             </div>
             <div>
-              <div className="text-3xl md:text-4xl font-bold text-accent mb-1">0€</div>
+              <div className="text-3xl md:text-4xl font-bold text-secondary mb-1">0€</div>
               <div className="text-xs uppercase tracking-widest text-gray-500">{t.home.cost}</div>
             </div>
             <div>
-              <div className="text-3xl md:text-4xl font-bold text-accent mb-1">100%</div>
+              <div className="text-3xl md:text-4xl font-bold text-secondary mb-1">5</div>
               <div className="text-xs uppercase tracking-widest text-gray-500">{t.contact.verified}</div>
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function ContactoPage() {
             </p>
             <div className="flex flex-wrap gap-4 text-sm text-gray-600 mt-6 pt-4 border-t border-gray-200">
               <div className="flex items-center gap-2">
-                <svg className="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-secondary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
                 <span><strong>{t.contact.clients}:</strong> {t.contact.clientsDesc}</span>
@@ -99,16 +99,16 @@ export default function ContactoPage() {
               className="profile-card group hover:border-accent transition-all"
             >
               <div className="mb-4">
-                <svg className="w-12 h-12 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-12 h-12 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
               <h3 className="text-xl font-bold mb-2">{t.contact.email}</h3>
-              <p className="text-accent text-lg mb-3">{CONTACT_INFO.email}</p>
+              <p className="text-secondary text-lg mb-3">{CONTACT_INFO.email}</p>
               <p className="text-sm text-gray-600">
                 {t.contact.emailDesc}
               </p>
-              <div className="mt-4 text-sm text-accent group-hover:translate-x-2 transition-transform inline-flex items-center gap-1">
+              <div className="mt-4 text-sm text-secondary group-hover:translate-x-2 transition-transform inline-flex items-center gap-1">
                 {t.contact.sendEmail} →
               </div>
             </a>
@@ -119,16 +119,16 @@ export default function ContactoPage() {
               className="profile-card group hover:border-accent transition-all"
             >
               <div className="mb-4">
-                <svg className="w-12 h-12 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-12 h-12 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               </div>
               <h3 className="text-xl font-bold mb-2">{t.contact.onlineForm}</h3>
-              <p className="text-accent text-lg mb-3">{t.contact.structuredRequest}</p>
+              <p className="text-secondary text-lg mb-3">{t.contact.structuredRequest}</p>
               <p className="text-sm text-gray-600">
                 {t.contact.onlineFormDesc}
               </p>
-              <div className="mt-4 text-sm text-accent group-hover:translate-x-2 transition-transform inline-flex items-center gap-1">
+              <div className="mt-4 text-sm text-secondary group-hover:translate-x-2 transition-transform inline-flex items-center gap-1">
                 {t.contact.goToForm} →
               </div>
             </Link>
@@ -150,7 +150,7 @@ export default function ContactoPage() {
           <div className="max-w-2xl mx-auto">
             <div>
               <div className="flex items-center gap-3 mb-8">
-                <svg className="w-12 h-12 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-12 h-12 text-secondary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
                 <h3 className="text-2xl font-bold">{t.contact.ifClient}</h3>
@@ -214,7 +214,7 @@ export default function ContactoPage() {
               }
             ].map((item, i) => (
               <div key={i} className="text-center">
-                <div className="inline-flex items-center justify-center mb-4 text-accent">
+                <div className="inline-flex items-center justify-center mb-4 text-secondary">
                   {item.icon}
                 </div>
                 <h3 className="text-lg font-bold mb-2">{item.title}</h3>

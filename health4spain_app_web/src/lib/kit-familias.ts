@@ -45,7 +45,7 @@ export interface KitItem {
 }
 
 export type IconoFamiliaKey =
-  | 'casa' | 'pata' | 'wifi' | 'sello' | 'balanza' | 'documento' | 'coche' | 'corazon' | 'spa' | 'tijeras' | 'pesa' | 'comunidad';
+  | 'casa' | 'pata' | 'wifi' | 'sello' | 'balanza' | 'documento' | 'coche' | 'corazon' | 'spa' | 'tijeras' | 'pesa' | 'comunidad' | 'escudo';
 
 export interface Familia {
   id: string;
