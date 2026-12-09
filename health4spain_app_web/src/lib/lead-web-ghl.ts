@@ -16,8 +16,8 @@
  *   4. Una tarea «Llamar a …» asignada a ese usuario con vencimiento en 1 hora, y una nota
  *      con todo lo que ha escrito: es lo que hace que le salte el aviso en la app de GHL.
  *
- * Usuario del aviso: GHL_AVISO_USER_ID si está puesto; si no, el único usuario de la location
- * (Adol confirmó el 09/12 que es el único que trabaja los leads). Nunca lanza.
+ * Usuario del aviso: GHL_AVISO_USER_ID si está puesto; si no, USUARIO_AVISO_POR_DEFECTO (Adol).
+ * Nunca lanza.
  */
 import {
   CAMPO,
@@ -94,6 +94,12 @@ export function fichaDeLead(l: LeadWeb): FichaChat {
   };
 }
 
+/** 09/12/2026: el token H4S_GHL_TOKEN no tiene permiso para listar usuarios (401). En la location
+ * hay 3 usuarios con cosas asignadas; este es el que lleva la mayoría de oportunidades y al que
+ * GHL ya asigna las del chat Mar-IA. Adol dijo que es el único que trabaja los leads. Si fuera
+ * otro, basta con poner GHL_AVISO_USER_ID en Vercel, sin tocar código. */
+export const USUARIO_AVISO_POR_DEFECTO = 'pt8LNErvVheaKidYvtrM';
+
 let usuarioCache: string | null | undefined;
 
 /** Usuario que recibe el aviso. Lo busca una vez por instancia. */
@@ -105,11 +111,10 @@ export async function usuarioAviso(env: EnvLeadWeb, cab: Record<string, string>,
     const users: { id: string; name?: string; deleted?: boolean }[] = (await r.json().catch(() => ({})))?.users || [];
     const activos = users.filter((u) => !u.deleted);
     if (!r.ok) console.error('[Form→GHL] No se pudo leer la lista de usuarios', r.status);
-    else if (activos.length !== 1) console.error('[Form→GHL] Hay', activos.length, 'usuarios en la location: pon GHL_AVISO_USER_ID para elegir a quién avisar');
-    usuarioCache = activos.length === 1 ? activos[0].id : null;
+    usuarioCache = activos.length === 1 ? activos[0].id : USUARIO_AVISO_POR_DEFECTO;
   } catch (e) {
     console.error('[Form→GHL] Error leyendo usuarios', e);
-    usuarioCache = null;
+    usuarioCache = USUARIO_AVISO_POR_DEFECTO;
   }
   return usuarioCache;
 }
