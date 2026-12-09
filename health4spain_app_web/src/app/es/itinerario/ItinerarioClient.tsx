@@ -43,15 +43,15 @@ const BODY_HTML = `
               <source src="/itinerario/hero-reel-visado.mp4" type="video/mp4">
             </video>
             <div class="rl-copy">
-              <span class="rl-eyebrow">visado para españa</span>
-              <div class="rl-tt">hoy, miles de personas<br>preparan su <em>visado</em><br>para españa.</div>
+              <span class="rl-eyebrow">visado para España</span>
+              <div class="rl-tt">hoy, miles de personas<br>preparan su <em>visado</em><br>para España.</div>
               <span class="rl-link">dato: 108.253 autorizaciones de estancia por estudios en 2025, fuente OPI</span>
             </div>
           </div>
           <div class="ph-row">
             <a class="ph ph-b" href="#kit" aria-label="ver tu kit de supervivencia: NIE, piso, banco, empadronamiento">
               <div class="ph-copy">
-                <div class="ph-tt">primer año en españa:<br>nie, piso, banco,<br>papeleo <em>infinito</em></div>
+                <div class="ph-tt">primer año en España:<br>NIE, piso, banco,<br>papeleo <em>infinito</em></div>
                 <span class="ph-sub">→ tu kit al llegar: paso a paso de cada trámite</span>
               </div>
             </a>
@@ -272,7 +272,7 @@ const BODY_HTML = `
   <section class="section" id="carrera">
     <div class="container">
       <span class="eyebrow">si vienes a estudiar</span>
-      <h2 style="margin-bottom:0.5rem;">buscador de tu carrera en españa</h2>
+      <h2 style="margin-bottom:0.5rem;">buscador de tu carrera en España</h2>
       <p class="lead" style="margin-bottom:1.5rem;max-width:40rem;">elige tu rama de estudios y te llevamos al catálogo oficial de másters, a las becas reales y a los pasos exactos para homologar tu título.</p>
       <div class="carrera-box">
         <div class="carrera-step" id="carreraStep1">
@@ -293,7 +293,7 @@ const BODY_HTML = `
         <div class="carrera-result" id="carreraResult" style="display:none;"></div>
       </div>
       <div class="carrera-homolog">
-        <h3 style="margin-bottom:0.6rem;">cómo se homologa un título extranjero en españa</h3>
+        <h3 style="margin-bottom:0.6rem;">cómo se homologa un título extranjero en España</h3>
         <ol class="carrera-steps">
           <li><strong>legaliza o apostilla</strong> tu título en tu país de origen (Convenio de La Haya si tu país lo firmó).</li>
           <li><strong>traducción jurada</strong> al español por traductor/a jurado reconocido por el Ministerio de Asuntos Exteriores.</li>

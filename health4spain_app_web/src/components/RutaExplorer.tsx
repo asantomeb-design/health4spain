@@ -257,7 +257,7 @@ function CarreraFinder({ ciudad, requestUrl, t, locale }: { ciudad: string; requ
           así que se oculta en los otros 4 en vez de enseñar español suelto. */}
       {locale === 'es' && (
         <div className="carrera-homolog">
-          <h3 style={{ marginBottom: '0.6rem' }}>cómo se homologa un título extranjero en españa</h3>
+          <h3 style={{ marginBottom: '0.6rem' }}>cómo se homologa un título extranjero en España</h3>
           <ol className="carrera-steps">
             <li><strong>legaliza o apostilla</strong> tu título en tu país de origen (Convenio de La Haya si lo firmó).</li>
             <li><strong>traducción jurada</strong> al español por traductor/a jurado reconocido por Asuntos Exteriores.</li>

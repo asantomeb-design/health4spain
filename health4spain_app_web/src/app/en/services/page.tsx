@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import HeroTrustCards from '@/components/HeroTrustCards';
 import { Metadata } from 'next';
 import { getServicios } from '@/lib/services';
 import { getCiudades } from '@/lib/ciudades';
@@ -53,7 +54,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: { c
     <div id="itin-root">
 
       <section className="hero">
-        <div className="container">
+        <div className="container hero-grid">
           <div className="hero-copy">
             <span className="eyebrow">services{ciudad ? ` · ${ciudad}` : ''}</span>
             <h1>{t.servicesPage.title}</h1>
@@ -69,25 +70,20 @@ export default async function ServicesPage({ searchParams }: { searchParams: { c
                 <div className="lbl">{t.destinations.servicesCount}</div>
               </div>
               <div className="stat">
-                <div className="num">150+</div>
-                <div className="lbl">{t.destinations.professionals}</div>
+                <div className="num">0 €</div>
+                <div className="lbl">{t.destinations.costContact}</div>
+              </div>
+              <div className="stat">
+                <div className="num">5</div>
+                <div className="lbl">{t.destinations.languagesLabel}</div>
               </div>
               <div className="stat">
                 <div className="num">{ciudades.length}</div>
                 <div className="lbl">{t.destinations.cityCount}</div>
               </div>
             </div>
-            <div className="trust-strip">
-              <span className="trust-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></svg>
-                <span>{t.servicesPage.response24h}</span>
-              </span>
-              <span className="trust-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>
-                <span>{t.servicesPage.noCommitment}</span>
-              </span>
-            </div>
           </div>
+          <HeroTrustCards locale={LOCALE} requestHref={`/${LOCALE}/${r.request}${qCiudad}`} />
         </div>
       </section>
 
@@ -142,7 +138,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: { c
         <div className="container">
           <div className="carrera-homolog">
             <span className="eyebrow">if you&apos;re coming to study or work</span>
-            <h2 style={{ marginBottom: '0.6rem' }}>how to get a foreign degree recognised in spain</h2>
+            <h2 style={{ marginBottom: '0.6rem' }}>how to get a foreign degree recognised in Spain</h2>
             <ol className="carrera-steps">
               <li><strong>legalise or apostille</strong> your degree in your home country (Hague Convention, if your country signed it).</li>
               <li><strong>sworn translation</strong> into Spanish by a sworn translator recognised by the Ministry of Foreign Affairs.</li>

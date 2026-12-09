@@ -90,14 +90,16 @@ export default async function DestinosPage() {
   return (
     <div id="itin-root">
 
-      {/* Hero — mismo patrón que /es */}
-      <section className="hero">
-        <div className="container">
+      {/* Hero con el mapa a la derecha (09/12/2026): mismo patrón que /es,
+          sin hueco vacío. Pinchar una capital abre su provincia en el listado
+          de abajo y hace scroll hasta ahí — no manda a /es/ruta. */}
+      <DestinosMapaYListado
+        hero={
           <div className="hero-copy">
             <span className="eyebrow">destinos</span>
             <h1>{t.destinations.title}</h1>
             <p className="lead">
-              {ciudades.length} ciudades españolas con red de colaboradores verificada. Monta tu ruta de residencia o estudios desde la tuya.
+              {ciudades.length} ciudades españolas donde te ayudamos a montar tu ruta de residencia o estudios.
             </p>
             <div className="hero-ctas">
               <Link href={`/${LOCALE}/${r.request}`} className="btn">{t.home.requestInfo}</Link>
@@ -108,23 +110,20 @@ export default async function DestinosPage() {
                 <div className="lbl">{t.destinations.cityCount}</div>
               </div>
               <div className="stat">
-                <div className="num">150+</div>
-                <div className="lbl">{t.destinations.professionals}</div>
-              </div>
-              <div className="stat">
                 <div className="num">{servicios.length}</div>
                 <div className="lbl">{t.destinations.servicesCount}</div>
               </div>
+              <div className="stat">
+                <div className="num">0 €</div>
+                <div className="lbl">{t.destinations.costContact}</div>
+              </div>
+              <div className="stat">
+                <div className="num">5</div>
+                <div className="lbl">{t.destinations.languagesLabel}</div>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Tu zona (mapa) + listado por provincia, unidos: pinchar una capital
-          en el mapa abre esa provincia en el listado y hace scroll hasta ahí
-          — no manda a /es/ruta, ese es el flujo del itinerario, no el de
-          explorar Destinos. */}
-      <DestinosMapaYListado
+        }
         breadcrumbs={
           <Breadcrumbs items={[
             { label: t.common.breadcrumbHome, href: `/${LOCALE}` },

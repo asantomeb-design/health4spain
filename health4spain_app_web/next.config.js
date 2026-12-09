@@ -61,6 +61,18 @@ const nextConfig = {
         destination: 'https://coasemed.com/colaboradores.html',
         permanent: true,
       },
+      // Restos B2B (presupuesto web + directorio de profesionales) fuera de la web B2C (decisión de Adol 09/12/2026):
+      // el alta y la oferta a profesionales viven en coasemed.com, igual que /es/partners.
+      { source: '/es/presupuesto', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
+      { source: '/es/profesionales', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
+      { source: '/en/professionals', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
+      { source: '/en/quote', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
+      { source: '/fr/professionnels', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
+      { source: '/fr/devis', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
+      { source: '/de/fachleute', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
+      { source: '/de/angebot', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
+      { source: '/pt/profissionais', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
+      { source: '/pt/orcamento', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
       {
         // El itinerario pasa a ser la home (01/12/2026): ya no es una página aparte,
         // evita las dos puertas de entrada duplicadas que generaban confusión.
