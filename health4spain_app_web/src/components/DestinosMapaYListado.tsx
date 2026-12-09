@@ -91,7 +91,7 @@ export default function DestinosMapaYListado({
     <>
       {hero ? (
         <section className="hero">
-          <div className="container hero-grid" style={{ alignItems: 'center' }}>
+          <div className="container hero-grid hero-grid--mapa" style={{ alignItems: 'center' }}>
             {hero}
             <div>
               <h2 style={{ fontSize: 'var(--fs-lg)', margin: '0 0 0.75rem' }}>{zonaHeading}</h2>

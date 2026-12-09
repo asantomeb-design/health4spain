@@ -6,11 +6,11 @@ import { ROUTES, type Locale } from '@/lib/routes';
 // hero quedaba con un hueco vacío a la derecha. Reutiliza las tarjetas de
 // confianza de la portada (.hero-pair-info + a.trust-card), sin CSS nuevo.
 const PRIVACY_LABEL: Record<Locale, string> = {
-  es: 'datos protegidos (RGPD)',
-  en: 'your data protected (GDPR)',
-  fr: 'données protégées (RGPD)',
+  es: 'Datos protegidos (RGPD)',
+  en: 'Your data protected (GDPR)',
+  fr: 'Données protégées (RGPD)',
   de: 'Daten geschützt (DSGVO)',
-  pt: 'dados protegidos (RGPD)',
+  pt: 'Dados protegidos (RGPD)',
 };
 
 export default function HeroTrustCards({ locale, requestHref }: { locale: Locale; requestHref: string }) {
