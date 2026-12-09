@@ -221,12 +221,12 @@ export const COMMON_TEXTS = {
     },
     trust: {
       free: '100% gratis',
-      response: 'Respuesta en 24h',
+      response: 'Respuesta en 48h',
       verified: 'Profesionales verificados',
       language: 'En tu idioma',
     },
     form: {
-      success: '¡Recibido! Te contactaremos en menos de 24 horas.',
+      success: '¡Recibido! Te contactaremos en menos de 48 horas.',
       error: 'Error al enviar. Por favor, inténtalo de nuevo.',
     },
   },
@@ -238,12 +238,12 @@ export const COMMON_TEXTS = {
     },
     trust: {
       free: '100% free',
-      response: 'Response in 24h',
+      response: 'Response in 48h',
       verified: 'Verified professionals',
       language: 'In your language',
     },
     form: {
-      success: "Received! We'll contact you within 24 hours.",
+      success: "Received! We'll contact you within 48 hours.",
       error: 'Error sending. Please try again.',
     },
   },

@@ -40,7 +40,7 @@ function respuestaFalsoExito() {
   return NextResponse.json(
     {
       success: true,
-      message: 'Solicitud recibida. Te contactaremos en menos de 24 horas.',
+      message: 'Solicitud recibida. Te contactaremos en menos de 48 horas.',
       data: { id: null },
     },
     { status: 201 }
@@ -246,7 +246,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: 'Solicitud recibida. Te contactaremos en menos de 24 horas.',
+      message: 'Solicitud recibida. Te contactaremos en menos de 48 horas.',
       data: { id: data.id }, // Solo devolvemos el ID por privacidad
     }, { status: 201 });
     
