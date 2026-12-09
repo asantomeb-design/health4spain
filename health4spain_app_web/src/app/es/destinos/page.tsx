@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { getCiudades } from '@/lib/ciudades';
+import { getServicios } from '@/lib/services';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import DestinosMapaYListado from '@/components/DestinosMapaYListado';
 import { getDictionary } from '@/lib/dictionaries';
@@ -62,7 +63,7 @@ export const metadata: Metadata = {
 };
 
 export default async function DestinosPage() {
-  const ciudades = await getCiudades();
+  const [ciudades, servicios] = await Promise.all([getCiudades(), getServicios(LOCALE)]);
 
   // Agrupar por región/provincia: Región de Murcia y Provincia de Alicante
   const porRegion = ciudades.reduce<Record<string, { nombre: string; slug: string; porcentaje_extranjeros?: number }[]>>(
@@ -111,7 +112,7 @@ export default async function DestinosPage() {
                 <div className="lbl">{t.destinations.professionals}</div>
               </div>
               <div className="stat">
-                <div className="num">1</div>
+                <div className="num">{servicios.length}</div>
                 <div className="lbl">{t.destinations.servicesCount}</div>
               </div>
             </div>
