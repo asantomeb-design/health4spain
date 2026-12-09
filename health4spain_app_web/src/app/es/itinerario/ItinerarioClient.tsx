@@ -33,7 +33,7 @@ const BODY_HTML = `
           </div>
           <div class="trust-strip">
             <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>red de colaboradores verificada</span></span>
-            <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>respuesta en menos de 24h laborables</span></span>
+            <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>respuesta en menos de 48h laborables</span></span>
             <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>tus datos, protegidos (RGPD)</span></span>
           </div>
         </div>
@@ -43,15 +43,15 @@ const BODY_HTML = `
               <source src="/itinerario/hero-reel-visado.mp4" type="video/mp4">
             </video>
             <div class="rl-copy">
-              <span class="rl-eyebrow">visado para españa</span>
-              <div class="rl-tt">hoy, miles de personas<br>preparan su <em>visado</em><br>para españa.</div>
+              <span class="rl-eyebrow">visado para España</span>
+              <div class="rl-tt">hoy, miles de personas<br>preparan su <em>visado</em><br>para España.</div>
               <span class="rl-link">dato: 108.253 autorizaciones de estancia por estudios en 2025, fuente OPI</span>
             </div>
           </div>
           <div class="ph-row">
             <a class="ph ph-b" href="#kit" aria-label="ver tu kit de supervivencia: NIE, piso, banco, empadronamiento">
               <div class="ph-copy">
-                <div class="ph-tt">primer año en españa:<br>nie, piso, banco,<br>papeleo <em>infinito</em></div>
+                <div class="ph-tt">primer año en España:<br>NIE, piso, banco,<br>papeleo <em>infinito</em></div>
                 <span class="ph-sub">→ tu kit al llegar: paso a paso de cada trámite</span>
               </div>
             </a>
@@ -272,7 +272,7 @@ const BODY_HTML = `
   <section class="section" id="carrera">
     <div class="container">
       <span class="eyebrow">si vienes a estudiar</span>
-      <h2 style="margin-bottom:0.5rem;">buscador de tu carrera en españa</h2>
+      <h2 style="margin-bottom:0.5rem;">buscador de tu carrera en España</h2>
       <p class="lead" style="margin-bottom:1.5rem;max-width:40rem;">elige tu rama de estudios y te llevamos al catálogo oficial de másters, a las becas reales y a los pasos exactos para homologar tu título.</p>
       <div class="carrera-box">
         <div class="carrera-step" id="carreraStep1">
@@ -293,7 +293,7 @@ const BODY_HTML = `
         <div class="carrera-result" id="carreraResult" style="display:none;"></div>
       </div>
       <div class="carrera-homolog">
-        <h3 style="margin-bottom:0.6rem;">cómo se homologa un título extranjero en españa</h3>
+        <h3 style="margin-bottom:0.6rem;">cómo se homologa un título extranjero en España</h3>
         <ol class="carrera-steps">
           <li><strong>legaliza o apostilla</strong> tu título en tu país de origen (Convenio de La Haya si tu país lo firmó).</li>
           <li><strong>traducción jurada</strong> al español por traductor/a jurado reconocido por el Ministerio de Asuntos Exteriores.</li>
@@ -325,7 +325,7 @@ const BODY_HTML = `
     <div class="container" style="max-width:34rem;">
       <img src="/itinerario/h4s-logo.png" alt="Health4Spain" width="709" height="109" class="brand-logo" style="filter:brightness(0) invert(1);" />
       <h2 style="margin-bottom:1rem;">aquí te ayudamos con todo. el seguro te lo resuelve un agente.</h2>
-      <p class="lead" style="color:rgba(255,255,255,0.8);margin:0 auto 1.5rem;">la carpeta, la zona, el kit, tu carrera — te conectamos con quien lo resuelve. para el seguro de salud te pasamos con un agente, sin coste por el contacto. respuesta en 24 horas.</p>
+      <p class="lead" style="color:rgba(255,255,255,0.8);margin:0 auto 1.5rem;">la carpeta, la zona, el kit, tu carrera — te conectamos con quien lo resuelve. para el seguro de salud te pasamos con un agente, sin coste por el contacto. respuesta en 48 horas.</p>
       <div class="confianza-row">
         <div class="confianza-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg></span><p>a quien te atiende lo verificamos nosotros antes: profesional registrado, nunca un desconocido</p></div>
         <div class="confianza-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5 5-5"/></svg></span><p>todo en el mismo sitio: carpeta, trámites, kit, seguro — sin ir de un lado a otro</p></div>
@@ -377,7 +377,7 @@ const BODY_HTML = `
           <label class="lead-consent"><input type="checkbox" id="leadConsiente" data-field="contact.consentimiento_poltica_de_privacidad" required><span>acepto la <a href="https://coasemed.com" target="_blank" rel="noopener" style="color:var(--color-blue);">política de privacidad</a> para que podamos ponerte en contacto con el agente</span></label>
         </div>
         <div class="lead-step" data-step="ok">
-          <div class="lead-ok"><svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5 5-5"/></svg><h3>hecho</h3><p class="sub">en menos de 24 horas te escribe el agente de tu zona. gracias.</p></div>
+          <div class="lead-ok"><svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5 5-5"/></svg><h3>hecho</h3><p class="sub">en menos de 48 horas te escribe el agente de tu zona. gracias.</p></div>
         </div>
         <div class="lead-nav" id="leadNav">
           <button type="button" class="ant" id="leadAnterior" style="visibility:hidden;">← atrás</button>

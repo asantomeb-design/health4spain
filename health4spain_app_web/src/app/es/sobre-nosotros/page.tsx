@@ -53,7 +53,7 @@ export default async function SobreNosotrosPage() {
           <h1 className="mb-4" style={{ lineHeight: '0.95' }}>{t.about.title}</h1>
           <p className="text-lg md:text-xl text-gray-600 mb-6 max-w-2xl">{t.about.subtitle}</p>
           <div className="flex gap-6 md:gap-8 mb-6 pt-4 border-t border-gray-300">
-            <div><div className="text-3xl md:text-4xl font-bold text-accent-700 mb-1">150+</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.professionals}</div></div>
+            <div><div className="text-3xl md:text-4xl font-bold text-accent-700 mb-1">5</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.languagesLabel}</div></div>
             <div><div className="text-3xl md:text-4xl font-bold text-accent-700 mb-1">{ciudades.length}</div><div className="text-xs uppercase tracking-widest text-gray-500">{t.destinations.cityCount}</div></div>
             <div><div className="text-3xl md:text-4xl font-bold text-accent-700 mb-1">0€</div><div className="text-xs uppercase tracking-widest text-gray-500">coste por el contacto</div></div>
           </div>
@@ -123,11 +123,10 @@ export default async function SobreNosotrosPage() {
       <section className="section-blue-light">
         <div className="container-narrow text-center mb-16"><h2 className="mb-6">{t.about.inNumbers}</h2></div>
         <div className="container-narrow">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
             {[
-              { value: '150+', label: t.home.verifiedProfessionals },
               { value: String(ciudades.length), label: t.home.spanishCities },
-              { value: '5+', label: t.home.availableLanguages },
+              { value: '5', label: t.home.availableLanguages },
               { value: '0€', label: t.home.costForYou },
             ].map((item, i) => (
               <div key={i} className="text-center">

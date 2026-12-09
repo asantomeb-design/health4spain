@@ -18,6 +18,10 @@ interface RegionGroup {
 
 interface Props {
   breadcrumbs: ReactNode;
+  // Si se pasa, el mapa sube a la columna derecha del hero (junto a este
+  // contenido) en vez de ir en su propia sección — decisión de Adol 09/12/2026
+  // para no dejar el hero de /es/destinos con un hueco vacío a la derecha.
+  hero?: ReactNode;
   zonaHeading: string;
   listadoHeading: string;
   regiones: RegionGroup[];
@@ -49,6 +53,7 @@ interface Props {
 // a /es/ruta, que es el flujo del itinerario, no el de explorar Destinos.
 export default function DestinosMapaYListado({
   breadcrumbs,
+  hero,
   zonaHeading,
   listadoHeading,
   regiones,
@@ -84,16 +89,29 @@ export default function DestinosMapaYListado({
 
   return (
     <>
-      <section className={mapSectionClassName}>
-        <div className={mapContainerClassName}>
-          {breadcrumbs}
-          <h2 style={{ margin: '1.5rem 0 1rem' }}>{zonaHeading}</h2>
-          <ZonaMapPicker onElegir={irARegion} />
-        </div>
-      </section>
+      {hero ? (
+        <section className="hero">
+          <div className="container hero-grid hero-grid--mapa" style={{ alignItems: 'center' }}>
+            {hero}
+            <div>
+              <h2 style={{ fontSize: 'var(--fs-lg)', margin: '0 0 0.75rem' }}>{zonaHeading}</h2>
+              <ZonaMapPicker onElegir={irARegion} />
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className={mapSectionClassName}>
+          <div className={mapContainerClassName}>
+            {breadcrumbs}
+            <h2 style={{ margin: '1.5rem 0 1rem' }}>{zonaHeading}</h2>
+            <ZonaMapPicker onElegir={irARegion} />
+          </div>
+        </section>
+      )}
 
-      <section className={listSectionClassName}>
+      <section className={hero ? 'section-alt' : listSectionClassName}>
         <div className={listContainerClassName}>
+          {hero && breadcrumbs}
           <h2 ref={listadoRef} style={{ marginBottom: '1.25rem' }}>{listadoHeading}</h2>
           <DestinosDropdown
             regiones={regiones}
