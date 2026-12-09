@@ -34,7 +34,17 @@ export async function GET(request: NextRequest) {
     );
     const l = await fetch(`${GHL_API}/locations/${locationId}`, { headers: cab });
     const loc = (await l.json().catch(() => ({})))?.location || {};
+    // Si el token no tiene permiso de usuarios, el id del usuario se saca de quién tiene asignadas
+    // las oportunidades y contactos que ya existen.
+    const o = await fetch(`${GHL_API}/opportunities/search?location_id=${locationId}&limit=100`, { headers: cab });
+    const opps: { assignedTo?: string }[] = (await o.json().catch(() => ({})))?.opportunities || [];
+    const c = await fetch(`${GHL_API}/contacts/?locationId=${locationId}&limit=100`, { headers: cab });
+    const contactos: { assignedTo?: string }[] = (await c.json().catch(() => ({})))?.contacts || [];
+    const cuenta = (xs: { assignedTo?: string }[]) =>
+      xs.reduce<Record<string, number>>((acc, x) => { const k = x.assignedTo || '(sin asignar)'; acc[k] = (acc[k] || 0) + 1; return acc; }, {});
     return NextResponse.json({
+      asignados_oportunidades: { status: o.status, total: opps.length, por_usuario: cuenta(opps) },
+      asignados_contactos: { status: c.status, total: contactos.length, por_usuario: cuenta(contactos) },
       usuarios_status: u.status, usuarios: users,
       location_status: l.status, location: { name: loc.name, email: loc.email, phone: loc.phone },
     });
