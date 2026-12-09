@@ -12,7 +12,8 @@ export default function StickyCTA() {
   const t = getDictionary(locale);
 
   const contactPath = `/${locale}/${r.contact}`;
-  if (pathname === contactPath) return null;
+  // 09/12/2026: tampoco en el propio formulario — tapaba su botón «Continuar» en el móvil.
+  if (pathname === contactPath || pathname === `/${locale}/${r.request}`) return null;
   
   return (
     <div className="fixed bottom-0 left-0 right-0 bg-white border-t-3 border-[#2C3F91] z-40 p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] md:hidden">

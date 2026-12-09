@@ -63,7 +63,7 @@ export default function HomePage() {
               </Link>
               <Link href={`/${LOCALE}/${r.request}`}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>
-                reply within &lt;24h business hours
+                reply within &lt;48h business hours
               </Link>
               <Link href={`/${LOCALE}/${r.privacy}`}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
@@ -110,7 +110,7 @@ export default function HomePage() {
         <div className="container" style={{ maxWidth: '34rem' }}>
           <h2 style={{ marginBottom: '1rem' }}>the insurance is handled by an agent</h2>
           <p className="lead" style={{ color: 'rgba(255,255,255,0.8)', margin: '0 auto 1.5rem' }}>
-            of the whole route, health insurance is the only part we handle ourselves — no cost to get in touch, reply within 24h.
+            of the whole route, health insurance is the only part we handle ourselves — no cost to get in touch, reply within 48h.
           </p>
           <Link href={`/${LOCALE}/${r.route}`} className="btn-outline-white">start my route →</Link>
         </div>

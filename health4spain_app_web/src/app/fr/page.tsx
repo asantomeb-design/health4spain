@@ -63,7 +63,7 @@ export default function HomePage() {
               </Link>
               <Link href={`/${LOCALE}/${r.request}`}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>
-                réponse en &lt;24h ouvrées
+                réponse en &lt;48h ouvrées
               </Link>
               <Link href={`/${LOCALE}/${r.privacy}`}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
@@ -110,7 +110,7 @@ export default function HomePage() {
         <div className="container" style={{ maxWidth: '34rem' }}>
           <h2 style={{ marginBottom: '1rem' }}>l'assurance, c'est un agent qui s'en occupe</h2>
           <p className="lead" style={{ color: 'rgba(255,255,255,0.8)', margin: '0 auto 1.5rem' }}>
-            de tout le parcours, l'assurance santé est la seule chose que nous gérons nous-mêmes — sans coût pour le contact, réponse en 24h.
+            de tout le parcours, l'assurance santé est la seule chose que nous gérons nous-mêmes — sans coût pour le contact, réponse en 48h.
           </p>
           <Link href={`/${LOCALE}/${r.route}`} className="btn-outline-white">commencer mon parcours →</Link>
         </div>

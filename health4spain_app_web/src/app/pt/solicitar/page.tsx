@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default async function RequestPage() {
   const [ciudades, servicios] = await Promise.all([getCiudades(), getServicios(locale)]);
   const ciudadesOpciones = [
-    ...ciudades.map((c) => ({ id: c.slug, label: c.nombre })),
+    ...ciudades.map((c) => ({ id: c.slug, label: c.nombre, provincia: c.provincia })),
     { id: 'otra', label: t.request.otherCity },
   ];
 
