@@ -59,6 +59,21 @@ export async function GET(request: NextRequest) {
     });
   }
 
+  if (q.get('accion') === 'verificar' && q.get('contacto')) {
+    const id = q.get('contacto');
+    const j = async (ruta: string) => { const r = await fetch(`${GHL_API}${ruta}`, { headers: cab }); return { status: r.status, d: await r.json().catch(() => ({})) }; };
+    const c = await j(`/contacts/${id}`);
+    const t = await j(`/contacts/${id}/tasks`);
+    const n = await j(`/contacts/${id}/notes`);
+    const o = await j(`/opportunities/search?location_id=${locationId}&contact_id=${id}`);
+    return NextResponse.json({
+      contacto: { status: c.status, assignedTo: c.d?.contact?.assignedTo, tags: c.d?.contact?.tags, source: c.d?.contact?.source },
+      tareas: { status: t.status, lista: (t.d?.tasks || []).map((x: { title?: string; assignedTo?: string; dueDate?: string }) => ({ title: x.title, assignedTo: x.assignedTo, dueDate: x.dueDate })) },
+      notas: { status: n.status, total: (n.d?.notes || []).length },
+      oportunidades: { status: o.status, lista: (o.d?.opportunities || []).map((x: { name?: string; assignedTo?: string; pipelineStageId?: string }) => ({ name: x.name, assignedTo: x.assignedTo, etapa: x.pipelineStageId })) },
+    });
+  }
+
   if (q.get('accion') === 'volcar' && q.get('confirmar') === 'si') {
     const offset = Number(q.get('offset') || 0);
     const limit = Math.min(Number(q.get('limit') || 10), 15);
