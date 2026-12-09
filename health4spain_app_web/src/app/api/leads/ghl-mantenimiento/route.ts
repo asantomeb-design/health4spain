@@ -1,21 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createServerSupabaseClient } from '@/lib/supabase';
 import { LOCATION_H4S } from '@/lib/mar-ia-crm';
-import { enviarLeadWebAGhl } from '@/lib/lead-web-ghl';
-import { serviciosEs, parseServiciosSlug } from '@/lib/ghl-spanish-labels';
-import type { Lead } from '@/lib/types';
 
 // 09/12/2026 (Taller): mantenimiento puntual del canal formulario → GHL. Solo existe en las
 // previews de Vercel (protegidas por el login de Vercel); en producción responde 404.
 //  - ?accion=diagnostico → usuarios de la location y correo de la location, para saber a quién avisar.
-//  - ?accion=volcar&confirmar=si&offset=0&limit=10 → sube a GHL los leads de Supabase que nunca
-//    llegaron (Adol dio el sí el 09/12). Entran en «Nuevo», con tag lead-recuperado-web, sin W1.
+//  - ?accion=verificar&contacto=ID → asignación, tags, tareas, notas y oportunidades de un contacto.
+// El volcado de los 41 leads antiguos (09/12, con el sí de Adol) ya se hizo y se quitó de aquí para
+// que no se repita por error: duplicaría las oportunidades.
 export const maxDuration = 300;
 export const dynamic = 'force-dynamic';
 
 const GHL_API = 'https://services.leadconnectorhq.com';
-// Prueba del propio Adol del 04/12: no es un cliente.
-const EXCLUIR = new Set(['e8cec47d-fd10-4449-95b9-1ba8e5584e74']);
 
 export async function GET(request: NextRequest) {
   if (process.env.VERCEL_ENV !== 'preview') return new NextResponse(null, { status: 404 });
@@ -74,36 +69,5 @@ export async function GET(request: NextRequest) {
     });
   }
 
-  if (q.get('accion') === 'volcar' && q.get('confirmar') === 'si') {
-    const offset = Number(q.get('offset') || 0);
-    const limit = Math.min(Number(q.get('limit') || 10), 15);
-    const supabase = createServerSupabaseClient();
-    const { data, error } = await supabase
-      .from('leads').select('*').eq('status', 'nuevo')
-      .order('created_at', { ascending: true }).range(offset, offset + limit - 1);
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-    const out: { lead: string; contacto: string | null }[] = [];
-    for (const lead of (data || []) as Lead[]) {
-      if (EXCLUIR.has(lead.id)) { out.push({ lead: lead.id, contacto: 'excluido' }); continue; }
-      const servicios = parseServiciosSlug(lead.servicio).map((s) => (s === 'seguros-de-salud' ? 'seguros' : s));
-      const id = await enviarLeadWebAGhl(
-        {
-          nombre: lead.nombre, email: lead.email, codigo_pais: lead.codigo_pais, telefono: lead.telefono,
-          pais_origen: lead.pais_origen, fecha_nacimiento: lead.fecha_nacimiento, servicios,
-          ciudad: lead.ciudad, urgencia: lead.urgencia, mensaje: lead.mensaje,
-          idioma: lead.idioma_preferido || 'es', landing_page: lead.landing_page,
-          utm_source: lead.utm_source, utm_medium: lead.utm_medium, utm_campaign: lead.utm_campaign,
-        },
-        serviciosEs(servicios),
-        undefined,
-        undefined,
-        { recuperado: true, fecha: String(lead.created_at).slice(0, 10) },
-      );
-      out.push({ lead: lead.id, contacto: id });
-      await new Promise((r) => setTimeout(r, 400));
-    }
-    return NextResponse.json({ offset, procesados: out.length, resultados: out });
-  }
-
-  return NextResponse.json({ uso: '?accion=diagnostico | ?accion=volcar&confirmar=si&offset=0&limit=10' });
+  return NextResponse.json({ uso: '?accion=diagnostico | ?accion=verificar&contacto=ID' });
 }
