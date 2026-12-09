@@ -110,7 +110,7 @@ export default function HomePage() {
         <div className="container" style={{ maxWidth: '34rem' }}>
           <h2 style={{ marginBottom: '1rem' }}>die Versicherung übernimmt ein Berater für dich</h2>
           <p className="lead" style={{ color: 'rgba(255,255,255,0.8)', margin: '0 auto 1.5rem' }}>
-            von der ganzen Route übernehmen wir nur die Krankenversicherung selbst — kostenloser Kontakt, Antwort innerhalb von 24h.
+            von der ganzen Route übernehmen wir nur die Krankenversicherung selbst — kostenloser Kontakt, Antwort innerhalb von 48h.
           </p>
           <Link href={`/${LOCALE}/${r.route}`} className="btn-outline-white">meine Route starten →</Link>
         </div>
