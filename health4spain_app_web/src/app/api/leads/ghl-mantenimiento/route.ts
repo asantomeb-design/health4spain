@@ -42,7 +42,16 @@ export async function GET(request: NextRequest) {
     const contactos: { assignedTo?: string }[] = (await c.json().catch(() => ({})))?.contacts || [];
     const cuenta = (xs: { assignedTo?: string }[]) =>
       xs.reduce<Record<string, number>>((acc, x) => { const k = x.assignedTo || '(sin asignar)'; acc[k] = (acc[k] || 0) + 1; return acc; }, {});
+    const ids = [...new Set([...opps, ...contactos].map((x) => x.assignedTo).filter(Boolean))] as string[];
+    const fichas = await Promise.all(ids.map(async (uid) => {
+      const r = await fetch(`${GHL_API}/users/${uid}`, { headers: cab });
+      const d = await r.json().catch(() => ({}));
+      const ultimas = (opps as { assignedTo?: string; updatedAt?: string; pipelineId?: string; source?: string }[])
+        .filter((x) => x.assignedTo === uid).map((x) => `${x.updatedAt?.slice(0, 10)} ${x.source ?? ''}`).sort().slice(-3);
+      return { id: uid, status: r.status, name: d?.name, email: d?.email, role: d?.roles?.role, ultimas };
+    }));
     return NextResponse.json({
+      fichas,
       asignados_oportunidades: { status: o.status, total: opps.length, por_usuario: cuenta(opps) },
       asignados_contactos: { status: c.status, total: contactos.length, por_usuario: cuenta(contactos) },
       usuarios_status: u.status, usuarios: users,
