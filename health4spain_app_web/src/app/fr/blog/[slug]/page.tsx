@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const siblings = await getBlogTranslations(slug, LOCALE);
 
   return {
-    title: `${post.title} | Health4Spain Blog`,
+    title: { absolute: `${post.title} | Health4Spain Blog` },
     description,
     alternates: buildBlogAlternates(LOCALE, siblings),
     openGraph: buildOpenGraph(LOCALE, {
