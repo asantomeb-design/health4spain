@@ -3,7 +3,9 @@ import { createServerSupabaseClient, handleSupabaseError } from '@/lib/supabase'
 import { validateAdminAuth } from '@/lib/auth';
 import { Lead } from '@/lib/types';
 import { buildGhlWebhookSpanishFields, mergeServicioSlugs, normalizeLeadField } from '@/lib/ghl-spanish-labels';
-import { createGHLContact, sendLeadToGHLIncomingWebhook } from '@/lib/gohighlevel';
+import { sendLeadToGHLIncomingWebhook } from '@/lib/gohighlevel';
+import { enviarLeadWebAGhl } from '@/lib/lead-web-ghl';
+import { waitUntil } from '@vercel/functions';
 
 // 03/12/2026 (Adol): anti-bot sin fricción para la persona real — nada de
 // esto se ve ni se valida contra el usuario, y un rechazo aquí responde
@@ -204,40 +206,43 @@ export async function POST(request: NextRequest) {
       ciudadServicioNombre: ciudadServicioNombre || undefined,
     };
 
-    // GHL: una sola derivación ES (slugs → etiquetas `request` español) para API + webhook; no bloquea el 201.
-    buildGhlWebhookSpanishFields(leadRow, ghlExtras)
-      .then((ghlSpanish) =>
-        Promise.all([
-          createGHLContact(
-            {
-              nombre: data.nombre,
-              email: data.email,
-              telefono: data.telefono,
-              codigo_pais: data.codigo_pais,
-              ciudad: data.ciudad,
-              ciudad_origen: data.ciudad_origen,
-              pais_origen: data.pais_origen,
-              fecha_nacimiento: data.fecha_nacimiento,
-              servicio: data.servicio,
-              presupuesto: data.presupuesto,
-              urgencia: data.urgencia,
-              idioma_preferido: data.idioma_preferido,
-              mensaje: data.mensaje,
-              landing_page: data.landing_page,
-              utm_source: data.utm_source,
-              utm_medium: data.utm_medium,
-              utm_campaign: data.utm_campaign,
-              score: data.score,
-            },
-            ghlSpanish
-          ),
-          sendLeadToGHLIncomingWebhook(leadRow, {
-            ...ghlExtras,
-            spanishFields: ghlSpanish,
-          }),
-        ])
-      )
-      .catch((err) => console.error('[GHL] Error preparando/enviando lead:', err));
+    // 09/12/2026 (Adol: "centralizarlo todo en el CRM, que me lleguen avisos"): el lead entra
+    // en GHL por el mismo camino que Mar-IA (contacto + oportunidad + tarea asignada a Adol),
+    // ver src/lib/lead-web-ghl.ts. Antes era un fire-and-forget que Vercel podía cortar al
+    // devolver la respuesta, y la creación de contacto se saltaba por falta de variables.
+    // waitUntil mantiene viva la función hasta que GHL responde, sin hacer esperar a la persona.
+    // El webhook «salud» (GHL_INCOMING_WEBHOOK_SALUD) queda solo para leads de seguro de salud,
+    // que es lo que su nombre indica; ya no se dispara por cada abogado o gestoría.
+    const ghl = (async () => {
+      const ghlSpanish = await buildGhlWebhookSpanishFields(leadRow, ghlExtras);
+      await Promise.allSettled([
+        enviarLeadWebAGhl(
+          {
+            nombre: data.nombre,
+            email: data.email,
+            codigo_pais: data.codigo_pais,
+            telefono: data.telefono,
+            pais_origen: data.pais_origen,
+            fecha_nacimiento: data.fecha_nacimiento,
+            servicios: serviciosNorm,
+            ciudad: data.ciudad,
+            ciudad_nombre: ciudadServicioNombre || undefined,
+            urgencia: data.urgencia,
+            mensaje: data.mensaje,
+            idioma: data.idioma_preferido || 'es',
+            landing_page: data.landing_page,
+            utm_source: data.utm_source,
+            utm_medium: data.utm_medium,
+            utm_campaign: data.utm_campaign,
+          },
+          ghlSpanish.servicio_es || serviciosNorm.join(', '),
+        ),
+        serviciosNorm.includes('seguros')
+          ? sendLeadToGHLIncomingWebhook(leadRow, { ...ghlExtras, spanishFields: ghlSpanish })
+          : Promise.resolve(),
+      ]);
+    })().catch((err) => console.error('[GHL] Error preparando/enviando lead:', err));
+    waitUntil(ghl);
 
     return NextResponse.json({
       success: true,

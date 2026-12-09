@@ -1,34 +1,56 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { PAISES_CON_CODIGO, CODIGOS_PARA_OTRO, PAISES } from '@/lib/constants';
 import { getDictionary } from '@/lib/dictionaries';
 import { trackMetaEvent } from '@/lib/meta-pixel';
-import type { Locale } from '@/lib/routes';
+import { localePath, type Locale } from '@/lib/routes';
 import { SERVICIOS_ORDER_UI } from '@/lib/servicios-kit-ui';
+import { FAMILIAS_FORM, SOLICITAR_I18N, normalizar, type FamiliaFormId, type SolicitarTextos } from '@/lib/solicitar-i18n';
+import IconoFamilia from '@/components/IconoFamilia';
+import type { IconoFamiliaKey } from '@/lib/kit-familias';
 
-// 03/12/2026 (Adol): el selector de servicios mostraba solo 4 categorías con
-// emoji (seguros/abogados/inmobiliarias/gestorías) desde antes de que el kit
-// de colaboradores creciera a 22. Ahora el dato real llega por prop `servicios`
-// (misma fuente que /es/servicios y colaboradores.html: tabla servicios_catalogo
-// vía getServicios()) — una sola verdad por dato. Este fallback solo entra en
-// juego si esa consulta falla y la prop llega vacía (regla 5: funciona sin
-// almacén, no se queda en blanco).
+// 09/12/2026 (Adol: "esto está roto… por familias desplegables y ciudades,
+// provincias desplegables con sus ciudades, o un buscador que escriba poco…
+// súper fluido, también en el móvil"). Rediseño completo del formulario:
+//  1. ¿Qué necesitas?  buscador sin tildes + familias plegables con los
+//     mismos iconos de línea de /servicios (fuera los emojis).
+//  2. ¿En qué ciudad?  buscador + provincias plegables con sus ciudades;
+//     al tocar una ciudad avanza solo.
+//  3. ¿Cómo te contactamos?  nombre, email, prefijo+teléfono/WhatsApp y,
+//     opcionales, país de origen y fecha de nacimiento (solo si pide seguro
+//     de salud). Urgencia y mensaje quedan dentro de «añadir detalles».
+// El contrato con /api/leads no cambia (mismos campos y nombres).
+
 export interface ServicioUI {
   slug: string;
   nombre: string;
   icon?: string;
   descripcion_corta?: string;
+  keywords?: string[];
+}
+
+export interface CiudadOpcion {
+  id: string;
+  label: string;
+  provincia?: string;
 }
 
 const SERVICIOS_FALLBACK: ServicioUI[] = [
-  { slug: 'seguros', nombre: 'Seguro de Salud', icon: '🏥', descripcion_corta: 'Cobertura médica privada' },
-  { slug: 'abogados', nombre: 'Abogado', icon: '⚖️', descripcion_corta: 'Extranjería, visados, arraigo' },
-  { slug: 'inmobiliarias', nombre: 'Inmobiliaria', icon: '🏠', descripcion_corta: 'Compraventa y alquiler' },
-  { slug: 'gestorias', nombre: 'Gestoría', icon: '📋', descripcion_corta: 'Trámites y documentación' },
+  { slug: 'seguros', nombre: 'Seguro de Salud' },
+  { slug: 'abogados', nombre: 'Abogado' },
+  { slug: 'inmobiliarias', nombre: 'Inmobiliaria' },
+  { slug: 'gestorias', nombre: 'Gestoría' },
 ];
+
+const WHATSAPP_URL = 'https://wa.me/34614404562';
+
+// Prefijos: los de los países listados + los de «otro», sin repetir.
+const PREFIJOS: string[] = Array.from(
+  new Set<string>(['+34', ...PAISES_CON_CODIGO.map((p) => p.codigo), ...CODIGOS_PARA_OTRO.map((p) => p.codigo)]),
+);
 
 interface FormData {
   servicios: string[];
@@ -38,9 +60,7 @@ interface FormData {
   codigo_pais: string;
   telefono: string;
   pais_origen: string;
-  ciudad_origen: string;
   fecha_nacimiento: string;
-  presupuesto: string;
   urgencia: string;
   mensaje: string;
   utm_source: string;
@@ -49,692 +69,693 @@ interface FormData {
   landing_page: string;
 }
 
-type RequestDict = ReturnType<typeof getDictionary>['request'];
-
-interface StepProps {
-  formData: FormData;
-  updateFormData: (field: keyof FormData, value: string | string[]) => void;
-  errors: Partial<Record<keyof FormData, string>>;
-  ciudades?: { id: string; label: string }[];
-  servicios?: ServicioUI[];
-  onAutoAdvance?: () => void;
-  t: RequestDict;
-}
-
-const PRESUPUESTO_SCORES: Record<string, number> = {
-  'menos-5000': 10, '5000-15000': 20, '15000-30000': 35, 'mas-30000': 50, 'no-seguro': 15,
-};
+type Errores = Partial<Record<keyof FormData, string>>;
 
 const URGENCIA_SCORES: Record<string, number> = {
   'esta-semana': 30, 'este-mes': 20, 'proximo-trimestre': 10, 'solo-informacion': 5,
 };
 
-function Step1({ formData, updateFormData, errors, servicios, onAutoAdvance, t }: StepProps & { locale?: Locale }) {
-  const handleServicioClick = (servicioId: string) => {
-    const current = formData.servicios;
-    const next = current.includes(servicioId)
-      ? current.filter((s) => s !== servicioId)
-      : [...current, servicioId];
-    updateFormData('servicios', next);
-  };
+/* ---------- piezas pequeñas ---------- */
 
-  const lista = servicios && servicios.length > 0 ? servicios : SERVICIOS_FALLBACK;
-
+function Chevron({ abierto }: { abierto: boolean }) {
   return (
-    <div className="space-y-3">
-      <div className="mb-4">
-        <h2 className="text-xl md:text-2xl font-extrabold mb-1 text-[#111827]">{t.step1Title}</h2>
-        <p className="text-sm md:text-base text-[#6b7280]">{t.step1Subtitle}</p>
-        <p className="text-xs text-[#6b7280] mt-1">Puedes elegir varios servicios</p>
-      </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-        {lista.map((s) => (
-          <button
-            key={s.slug}
-            type="button"
-            onClick={() => handleServicioClick(s.slug)}
-            className={`p-3 md:p-4 border-2 rounded-xl text-center transition-all duration-200 cursor-pointer ${
-              formData.servicios.includes(s.slug)
-                ? 'border-[#1a56db] bg-gradient-to-br from-[#eff6ff] to-[#dbeafe] shadow-[0_4px_12px_rgba(26,86,219,0.15)]'
-                : 'border-gray-200 bg-white hover:border-[#1a56db] hover:bg-[#eff6ff]'
-            }`}
-          >
-            <div className="text-2xl md:text-3xl mb-1.5">{s.icon || '•'}</div>
-            <div className="font-bold text-xs md:text-sm text-[#111827] leading-tight">{s.nombre}</div>
-            <div className="text-[0.68rem] md:text-[0.72rem] text-[#6b7280] mt-1 leading-tight">{s.descripcion_corta || ''}</div>
-          </button>
-        ))}
-      </div>
-      {errors.servicios && <p className="text-accent text-center mt-1 text-sm">{errors.servicios}</p>}
+    <svg
+      className={`w-5 h-5 shrink-0 text-[#666666] transition-transform duration-200 ${abierto ? 'rotate-180' : ''}`}
+      viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+function Check({ activo }: { activo: boolean }) {
+  return (
+    <span
+      className={`w-5 h-5 shrink-0 rounded-[4px] border-2 flex items-center justify-center transition-colors duration-200 ${
+        activo ? 'bg-secondary border-secondary' : 'bg-white border-gray-300'
+      }`}
+      aria-hidden
+    >
+      {activo && (
+        <svg className="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+          <path d="m5 12 5 5 9-10" />
+        </svg>
+      )}
+    </span>
+  );
+}
+
+function Lupa() {
+  return (
+    <svg className="w-5 h-5 text-[#666666] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  );
+}
+
+function Buscador({ id, value, onChange, placeholder, label, limpiar }: {
+  id: string; value: string; onChange: (v: string) => void; placeholder: string; label: string; limpiar: string;
+}) {
+  return (
+    <div className="relative">
+      <label htmlFor={id} className="sr-only">{label}</label>
+      <Lupa />
+      <input
+        id={id}
+        type="search"
+        enterKeyHint="search"
+        autoComplete="off"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="w-full h-12 pl-10 pr-12 rounded-xl border border-gray-300 bg-white text-base text-[#1D1D1B] placeholder:text-[#666666] focus:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+      />
+      {value && (
+        <button
+          type="button"
+          onClick={() => onChange('')}
+          aria-label={limpiar}
+          className="absolute right-0 top-0 h-12 w-12 flex items-center justify-center text-[#666666] hover:text-[#1D1D1B]"
+        >
+          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      )}
     </div>
   );
 }
 
-function Step2({ formData, updateFormData, errors, ciudades = [], onAutoAdvance, t }: StepProps) {
-  const handleCiudadClick = (ciudadId: string) => {
-    updateFormData('ciudad_interes', ciudadId);
-    if (onAutoAdvance) {
-      setTimeout(() => { onAutoAdvance(); }, 300);
+function Titulo({ titulo, sub }: { titulo: string; sub: string }) {
+  return (
+    <div className="mb-4">
+      <h1 className="text-2xl md:text-[2rem] leading-tight font-bold text-secondary mb-1">{titulo}</h1>
+      <p className="text-base text-[#666666]">{sub}</p>
+    </div>
+  );
+}
+
+/* ---------- paso 1: servicios ---------- */
+
+function PasoServicios({ servicios, elegidos, onToggle, tx, error }: {
+  servicios: ServicioUI[]; elegidos: string[]; onToggle: (slug: string) => void; tx: SolicitarTextos; error?: string;
+}) {
+  const [q, setQ] = useState('');
+  const grupos = useMemo(() => {
+    const usados = new Set<string>();
+    const out: { id: FamiliaFormId; icono: IconoFamiliaKey; items: ServicioUI[] }[] = [];
+    for (const f of FAMILIAS_FORM) {
+      const items = f.slugs
+        .map((slug) => servicios.find((s) => s.slug === slug))
+        .filter((s): s is ServicioUI => Boolean(s));
+      items.forEach((s) => usados.add(s.slug));
+      if (items.length) out.push({ id: f.id, icono: f.icono, items });
     }
+    const resto = servicios.filter((s) => !usados.has(s.slug));
+    if (resto.length) out.push({ id: 'otros', icono: 'comunidad', items: resto });
+    return out;
+  }, [servicios]);
+
+  const [abiertas, setAbiertas] = useState<Set<string>>(() => {
+    const ini = new Set<string>();
+    grupos.forEach((g) => { if (g.items.some((s) => elegidos.includes(s.slug))) ini.add(g.id); });
+    return ini;
+  });
+  const alternar = (id: string) => setAbiertas((prev) => {
+    const n = new Set(prev);
+    if (n.has(id)) n.delete(id); else n.add(id);
+    return n;
+  });
+
+  const nq = normalizar(q);
+  const resultados = nq
+    ? grupos.flatMap((g) => g.items
+        .filter((s) => normalizar([s.nombre, s.descripcion_corta ?? '', (s.keywords ?? []).join(' '), tx.familias[g.id], s.slug.replace(/_/g, ' ')].join(' ')).includes(nq))
+        .map((s) => ({ s, g })))
+    : [];
+
+  const fila = (s: ServicioUI, sub?: string) => {
+    const activo = elegidos.includes(s.slug);
+    return (
+      <li key={s.slug}>
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={activo}
+          onClick={() => onToggle(s.slug)}
+          className={`w-full min-h-[48px] flex items-center gap-3 px-3 py-2 rounded-lg text-left transition-colors duration-200 ${
+            activo ? 'bg-[#F0F2F9]' : 'hover:bg-[#F0F2F9]'
+          }`}
+        >
+          <Check activo={activo} />
+          <span className="flex-1 min-w-0">
+            <span className={`block text-base text-[#1D1D1B] ${activo ? 'font-semibold' : ''}`}>{s.nombre}</span>
+            {sub && <span className="block text-sm text-[#666666]">{sub}</span>}
+          </span>
+        </button>
+      </li>
+    );
   };
 
   return (
-    <div className="space-y-3">
-      <div className="mb-4">
-        <h2 className="text-xl md:text-2xl font-extrabold mb-1 text-[#111827]">{t.step2Title}</h2>
-        <p className="text-sm md:text-base text-[#6b7280]">{t.step2Subtitle}</p>
-      </div>
-      <div className="flex flex-wrap gap-2 max-h-[50vh] overflow-y-auto pr-2">
-        {ciudades.map((ciudad) => (
-          <button
-            key={ciudad.id}
-            type="button"
-            onClick={() => handleCiudadClick(ciudad.id)}
-            className={`px-3.5 py-2 border-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-              formData.ciudad_interes === ciudad.id
-                ? 'border-[#1a56db] bg-[#1a56db] text-white'
-                : 'border-gray-200 bg-white text-[#374151] hover:border-[#1a56db] hover:text-[#1a56db]'
-            }`}
-          >
-            <span>📍</span>
-            <span>{ciudad.label}</span>
-          </button>
-        ))}
-      </div>
-      {errors.ciudad_interes && <p className="text-accent text-center mt-1 text-sm">{errors.ciudad_interes}</p>}
-    </div>
-  );
-}
+    <div>
+      <Titulo titulo={tx.step1Title} sub={tx.step1Sub} />
+      <Buscador id="buscar-servicio" value={q} onChange={setQ} placeholder={tx.buscarServicio} label={tx.step1Title} limpiar={tx.limpiar} />
+      {error && <p className="text-red-700 text-sm mt-2" role="alert">{error}</p>}
 
-function Step3({ formData, updateFormData, errors, t }: StepProps) {
-  const handlePaisChange = (pais: string) => {
-    updateFormData('pais_origen', pais);
-    if (pais && pais !== 'Otro') {
-      const found = PAISES_CON_CODIGO.find(p => p.pais === pais);
-      if (found) updateFormData('codigo_pais', found.codigo);
-    } else if (pais === 'Otro') {
-      updateFormData('codigo_pais', '');
-    }
-  };
-
-  return (
-    <div className="space-y-3">
-      <div className="mb-4">
-        <h2 className="text-xl md:text-2xl font-extrabold mb-1 text-[#111827]">{t.step3Title}</h2>
-        <p className="text-sm md:text-base text-[#6b7280]">{t.step3Subtitle}</p>
-      </div>
-      <div className="space-y-3">
-        <div>
-          <label className="form-label-minimal">{t.labelNombre}</label>
-          <input
-            type="text"
-            value={formData.nombre}
-            onChange={(e) => updateFormData('nombre', e.target.value)}
-            className={`form-input-minimal ${errors.nombre ? 'border-accent' : ''}`}
-            placeholder={t.placeholderNombre}
-          />
-          {errors.nombre && <p className="text-accent text-sm mt-1">{errors.nombre}</p>}
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div>
-            <label className="form-label-minimal">{t.labelEmail}</label>
-            <input
-              type="email"
-              value={formData.email}
-              onChange={(e) => updateFormData('email', e.target.value)}
-              className={`form-input-minimal ${errors.email ? 'border-accent' : ''}`}
-              placeholder={t.placeholderEmail}
-            />
-            {errors.email && <p className="text-accent text-sm mt-1">{errors.email}</p>}
-          </div>
-          <div>
-            <label className="form-label-minimal">{t.labelFechaNacimiento}</label>
-            <input
-              type="date"
-              value={formData.fecha_nacimiento}
-              onChange={(e) => updateFormData('fecha_nacimiento', e.target.value)}
-              className={`form-input-minimal ${errors.fecha_nacimiento ? 'border-accent' : ''}`}
-            />
-            {errors.fecha_nacimiento && <p className="text-accent text-sm mt-1">{errors.fecha_nacimiento}</p>}
-          </div>
-        </div>
-        {/* 03/12/2026 (Adol): "ciudad de origen" fuera — era el único campo
-            opcional-no-calculado del paso (ni se valida ni se usa en el score),
-            justo lo que la regla 7 del Taller pide quitar ("si un dato importa,
-            tiene campo, y si tiene campo, es obligatorio o se calcula"). País
-            de origen pasa a ocupar la fila entera. */}
-        <div>
-          <label className="form-label-minimal">{t.labelPaisOrigen}</label>
-          <select
-            value={formData.pais_origen}
-            onChange={(e) => handlePaisChange(e.target.value)}
-            className={`form-input-minimal ${errors.pais_origen ? 'border-accent' : ''}`}
-          >
-            <option value="">{t.placeholderPais}</option>
-            {PAISES.map((pais) => (
-              <option key={pais} value={pais}>{pais}</option>
-            ))}
-          </select>
-          {errors.pais_origen && <p className="text-accent text-sm mt-1">{errors.pais_origen}</p>}
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-3">
-          <div className="min-w-[120px]">
-            <label className="form-label-minimal">{t.labelCodigoPais}</label>
-            {formData.pais_origen && formData.pais_origen !== 'Otro' ? (
-              <div className="form-input-minimal bg-gray-50 text-gray-700">
-                {PAISES_CON_CODIGO.find(p => p.pais === formData.pais_origen)?.codigo || formData.codigo_pais}
-              </div>
-            ) : (
-              <select
-                value={formData.codigo_pais}
-                onChange={(e) => updateFormData('codigo_pais', e.target.value)}
-                className={`form-input-minimal ${errors.codigo_pais ? 'border-accent' : ''}`}
-              >
-                <option value="">{t.placeholderCodigo}</option>
-                {CODIGOS_PARA_OTRO.map(({ codigo, pais }) => (
-                  <option key={codigo} value={codigo}>{codigo} {pais}</option>
-                ))}
-              </select>
-            )}
-            {errors.codigo_pais && <p className="text-accent text-sm mt-1">{errors.codigo_pais}</p>}
-          </div>
-          <div>
-            <label className="form-label-minimal">{t.labelTelefono}</label>
-            <input
-              type="tel"
-              value={formData.telefono}
-              onChange={(e) => updateFormData('telefono', e.target.value.replace(/\D/g, ''))}
-              className={`form-input-minimal ${errors.telefono ? 'border-accent' : ''}`}
-              placeholder={t.placeholderTelefono}
-            />
-            {errors.telefono && <p className="text-accent text-sm mt-1">{errors.telefono}</p>}
-          </div>
-        </div>
+      <div className="mt-4">
+        {nq ? (
+          resultados.length ? (
+            <ul className="space-y-1">{resultados.map(({ s, g }) => fila(s, tx.familias[g.id]))}</ul>
+          ) : (
+            <p className="text-sm text-[#666666] py-4">{tx.sinResultados}</p>
+          )
+        ) : (
+          <ul className="divide-y divide-gray-200 border border-gray-200 rounded-xl bg-white">
+            {grupos.map((g) => {
+              const abierto = abiertas.has(g.id);
+              const n = g.items.filter((s) => elegidos.includes(s.slug)).length;
+              return (
+                <li key={g.id}>
+                  <button
+                    type="button"
+                    aria-expanded={abierto}
+                    aria-controls={`fam-${g.id}`}
+                    onClick={() => alternar(g.id)}
+                    className="w-full min-h-[56px] flex items-center gap-3 px-3 py-2 text-left"
+                  >
+                    <span className="w-10 h-10 shrink-0 rounded-full bg-[#F0F2F9] text-secondary flex items-center justify-center">
+                      <IconoFamilia icono={g.icono} size="1.4rem" />
+                    </span>
+                    <span className="flex-1 min-w-0 text-base font-semibold text-[#1D1D1B]">{tx.familias[g.id]}</span>
+                    {n > 0 && (
+                      <span className="text-xs font-semibold text-white bg-secondary rounded-full px-2 py-0.5">{n}</span>
+                    )}
+                    <Chevron abierto={abierto} />
+                  </button>
+                  {abierto && (
+                    <ul id={`fam-${g.id}`} className="px-2 pb-2 space-y-1">
+                      {g.items.map((s) => fila(s))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
     </div>
   );
 }
 
-function Step4({ formData, updateFormData, errors, t }: StepProps) {
+/* ---------- paso 2: ciudad ---------- */
+
+function PasoCiudad({ ciudades, elegida, onElegir, tx, otraCiudad, error }: {
+  ciudades: CiudadOpcion[]; elegida: string; onElegir: (id: string) => void; tx: SolicitarTextos; otraCiudad: string; error?: string;
+}) {
+  const [q, setQ] = useState('');
+  const reales = ciudades.filter((c) => c.id !== 'otra');
+  const provincias = useMemo(() => {
+    const m = new Map<string, CiudadOpcion[]>();
+    reales.forEach((c) => {
+      const p = c.provincia || '—';
+      m.set(p, [...(m.get(p) ?? []), c]);
+    });
+    return Array.from(m.entries())
+      .map(([provincia, lista]) => ({ provincia, lista: lista.sort((a, b) => a.label.localeCompare(b.label, 'es')) }))
+      .sort((a, b) => b.lista.length - a.lista.length || a.provincia.localeCompare(b.provincia, 'es'));
+  }, [ciudades]);
+
+  const [abierta, setAbierta] = useState<string | null>(
+    () => reales.find((c) => c.id === elegida)?.provincia ?? null,
+  );
+
+  const nq = normalizar(q);
+  const resultados = nq
+    ? reales.filter((c) => normalizar(`${c.label} ${c.provincia ?? ''}`).includes(nq))
+    : [];
+
+  const boton = (c: CiudadOpcion, conProvincia: boolean) => {
+    const activo = elegida === c.id;
+    return (
+      <li key={c.id}>
+        <button
+          type="button"
+          aria-pressed={activo}
+          onClick={() => onElegir(c.id)}
+          className={`w-full min-h-[48px] flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-left text-base transition-colors duration-200 ${
+            activo ? 'bg-secondary text-white font-semibold' : 'text-[#1D1D1B] hover:bg-[#F0F2F9]'
+          }`}
+        >
+          <span>{c.label}</span>
+          {conProvincia && c.provincia && c.provincia !== c.label && (
+            <span className={`text-sm ${activo ? 'text-white' : 'text-[#666666]'}`}>{c.provincia}</span>
+          )}
+        </button>
+      </li>
+    );
+  };
+
+  return (
+    <div>
+      <Titulo titulo={tx.step2Title} sub={tx.step2Sub} />
+      <Buscador id="buscar-ciudad" value={q} onChange={setQ} placeholder={tx.buscarCiudad} label={tx.step2Title} limpiar={tx.limpiar} />
+      {error && <p className="text-red-700 text-sm mt-2" role="alert">{error}</p>}
+
+      <div className="mt-4">
+        {nq ? (
+          resultados.length ? (
+            <ul className="space-y-1">{resultados.map((c) => boton(c, true))}</ul>
+          ) : (
+            <p className="text-sm text-[#666666] py-4">{tx.sinResultados}</p>
+          )
+        ) : (
+          <ul className="divide-y divide-gray-200 border border-gray-200 rounded-xl bg-white">
+            {provincias.map(({ provincia, lista }) => {
+              const abierto = abierta === provincia;
+              const tieneElegida = lista.some((c) => c.id === elegida);
+              return (
+                <li key={provincia}>
+                  <button
+                    type="button"
+                    aria-expanded={abierto}
+                    onClick={() => setAbierta(abierto ? null : provincia)}
+                    className="w-full min-h-[52px] flex items-center gap-3 px-4 py-2 text-left"
+                  >
+                    <span className={`flex-1 text-base text-[#1D1D1B] ${tieneElegida ? 'font-bold' : 'font-semibold'}`}>{provincia}</span>
+                    <span className="text-sm text-[#666666]">{tx.ciudadesN(lista.length)}</span>
+                    <Chevron abierto={abierto} />
+                  </button>
+                  {abierto && <ul className="px-2 pb-2 space-y-1">{lista.map((c) => boton(c, false))}</ul>}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        <button
+          type="button"
+          aria-pressed={elegida === 'otra'}
+          onClick={() => onElegir('otra')}
+          className={`mt-3 w-full min-h-[48px] px-4 rounded-xl border text-base text-left transition-colors duration-200 ${
+            elegida === 'otra' ? 'bg-secondary border-secondary text-white font-semibold' : 'border-dashed border-gray-300 text-[#1D1D1B] hover:bg-[#F0F2F9]'
+          }`}
+        >
+          {otraCiudad}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- paso 3: datos ---------- */
+
+const inputCls = (err?: string) =>
+  `w-full h-12 px-3 rounded-xl border bg-white text-base text-[#1D1D1B] placeholder:text-[#666666] focus:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${
+    err ? 'border-red-700' : 'border-gray-300'
+  }`;
+const labelCls = 'block text-sm font-semibold text-[#1D1D1B] mb-1';
+
+function PasoDatos({ f, set, errores, tx, t, pideFecha }: {
+  f: FormData; set: (k: keyof FormData, v: string) => void; errores: Errores; tx: SolicitarTextos;
+  t: ReturnType<typeof getDictionary>['request']; pideFecha: boolean;
+}) {
+  const [detalles, setDetalles] = useState(Boolean(f.mensaje || f.urgencia));
   const urgenciaIds = Object.keys(t.urgencias) as Array<keyof typeof t.urgencias>;
 
+  const onPais = (pais: string) => {
+    set('pais_origen', pais);
+    const found = PAISES_CON_CODIGO.find((p) => p.pais === pais);
+    if (found) set('codigo_pais', found.codigo);
+  };
+
+  const err = (k: keyof FormData) =>
+    errores[k] ? <p id={`err-${k}`} className="text-red-700 text-sm mt-1" role="alert">{errores[k]}</p> : null;
+
   return (
-    <div className="space-y-3">
-      <div className="mb-4">
-        <h2 className="text-xl md:text-2xl font-extrabold mb-1 text-[#111827]">{t.step4Title}</h2>
-        <p className="text-sm md:text-base text-[#6b7280]">{t.step4Subtitle}</p>
-      </div>
+    <div>
+      <Titulo titulo={tx.step3Title} sub={tx.step3Sub} />
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold text-[#1a56db] uppercase tracking-wider mb-2">{t.labelUrgencia}</label>
-          <div className="grid grid-cols-2 gap-2 mt-2">
-            {urgenciaIds.map((id) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => updateFormData('urgencia', id)}
-                className={`p-2.5 md:p-3 border-2 rounded-xl text-center transition-all duration-200 cursor-pointer ${
-                  formData.urgencia === id
-                    ? 'border-[#1a56db] bg-gradient-to-br from-[#eff6ff] to-[#dbeafe] shadow-[0_4px_12px_rgba(26,86,219,0.15)]'
-                    : 'border-gray-200 bg-white hover:border-[#1a56db] hover:bg-[#eff6ff]'
-                }`}
-              >
-                <span className={`text-xs md:text-sm block ${formData.urgencia === id ? 'font-bold text-[#111827]' : 'font-semibold text-[#374151]'}`}>{t.urgencias[id]}</span>
-              </button>
-            ))}
-          </div>
-          {errors.urgencia && <p className="text-accent text-xs mt-1">{errors.urgencia}</p>}
+          <label htmlFor="f-nombre" className={labelCls}>{tx.labelNombre}</label>
+          <input id="f-nombre" type="text" autoComplete="name" value={f.nombre}
+            onChange={(e) => set('nombre', e.target.value)} className={inputCls(errores.nombre)}
+            aria-invalid={Boolean(errores.nombre)} aria-describedby={errores.nombre ? 'err-nombre' : undefined} />
+          {err('nombre')}
         </div>
         <div>
-          <label className="form-label-minimal">
-            {t.labelMensaje} <span className="text-gray-400">{t.labelMensajeOpcional}</span>
-          </label>
-          <textarea
-            value={formData.mensaje}
-            onChange={(e) => updateFormData('mensaje', e.target.value)}
-            className="form-input-minimal min-h-[80px] mt-1.5"
-            placeholder={t.placeholderMensaje}
-          />
+          <label htmlFor="f-tel" className={labelCls}>{tx.labelTelefono}</label>
+          <div className="flex gap-2">
+            <label htmlFor="f-prefijo" className="sr-only">{tx.labelPrefijo}</label>
+            <select id="f-prefijo" autoComplete="tel-country-code" value={f.codigo_pais}
+              onChange={(e) => set('codigo_pais', e.target.value)} className={`${inputCls(errores.codigo_pais)} w-[96px] shrink-0`}>
+              {PREFIJOS.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+            <input id="f-tel" type="tel" inputMode="tel" autoComplete="tel-national" value={f.telefono}
+              onChange={(e) => set('telefono', e.target.value.replace(/[^\d ]/g, ''))}
+              placeholder={t.placeholderTelefono} className={inputCls(errores.telefono)}
+              aria-invalid={Boolean(errores.telefono)} aria-describedby={errores.telefono ? 'err-telefono' : undefined} />
+          </div>
+          {err('telefono')}
+        </div>
+        <div>
+          <label htmlFor="f-email" className={labelCls}>{tx.labelEmail}</label>
+          <input id="f-email" type="email" inputMode="email" autoComplete="email" value={f.email}
+            onChange={(e) => set('email', e.target.value.trim())} placeholder={t.placeholderEmail} className={inputCls(errores.email)}
+            aria-invalid={Boolean(errores.email)} aria-describedby={errores.email ? 'err-email' : undefined} />
+          {err('email')}
+        </div>
+        <div className={pideFecha ? 'grid grid-cols-1 sm:grid-cols-2 gap-4' : ''}>
+          <div>
+            <label htmlFor="f-pais" className={labelCls}>{tx.labelPais}</label>
+            <select id="f-pais" autoComplete="country-name" value={f.pais_origen} onChange={(e) => onPais(e.target.value)} className={inputCls()}>
+              <option value="">{t.placeholderPais}</option>
+              {PAISES.map((p) => <option key={p} value={p}>{p}</option>)}
+            </select>
+          </div>
+          {pideFecha && (
+            <div>
+              <label htmlFor="f-fecha" className={labelCls}>{tx.labelFecha}</label>
+              <input id="f-fecha" type="date" autoComplete="bday" value={f.fecha_nacimiento}
+                onChange={(e) => set('fecha_nacimiento', e.target.value)} className={inputCls()} />
+            </div>
+          )}
+        </div>
+
+        <div className="border-t border-gray-200 pt-3">
+          <button type="button" aria-expanded={detalles} onClick={() => setDetalles(!detalles)}
+            className="w-full min-h-[44px] flex items-center justify-between text-base font-semibold text-secondary">
+            {tx.masDetalles}
+            <Chevron abierto={detalles} />
+          </button>
+          {detalles && (
+            <div className="space-y-4 pt-2">
+              <fieldset>
+                <legend className={labelCls}>{tx.labelUrgencia}</legend>
+                <div className="grid grid-cols-2 gap-2">
+                  {urgenciaIds.map((id) => {
+                    const activo = f.urgencia === id;
+                    return (
+                      <button key={id} type="button" aria-pressed={activo}
+                        onClick={() => set('urgencia', activo ? '' : id)}
+                        className={`min-h-[44px] px-3 rounded-xl border text-sm transition-colors duration-200 ${
+                          activo ? 'bg-secondary border-secondary text-white font-semibold' : 'border-gray-300 text-[#1D1D1B] hover:bg-[#F0F2F9]'
+                        }`}>
+                        {t.urgencias[id]}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+              <div>
+                <label htmlFor="f-mensaje" className={labelCls}>{tx.labelMensaje}</label>
+                <textarea id="f-mensaje" value={f.mensaje} onChange={(e) => set('mensaje', e.target.value)}
+                  placeholder={t.placeholderMensaje}
+                  className="w-full min-h-[96px] px-3 py-2 rounded-xl border border-gray-300 bg-white text-base text-[#1D1D1B] placeholder:text-[#666666] focus:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary" />
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
   );
 }
 
+/* ---------- formulario ---------- */
+
 interface ContactFormClientProps {
-  ciudades: { id: string; label: string }[];
+  ciudades: CiudadOpcion[];
   servicios?: ServicioUI[];
   locale?: Locale;
 }
 
+const TOTAL = 3;
+
 export default function ContactFormClient({ ciudades, servicios, locale = 'es' }: ContactFormClientProps) {
   const t = getDictionary(locale).request;
-  const listaServicios = servicios && servicios.length > 0 ? servicios : SERVICIOS_FALLBACK;
-  const nombrePorSlug: Record<string, string> = Object.fromEntries(listaServicios.map((s) => [s.slug, s.nombre]));
+  const tx = SOLICITAR_I18N[locale];
+  const lista = servicios && servicios.length > 0 ? servicios : SERVICIOS_FALLBACK;
+  const nombrePorSlug: Record<string, string> = Object.fromEntries(lista.map((s) => [s.slug, s.nombre]));
   const searchParams = useSearchParams();
-  const [currentStep, setCurrentStep] = useState(1);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-  const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
+  const topRef = useRef<HTMLDivElement>(null);
 
-  // 03/12/2026 (Adol): anti-bot sin fricción para la persona — campo trampa
-  // (invisible, solo lo rellena un script que vuelca todos los inputs) y
-  // marca de tiempo de apertura (un envío más rápido de lo humanamente
-  // posible delata un envío automático). Ninguno se muestra ni se valida
-  // contra el usuario real; /api/leads los revisa y descarta en silencio.
+  const [paso, setPaso] = useState(0);
+  const [ciudadPrecargada, setCiudadPrecargada] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [exito, setExito] = useState(false);
+  const [errorEnvio, setErrorEnvio] = useState('');
+  const [errores, setErrores] = useState<Errores>({});
+
+  // Anti-bot sin fricción (campo trampa + tiempo mínimo), igual que antes.
   const [hp, setHp] = useState('');
   const [formOpenedAt] = useState(() => Date.now());
 
-  // Determinar el flujo: si viene con servicio preseleccionado, primero pedimos ciudad
-  const [flowType, setFlowType] = useState<'default' | 'from-service' | 'from-city'>('default');
-
-  const [formData, setFormData] = useState<FormData>({
-    nombre: '',
-    email: '',
-    codigo_pais: '',
-    telefono: '',
-    pais_origen: '',
-    ciudad_origen: '',
-    fecha_nacimiento: '',
-    servicios: [],
-    ciudad_interes: '',
-    presupuesto: '',
-    urgencia: '',
-    mensaje: '',
-    utm_source: '',
-    utm_medium: '',
-    utm_campaign: '',
-    landing_page: '',
+  const [f, setF] = useState<FormData>({
+    servicios: [], ciudad_interes: '', nombre: '', email: '', codigo_pais: '+34', telefono: '',
+    pais_origen: '', fecha_nacimiento: '', urgencia: '', mensaje: '',
+    utm_source: '', utm_medium: '', utm_campaign: '', landing_page: '',
   });
 
+  // Precarga desde la URL: servicio / categorias (CSV, del kit) / ciudad /
+  // mensaje (de «mi caso es otro») y UTMs con respaldo en sessionStorage.
   useEffect(() => {
     let servicio = searchParams.get('servicio') || '';
     let ciudad = searchParams.get('ciudad') || '';
-    // 04/12/2026 (Taller, Fase 3 — "arma tu kit" de /es/servicios): el kit
-    // manda varios slugs a la vez en "categorias" (CSV), no uno solo en
-    // "servicio". El formulario ya soporta multiservicio (formData.servicios
-    // es un array — "la web envía un POST del webhook por cada servicio",
-    // ver .env.example) así que solo hace falta precargar el array entero.
-    const categorias = searchParams.get('categorias') || '';
-    const serviciosDelKit = categorias ? categorias.split(',').map((s) => s.trim()).filter(Boolean) : [];
-    // 02/12/2026 (Adol): "mi caso es otro" en /es/ruta manda el texto libre
-    // (escrito o dictado) aquí, precargado en el campo mensaje ya existente.
+    const categorias = (searchParams.get('categorias') || '').split(',').map((s) => s.trim()).filter(Boolean);
     const mensaje = searchParams.get('mensaje') || '';
-    // 04/12/2026 (Taller): si esta URL no lleva los UTM (caso típico: se
-    // llega por un CTA interno desde Destinos/Servicios, que no los
-    // reconstruye), se cae al primer toque de la sesión que capturó
-    // UtmCapture.tsx en el layout raíz — así no se pierde la atribución
-    // de campaña solo por pasar por una página intermedia.
     const readUtm = (key: string) => {
       const fromUrl = searchParams.get(key);
       if (fromUrl) return fromUrl;
-      try {
-        return sessionStorage.getItem(`h4s_${key}`) || '';
-      } catch {
-        return '';
-      }
+      try { return sessionStorage.getItem(`h4s_${key}`) || ''; } catch { return ''; }
     };
-    const utm_source = readUtm('utm_source');
-    const utm_medium = readUtm('utm_medium');
-    const utm_campaign = readUtm('utm_campaign');
-
-    // Si servicio viene como "abogados-elche" (slug combinado), extraer servicio y ciudad
+    // "abogados-elche" → servicio + ciudad
     if (servicio && servicio.includes('-') && !ciudad) {
       const parts = servicio.split('-');
-      const posibleServicio = parts[0];
-      if ((SERVICIOS_ORDER_UI as readonly string[]).includes(posibleServicio)) {
-        servicio = posibleServicio;
-        ciudad = parts.slice(1).join('-'); // "elche" o "las-palmas" etc
+      if ((SERVICIOS_ORDER_UI as readonly string[]).includes(parts[0])) {
+        servicio = parts[0];
+        ciudad = parts.slice(1).join('-');
       }
     }
-
-    setFormData((prev) => ({
+    const servs = categorias.length ? categorias : servicio ? [servicio] : [];
+    const ciudadValida = ciudad && ciudades.some((c) => c.id === ciudad) ? ciudad : '';
+    setF((prev) => ({
       ...prev,
-      servicios: serviciosDelKit.length > 0 ? serviciosDelKit : servicio ? [servicio] : prev.servicios,
-      ciudad_interes: ciudad || prev.ciudad_interes,
+      servicios: servs.length ? servs : prev.servicios,
+      ciudad_interes: ciudadValida || prev.ciudad_interes,
       mensaje: mensaje || prev.mensaje,
-      utm_source,
-      utm_medium,
-      utm_campaign,
+      utm_source: readUtm('utm_source'),
+      utm_medium: readUtm('utm_medium'),
+      utm_campaign: readUtm('utm_campaign'),
       landing_page: typeof window !== 'undefined' ? window.location.href : '',
     }));
-
-    // Determinar el tipo de flujo
-    if ((servicio || serviciosDelKit.length > 0) && ciudad) {
-      // Ambos preseleccionados: saltar a paso 3 (datos personales)
-      setCurrentStep(3);
-      setFlowType('default');
-    } else if (servicio || serviciosDelKit.length > 0) {
-      // Viene desde página de servicio (o del kit): primero elegir ciudad
-      setFlowType('from-service');
-      setCurrentStep(1);
-    } else if (ciudad) {
-      // Viene desde página de ciudad: primero elegir servicio
-      setFlowType('from-city');
-      setCurrentStep(1);
-    } else {
-      // Sin preselección: flujo normal (servicio → ciudad → datos)
-      setFlowType('default');
-      setCurrentStep(1);
-    }
-  }, [searchParams]);
+    setCiudadPrecargada(Boolean(ciudadValida));
+    setPaso(servs.length && ciudadValida ? 2 : servs.length ? 1 : 0);
+  }, [searchParams, ciudades]);
 
   useEffect(() => {
     document.body.classList.add('form-active');
     return () => document.body.classList.remove('form-active');
   }, []);
 
-  const updateFormData = (field: keyof FormData, value: string | string[]) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-    if (errors[field]) {
-      setErrors((prev) => ({ ...prev, [field]: undefined }));
+  const set = (k: keyof FormData, v: string | string[]) => {
+    setF((prev) => ({ ...prev, [k]: v }));
+    if (errores[k]) setErrores((prev) => ({ ...prev, [k]: undefined }));
+  };
+
+  const irA = (n: number) => {
+    setPaso(n);
+    setErrorEnvio('');
+    requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+
+  const validar = (n: number): boolean => {
+    const e: Errores = {};
+    if (n === 0 && !f.servicios.length) e.servicios = t.errorServicio;
+    if (n === 1 && !f.ciudad_interes) e.ciudad_interes = t.errorCiudad;
+    if (n === 2) {
+      if (!f.nombre.trim()) e.nombre = t.errorNombre;
+      if (!f.email.trim()) e.email = t.errorEmail;
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) e.email = t.errorEmailInvalido;
+      if (f.telefono.replace(/\D/g, '').length < 6) e.telefono = t.errorTelefono;
+      if (!f.codigo_pais) e.codigo_pais = t.errorCodigoPais;
     }
+    setErrores(e);
+    return Object.keys(e).length === 0;
   };
 
-  const validatePersonalData = (newErrors: Partial<Record<keyof FormData, string>>) => {
-    if (!formData.nombre.trim()) newErrors.nombre = t.errorNombre;
-    if (!formData.email.trim()) newErrors.email = t.errorEmail;
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = t.errorEmailInvalido;
-    if (!formData.fecha_nacimiento) newErrors.fecha_nacimiento = t.errorFechaNacimiento;
-    if (!formData.codigo_pais) newErrors.codigo_pais = t.errorCodigoPais;
-    if (!formData.telefono.trim()) newErrors.telefono = t.errorTelefono;
-    if (!formData.pais_origen) newErrors.pais_origen = t.errorPais;
+  const siguiente = () => {
+    if (!validar(paso)) return;
+    // Si la ciudad ya venía de la página de origen, no se vuelve a preguntar.
+    if (paso === 0 && ciudadPrecargada && f.ciudad_interes) irA(2);
+    else irA(Math.min(paso + 1, TOTAL - 1));
   };
 
-  const validateBudget = (newErrors: Partial<Record<keyof FormData, string>>) => {
-    if (!formData.urgencia) newErrors.urgencia = t.errorUrgencia;
+  const elegirCiudad = (id: string) => {
+    set('ciudad_interes', id);
+    setTimeout(() => irA(2), 250);
   };
 
-  const validateStep = (step: number): boolean => {
-    const newErrors: Partial<Record<keyof FormData, string>> = {};
-    
-    if (flowType === 'from-service') {
-      if (step === 1 && !formData.ciudad_interes) newErrors.ciudad_interes = t.errorCiudad;
-      if (step === 2) validatePersonalData(newErrors);
-      if (step === 3) validateBudget(newErrors);
-    } else if (flowType === 'from-city') {
-      if (step === 1 && !formData.servicios.length) newErrors.servicios = t.errorServicio;
-      if (step === 2) validatePersonalData(newErrors);
-      if (step === 3) validateBudget(newErrors);
-    } else {
-      if (step === 1 && !formData.servicios.length) newErrors.servicios = t.errorServicio;
-      if (step === 2 && !formData.ciudad_interes) newErrors.ciudad_interes = t.errorCiudad;
-      if (step === 3) validatePersonalData(newErrors);
-      if (step === 4) validateBudget(newErrors);
-    }
-    
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+  const toggleServicio = (slug: string) => {
+    set('servicios', f.servicios.includes(slug) ? f.servicios.filter((s) => s !== slug) : [...f.servicios, slug]);
   };
 
-  const nextStep = () => {
-    const maxSteps = flowType === 'default' ? 4 : 3;
-    if (validateStep(currentStep)) setCurrentStep((prev) => Math.min(prev + 1, maxSteps));
-  };
-
-  const prevStep = () => setCurrentStep((prev) => Math.max(prev - 1, 1));
-
-  const calculateScore = (): number => {
-    let score = 50;
-    score += PRESUPUESTO_SCORES[formData.presupuesto] ?? 0;
-    score += URGENCIA_SCORES[formData.urgencia] ?? 0;
-    if (['seguros', 'abogados', 'inmobiliarias'].some((s) => formData.servicios.includes(s))) score += 10;
-    if (formData.ciudad_interes && formData.ciudad_interes !== 'otra') score += 5;
-    if (formData.mensaje && formData.mensaje.length > 50) score += 5;
-    return Math.min(100, score);
-  };
-
-  const handleSubmit = async () => {
-    const lastStep = flowType === 'default' ? 4 : 3;
-    if (!validateStep(lastStep)) return;
-    setIsSubmitting(true);
+  const enviar = async () => {
+    if (enviando || !validar(2)) return;
+    setEnviando(true);
+    setErrorEnvio('');
     try {
-      const score = calculateScore();
-      const response = await fetch('/api/leads', {
+      let score = 50 + (URGENCIA_SCORES[f.urgencia] ?? 0);
+      if (['seguros', 'abogados', 'inmobiliarias'].some((s) => f.servicios.includes(s))) score += 10;
+      if (f.ciudad_interes && f.ciudad_interes !== 'otra') score += 5;
+      if (f.mensaje.length > 50) score += 5;
+      const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          nombre: formData.nombre,
-          email: formData.email,
-          codigo_pais: formData.codigo_pais,
-          telefono: formData.telefono,
-          pais_origen: formData.pais_origen,
-          ciudad_origen: formData.ciudad_origen,
-          fecha_nacimiento: formData.fecha_nacimiento || undefined,
-          servicios: formData.servicios,
-          servicio: formData.servicios.join(','),
-          ciudad: formData.ciudad_interes,
-          ciudad_servicio_espana_nombre:
-            ciudades.find((c) => c.id === formData.ciudad_interes)?.label ?? '',
-          presupuesto: formData.presupuesto,
-          urgencia: formData.urgencia,
-          mensaje: formData.mensaje,
-          landing_page: formData.landing_page,
-          utm_source: formData.utm_source,
-          utm_medium: formData.utm_medium,
-          utm_campaign: formData.utm_campaign,
-          score,
+          nombre: f.nombre.trim(),
+          email: f.email,
+          codigo_pais: f.codigo_pais,
+          telefono: f.telefono.replace(/\D/g, ''),
+          pais_origen: f.pais_origen,
+          fecha_nacimiento: f.fecha_nacimiento || undefined,
+          servicios: f.servicios,
+          servicio: f.servicios.join(','),
+          ciudad: f.ciudad_interes,
+          ciudad_servicio_espana_nombre: ciudades.find((c) => c.id === f.ciudad_interes)?.label ?? '',
+          urgencia: f.urgencia,
+          mensaje: f.mensaje,
+          landing_page: f.landing_page,
+          utm_source: f.utm_source,
+          utm_medium: f.utm_medium,
+          utm_campaign: f.utm_campaign,
+          score: Math.min(100, score),
           idioma_preferido: locale,
           hp,
           ts: formOpenedAt,
         }),
       });
-      if (response.ok) {
+      if (res.ok) {
         trackMetaEvent('Lead');
-        setIsSuccess(true);
+        setExito(true);
+        requestAnimationFrame(() => window.scrollTo({ top: 0 }));
       } else {
-        const data = await response.json();
-        alert(data.error || t.errorEnvio);
+        const data = await res.json().catch(() => ({}));
+        setErrorEnvio(data.error || t.errorEnvio);
       }
-    } catch (error) {
-      console.error('Error:', error);
-      alert(t.errorConexion);
+    } catch {
+      setErrorEnvio(t.errorConexion);
     } finally {
-      setIsSubmitting(false);
+      setEnviando(false);
     }
   };
 
-  if (isSuccess) {
+  if (exito) {
     return (
-      <div className="py-4 md:py-10 bg-gray-50">
-        <div className="container-narrow text-center w-full">
-          <div className="max-w-xl mx-auto">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-accent/10 text-accent mb-8">
-              <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">{t.successTitle}</h1>
-            <p className="text-xl text-gray-600 mb-10 max-w-lg mx-auto">
-              {t.successMessage}
-            </p>
-            <div className="flex flex-wrap justify-center gap-4 mb-10 text-sm text-gray-500">
-              <span className="inline-flex items-center gap-1"><svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> {t.successRespuesta}</span>
-              <span className="inline-flex items-center gap-1"><svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg> {t.successDatos}</span>
-            </div>
-            <Link href={`/${locale}`} className="btn-minimal-lg">
-              {t.volverInicio}
-            </Link>
+      <div className="py-10 md:py-16">
+        <div className="container-narrow text-center max-w-xl mx-auto">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#F0F2F9] text-secondary mb-6">
+            <svg className="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
           </div>
+          <h1 className="text-3xl md:text-4xl font-bold text-secondary mb-4">{t.successTitle}</h1>
+          <p className="text-lg text-[#666666] mb-8">{t.successMessage}</p>
+          <Link href={`/${locale}`} className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl bg-secondary text-white font-semibold">
+            {t.volverInicio}
+          </Link>
         </div>
       </div>
     );
   }
 
-  const totalSteps = flowType === 'default' ? 4 : 3;
-  
-  // Función para auto-avanzar al siguiente paso
-  const autoAdvanceToNextStep = () => {
-    const maxSteps = totalSteps;
-    if (currentStep < maxSteps) {
-      setCurrentStep((prev) => prev + 1);
-    }
-  };
-  
-  // Función para renderizar el paso correcto según el flujo
-  const renderStep = () => {
-    const common = { formData, updateFormData, errors, t };
-    if (flowType === 'from-service') {
-      switch (currentStep) {
-        case 1: return <Step2 {...common} ciudades={ciudades} onAutoAdvance={autoAdvanceToNextStep} />;
-        case 2: return <Step3 {...common} />;
-        case 3: return <Step4 {...common} />;
-        default: return null;
-      }
-    } else if (flowType === 'from-city') {
-      switch (currentStep) {
-        case 1: return <Step1 {...common} servicios={listaServicios} locale={locale} onAutoAdvance={autoAdvanceToNextStep} />;
-        case 2: return <Step3 {...common} />;
-        case 3: return <Step4 {...common} />;
-        default: return null;
-      }
-    } else {
-      switch (currentStep) {
-        case 1: return <Step1 {...common} servicios={listaServicios} locale={locale} onAutoAdvance={autoAdvanceToNextStep} />;
-        case 2: return <Step2 {...common} ciudades={ciudades} onAutoAdvance={autoAdvanceToNextStep} />;
-        case 3: return <Step3 {...common} />;
-        case 4: return <Step4 {...common} />;
-        default: return null;
-      }
-    }
-  };
+  const ciudadLabel = ciudades.find((c) => c.id === f.ciudad_interes)?.label;
 
   return (
-    <div className="py-4 md:py-10">
-      <div className="container-narrow">
-        <div className="mb-6">
-          <div className="flex justify-between items-center mb-3">
-            <span className="text-xs font-bold uppercase tracking-[0.1em] text-[#1a56db]">
-              {(() => {
-                if (flowType === 'from-service' && currentStep === 1) {
-                  return `${t.eligeCiudadPaso} ${currentStep} / ${totalSteps}`;
-                } else if (flowType === 'from-city' && currentStep === 1) {
-                  return `${t.eligeServicioPaso} ${currentStep} / ${totalSteps}`;
-                } else {
-                  return `${t.paso} ${currentStep} / ${totalSteps}`;
-                }
-              })()}
-            </span>
-            <div className="flex gap-1.5">
-              {Array.from({ length: totalSteps }, (_, i) => (
-                <div
-                  key={i}
-                  className={`w-8 h-1.5 rounded-full transition-all duration-300 ${
-                    i < currentStep ? 'bg-[#1a56db]' : 'bg-gray-200'
-                  }`}
-                />
-              ))}
-            </div>
+    <div className="py-4 md:py-10" ref={topRef}>
+      <div className="container-narrow max-w-2xl">
+        {/* progreso */}
+        <div className="mb-4">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-sm font-semibold text-secondary" aria-live="polite">{tx.paso(paso + 1, TOTAL)}</span>
+            {paso === 0 && f.servicios.length > 0 && (
+              <span className="text-sm text-[#666666]">{tx.elegidos(f.servicios.length)}</span>
+            )}
           </div>
-          <div className="h-1 bg-gray-200 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-[#1a56db] transition-all duration-300 rounded-full"
-              style={{ width: `${(currentStep / totalSteps) * 100}%` }}
-            />
+          <div className="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+            <div className="h-full bg-secondary rounded-full transition-transform duration-300 origin-left"
+              style={{ transform: `scaleX(${(paso + 1) / TOTAL})` }} />
           </div>
         </div>
 
-        <div className="bg-white border border-gray-200 p-4 md:p-6 rounded-xl">
-          {/* Campo trampa anti-bot: invisible para una persona (fuera de
-              pantalla, no por display:none/visibility:hidden, que algunos
-              bots ya filtran), fuera del tabulado y sin label — un script
-              que rellena todos los inputs del formulario lo marca; un
-              usuario real nunca lo ve ni lo toca. */}
-          <input
-            type="text"
-            name="empresa"
-            value={hp}
-            onChange={(e) => setHp(e.target.value)}
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            style={{
-              position: 'absolute', width: '1px', height: '1px', margin: '-1px',
-              padding: 0, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0,
-            }}
-          />
-          {/* Banner de información preseleccionada - ahora EDITABLE */}
-          {(formData.servicios.length > 0 || formData.ciudad_interes) && currentStep > 1 && (
-            <div className="mb-4 p-2.5 bg-blue-50 border border-blue-200 rounded-lg">
-              <p className="text-xs text-blue-800 font-medium mb-2">{t.buscas}</p>
-              <div className="flex flex-wrap gap-2">
-                {formData.servicios.map((servicioId) => (
-                  <button
-                    key={servicioId}
-                    type="button"
-                    onClick={() => {
-                      if (flowType === 'from-city' || flowType === 'default') {
-                        setCurrentStep(1);
-                      } else if (flowType === 'from-service') {
-                        setFlowType('default');
-                        setCurrentStep(1);
-                      }
-                    }}
-                    className="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-full text-xs border border-blue-300 hover:border-blue-500 hover:bg-blue-50 transition-all group"
-                  >
-                    <span className="text-blue-600">✓</span>
-                    <span className="font-medium">
-                      {nombrePorSlug[servicioId] ?? servicioId}
-                    </span>
-                    <span className="text-xs text-gray-400 group-hover:text-blue-600">✏️</span>
-                  </button>
-                ))}
-                {formData.ciudad_interes && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      // Ir al paso de selección de ciudad
-                      if (flowType === 'from-service' || flowType === 'default') {
-                        const ciudadStep = flowType === 'from-service' ? 1 : 2;
-                        setCurrentStep(ciudadStep);
-                      } else if (flowType === 'from-city') {
-                        // Cambiar el flujo a default y volver al paso 2 (ciudad)
-                        setFlowType('default');
-                        setCurrentStep(2);
-                      }
-                    }}
-                    className="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-full text-xs border border-[#2C3F91]/30 hover:border-[#2C3F91] hover:bg-accent/5 transition-all group"
-                  >
-                    <svg className="w-4 h-4 text-[#2C3F91] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                    <span className="font-medium">
-                      {ciudades.find(c => c.id === formData.ciudad_interes)?.label}
-                    </span>
-                    <svg className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#2C3F91] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
-                  </button>
-                )}
-              </div>
-              <p className="text-xs text-gray-500 mt-1.5 flex items-center gap-1">{t.hazClicCambiar} <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg></p>
-            </div>
-          )}
-          
-          {renderStep()}
-
-          <div className="flex justify-between mt-4 pt-4 border-t border-gray-200">
-            <button
-              type="button"
-              onClick={prevStep}
-              disabled={currentStep === 1}
-              className={`btn-ghost-minimal ${currentStep === 1 ? 'invisible' : ''}`}
-            >
-              {t.anterior}
-            </button>
-            {currentStep < totalSteps ? (
-              <button type="button" onClick={nextStep} className="btn-minimal">
-                {t.siguiente}
+        {/* lo ya elegido, siempre editable */}
+        {(f.servicios.length > 0 || f.ciudad_interes) && (
+          <div className="mb-4 flex flex-wrap gap-2">
+            {f.servicios.map((slug) => (
+              <span key={slug} className="inline-flex items-center gap-1 min-h-[36px] pl-3 pr-1 rounded-full bg-[#F0F2F9] text-sm text-[#1D1D1B]">
+                {nombrePorSlug[slug] ?? slug}
+                <button type="button" onClick={() => toggleServicio(slug)} aria-label={`${tx.cambiar}: ${nombrePorSlug[slug] ?? slug}`}
+                  className="w-9 h-9 flex items-center justify-center rounded-full text-[#666666] hover:text-[#1D1D1B]">
+                  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg>
+                </button>
+              </span>
+            ))}
+            {paso !== 0 && (
+              <button type="button" onClick={() => irA(0)} className="min-h-[36px] px-3 text-sm font-semibold text-secondary underline underline-offset-2">
+                + {tx.cambiar}
               </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleSubmit}
-                disabled={isSubmitting}
-                className="btn-minimal"
-              >
-                {isSubmitting ? t.enviando : t.enviarSolicitud}
+            )}
+            {f.ciudad_interes && paso !== 1 && (
+              <button type="button" onClick={() => irA(1)}
+                className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-full border border-gray-300 text-sm text-[#1D1D1B] hover:bg-[#F0F2F9]">
+                <svg className="w-4 h-4 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657 13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" /></svg>
+                {ciudadLabel} · <span className="text-secondary font-semibold">{tx.cambiar}</span>
               </button>
             )}
           </div>
-        </div>
+        )}
 
-        <div className="mt-4 text-center">
-          <p className="text-xs text-gray-600 flex items-center justify-center gap-1"><svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg> {t.datosProtegidos}</p>
+        <div className="bg-white">
+          <input type="text" name="empresa" value={hp} onChange={(e) => setHp(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true"
+            style={{ position: 'absolute', width: '1px', height: '1px', margin: '-1px', padding: 0, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }} />
+
+          {paso === 0 && <PasoServicios servicios={lista} elegidos={f.servicios} onToggle={toggleServicio} tx={tx} error={errores.servicios} />}
+          {paso === 1 && <PasoCiudad ciudades={ciudades} elegida={f.ciudad_interes} onElegir={elegirCiudad} tx={tx} otraCiudad={t.otherCity} error={errores.ciudad_interes} />}
+          {paso === 2 && <PasoDatos f={f} set={set} errores={errores} tx={tx} t={t} pideFecha={f.servicios.includes('seguros')} />}
+
+          {errorEnvio && (
+            <div className="mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-sm text-red-800" role="alert">
+              {errorEnvio}{' '}
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline">{tx.errorWhatsapp}</a>
+            </div>
+          )}
+
+          {/* acciones: fijas abajo en el móvil para no tener que buscar el botón */}
+          <div className="sticky bottom-0 z-10 -mx-4 px-4 py-3 mt-6 bg-white/95 backdrop-blur border-t border-gray-200 md:static md:mx-0 md:px-0 md:bg-transparent md:backdrop-blur-0">
+            <div className="flex items-center gap-3">
+              {paso > 0 && (
+                <button type="button" onClick={() => irA(paso - 1)}
+                  className="min-h-[48px] px-4 rounded-xl text-base font-semibold text-[#1D1D1B] hover:bg-[#F0F2F9]">
+                  {tx.atras}
+                </button>
+              )}
+              {paso < TOTAL - 1 ? (
+                paso === 1 ? null : (
+                  <button type="button" onClick={siguiente}
+                    className="flex-1 min-h-[48px] px-6 rounded-xl bg-secondary text-white text-base font-semibold disabled:opacity-60"
+                    disabled={paso === 0 && f.servicios.length === 0}>
+                    {tx.continuar}{paso === 0 && f.servicios.length > 0 ? ` (${f.servicios.length})` : ''}
+                  </button>
+                )
+              ) : (
+                <button type="button" onClick={enviar} disabled={enviando}
+                  className="flex-1 min-h-[48px] px-6 rounded-xl bg-secondary text-white text-base font-semibold disabled:opacity-60">
+                  {enviando ? t.enviando : t.enviarSolicitud}
+                </button>
+              )}
+            </div>
+            {paso === TOTAL - 1 && (
+              <p className="mt-2 text-xs text-[#666666] text-center">
+                {tx.privacidad[0]}
+                <Link href={localePath(locale, 'privacy')} className="underline">{tx.privacidad[1]}</Link>.
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </div>

@@ -20,7 +20,7 @@ export default async function SolicitarPage() {
   const [ciudades, servicios] = await Promise.all([getCiudades(), getServicios(LOCALE)]);
 
   const ciudadesOpciones = [
-    ...ciudades.map((c) => ({ id: c.slug, label: c.nombre })),
+    ...ciudades.map((c) => ({ id: c.slug, label: c.nombre, provincia: c.provincia })),
     { id: 'otra', label: t.request.otherCity },
   ];
 
