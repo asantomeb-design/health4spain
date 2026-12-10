@@ -585,6 +585,12 @@ export default function RutaExplorer({ ciudad, requestUrl, servicesUrl, t, local
   const [ciudadSel, setCiudadSel] = useState(ciudad);
   const [perfil, setPerfil] = useState<string>('estudiante');
   const [ubi, setUbi] = useState<'fuera' | 'dentro'>('fuera');
+  // 10/12/2026 (Taller): ?perfil=… preselecciona el perfil (enlace «ver mi ruta»
+  // desde /<idioma>/guia/<perfil>). Se lee en el cliente para no tocar las 5 páginas.
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search).get('perfil');
+    if (p && (p === 'otro' || t.perfiles.some((x) => x.v === p))) setPerfil(p);
+  }, [t]);
 
   const eje = t.perfiles.find((p) => p.v === perfil)?.eje ?? 'estudios';
   const clave = `${ubi}-${eje}`;
