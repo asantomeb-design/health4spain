@@ -121,6 +121,15 @@ const nextConfig = {
       },
     ];
   },
+  // 10/12/2026 (Taller): guías por perfil en 5 idiomas, un único HTML estático
+  // (public/guia/index.html) que lee idioma y perfil de la propia ruta.
+  // URL estables para que GHL las envíe con la etiqueta pidio-guia.
+  async rewrites() {
+    return [
+      { source: '/:lang(es|en|de|fr|pt)/guia', destination: '/guia/index.html' },
+      { source: '/:lang(es|en|de|fr|pt)/guia/:perfil(estudiar|trabajar|jubilarse|emprender|ya-estoy)', destination: '/guia/index.html' },
+    ];
+  },
 };
  
 module.exports = nextConfig;
