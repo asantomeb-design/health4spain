@@ -80,6 +80,14 @@ const nextConfig = {
         destination: '/es',
         permanent: true,
       },
+      // 10/12/2026 (Taller): GHL enlaza /<idioma>/guia/{{contact.h4s_perfil_cliente}},
+      // cuyos valores son los del itinerario (estudiante, trabajador, jubilado,
+      // empresario): se llevan al slug de la guía.
+      { source: '/:lang(es|en|de|fr|pt)/guia/estudiante', destination: '/:lang/guia/estudiar', permanent: true },
+      { source: '/:lang(es|en|de|fr|pt)/guia/trabajador', destination: '/:lang/guia/trabajar', permanent: true },
+      { source: '/:lang(es|en|de|fr|pt)/guia/jubilado', destination: '/:lang/guia/jubilarse', permanent: true },
+      { source: '/:lang(es|en|de|fr|pt)/guia/empresario', destination: '/:lang/guia/emprender', permanent: true },
+      { source: '/:lang(es|en|de|fr|pt)/guia/otro', destination: '/:lang/guia/ya-estoy', permanent: true },
     ];
   },
   // Headers de seguridad y caché
