@@ -130,7 +130,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: { c
           <p className="fam-sub" style={{ marginBottom: '1.25rem' }}>
             tick what you need, family by family — we save it to your folder and you send it all together whenever you want.
           </p>
-          <ArmaTuKit ciudad={ciudad} hrefSalud={requestHrefSalud} hrefKubeo={requestHrefKubeo} hrefSolicitar={`/${LOCALE}/${r.request}`} locale={LOCALE} />
+          <ArmaTuKit ciudad={ciudad} hrefSalud={requestHrefSalud} hrefSolicitar={`/${LOCALE}/${r.request}`} locale={LOCALE} />
         </div>
       </section>
 

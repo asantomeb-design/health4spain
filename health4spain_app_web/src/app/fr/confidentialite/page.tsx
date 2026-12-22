@@ -50,7 +50,7 @@ export default function ConfidentialitePage() {
               Nous utilisons vos informations personnelles pour :
             </p>
             <ul className="list-disc pl-6 text-gray-700 space-y-2">
-              <li>Vous connecter avec des professionnels vérifiés qui peuvent vous aider</li>
+              <li>Vous connecter avec des professionnels qui peuvent vous aider</li>
               <li>Répondre à vos demandes</li>
               <li>Vous envoyer des informations pertinentes sur nos services</li>
               <li>Améliorer nos services</li>

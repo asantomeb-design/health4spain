@@ -89,7 +89,7 @@ export default async function SobreNosotrosPage() {
           <p className="text-xl md:text-2xl text-gray-600 max-w-2xl mx-auto">{t.about.howWeWorkSubtitle}</p>
         </div>
         <div className="container-narrow">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="max-w-2xl mx-auto">
             <div className="profile-card">
               <h3 className="text-2xl font-bold mb-6">{t.about.forYou}</h3>
               <ul className="space-y-4">
@@ -100,20 +100,6 @@ export default async function SobreNosotrosPage() {
                   </li>
                 ))}
               </ul>
-            </div>
-            <div className="profile-card">
-              <h3 className="text-2xl font-bold mb-6">{t.about.forProfessionals}</h3>
-              <ul className="space-y-4">
-                {t.about.forProfessionalItems.map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <svg className="w-6 h-6 text-accent-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
-                    <span className="text-gray-700">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <a href="https://coasemed.com/colaboradores.html" target="_blank" rel="noopener noreferrer" className="btn-outline mt-6" style={{ display: 'inline-block' }}>
-                quiero unirme a la red →
-              </a>
             </div>
           </div>
         </div>

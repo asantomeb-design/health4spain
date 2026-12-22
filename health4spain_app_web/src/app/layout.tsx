@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   // 03/12/2026 (Taller): misma corrección que footer.description y Organization
   // JSON-LD — fuera el lenguaje de marketplace que "conecta" gratis.
-  description: "Tu ruta para instalarte en España: el seguro de salud vía agente colegiado, y una red de colaboradores reales para vivienda, gestoría y abogados.",
+  description: "Tu ruta para instalarte en España: el seguro de salud vía agente colegiado, y te buscamos profesional para vivienda, gestoría y abogados.",
   keywords: ["extranjeros españa", "residentes internacionales", "seguros extranjeros", "abogados", "inmobiliarias extranjeros", "servicios para extranjeros"],
   authors: [{ name: "Health4Spain" }],
   creator: "Health4Spain",

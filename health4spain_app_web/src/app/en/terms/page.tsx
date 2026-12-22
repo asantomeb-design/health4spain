@@ -33,7 +33,7 @@ export default function TermsPage() {
           <section>
             <h2 className="mb-6 text-2xl font-bold">2. Description of Service</h2>
             <p className="text-gray-700 leading-relaxed">
-              Health4Spain is a connection platform that puts people who wish to settle in Spain in touch with verified professionals (lawyers, insurance brokers, real estate agents and administrative managers).
+              Health4Spain is a connection platform that puts people who wish to settle in Spain in touch with professionals (lawyers, insurance brokers, real estate agents and administrative managers).
             </p>
           </section>
 

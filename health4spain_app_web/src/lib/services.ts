@@ -1,4 +1,4 @@
-import { supabase } from './supabase';
+import { lecturaPublica as supabase } from './lectura';
 import type { Locale } from './routes';
 
 /** Orden de servicios: Seguros de Salud destacado primero */
@@ -58,7 +58,7 @@ export async function getServicioBySlug(slug: string, locale: Locale = 'es'): Pr
         .from('servicios_catalogo')
         .select('slug, nombre, nombre_plural, icon, descripcion_corta, keywords')
         .eq('slug', slug)
-        .single();
+        .maybeSingle();
       return fallback || null;
     }
 

@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 import { LandingPage } from '@/lib/types';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ServiceIcon from '@/components/ServiceIcon';
-import { getLandingBySlug, getActiveLandingSlugs } from '@/lib/data';
+import { getLandingBySlug } from '@/lib/data';
 import { getDictionary } from '@/lib/dictionaries';
 import { ROUTES } from '@/lib/routes';
 import type { Locale } from '@/lib/routes';
@@ -14,7 +14,6 @@ const LOCALE: Locale = 'de';
 const t = getDictionary(LOCALE);
 const r = ROUTES[LOCALE];
 
-export const revalidate = 86400;
 
 async function getLanding(slug: string): Promise<LandingPage | null> {
   return getLandingBySlug(slug, LOCALE);
@@ -77,7 +76,7 @@ const SERVICIOS_DATA: Record<string, {
   'abogados': {
     titulo: 'Anwälte',
     subtitulo: 'Experten in allen Bereichen: Familie, Zivil-, Arbeits- und Ausländerrecht',
-    descripcion: 'Sie brauchen einen Anwalt für Scheidung, Erbschaft, Arbeitsverträge, Visa oder jede andere Rechtsangelegenheit. Wir verbinden Sie mit verifizierten Fachleuten, die Ihre Sprache sprechen und das spanische Recht kennen.',
+    descripcion: 'Sie brauchen einen Anwalt für Scheidung, Erbschaft, Arbeitsverträge, Visa oder jede andere Rechtsangelegenheit. Wir verbinden Sie mit Fachleuten, die Ihre Sprache sprechen und das spanische Recht kennen.',
     beneficios: [
       {
         titulo: 'Alle Fachgebiete',
@@ -255,13 +254,6 @@ export async function generateMetadata({
     openGraph: buildOpenGraph(LOCALE, { title, description, url }),
     twitter: buildTwitter({ title, description }),
   };
-}
-
-export async function generateStaticParams() {
-  const staticServices = Object.keys(SERVICIOS_DATA).map((slug) => ({ slug }));
-  const landingSlugs = await getActiveLandingSlugs(LOCALE);
-  const dynamicSlugs = landingSlugs.filter(s => s.includes('-'));
-  return [...staticServices, ...dynamicSlugs.map((slug) => ({ slug }))];
 }
 
 export default async function ServicioPage({ 

@@ -222,7 +222,7 @@ export const COMMON_TEXTS = {
     trust: {
       free: '100% gratis',
       response: 'Respuesta en 48h',
-      verified: 'Profesionales verificados',
+      verified: 'Profesionales',
       language: 'En tu idioma',
     },
     form: {
@@ -239,7 +239,7 @@ export const COMMON_TEXTS = {
     trust: {
       free: '100% free',
       response: 'Response in 48h',
-      verified: 'Verified professionals',
+      verified: 'Professionals',
       language: 'In your language',
     },
     form: {

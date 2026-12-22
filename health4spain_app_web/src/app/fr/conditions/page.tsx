@@ -33,7 +33,7 @@ export default function ConditionsPage() {
           <section>
             <h2 className="mb-6 text-2xl font-bold">2. Description du Service</h2>
             <p className="text-gray-700 leading-relaxed">
-              Health4Spain est une plateforme de connexion qui met en relation les personnes souhaitant s&apos;installer en Espagne avec des professionnels vérifiés (avocats, courtiers d&apos;assurance, agents immobiliers et gestionnaires administratifs).
+              Health4Spain est une plateforme de connexion qui met en relation les personnes souhaitant s&apos;installer en Espagne avec des professionnels (avocats, courtiers d&apos;assurance, agents immobiliers et gestionnaires administratifs).
             </p>
           </section>
 

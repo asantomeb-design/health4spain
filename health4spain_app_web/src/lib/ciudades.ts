@@ -1,4 +1,4 @@
-import { supabase } from './supabase';
+import { lecturaPublica as supabase } from './lectura';
 import type { Locale } from './routes';
 
 export interface Ciudad {
@@ -37,7 +37,7 @@ export async function getCiudadBySlug(slug: string): Promise<Ciudad | null> {
       .from('ciudades_catalogo')
       .select('slug, nombre, provincia, comunidad, poblacion, porcentaje_extranjeros, destacada, datos_extra')
       .eq('slug', slug)
-      .single();
+      .maybeSingle();
 
     if (error) return null;
     return data;

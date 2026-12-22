@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 import { LandingPage } from '@/lib/types';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ServiceIcon from '@/components/ServiceIcon';
-import { getLandingBySlug, getActiveLandingSlugs } from '@/lib/data';
+import { getLandingBySlug } from '@/lib/data';
 import { getDictionary } from '@/lib/dictionaries';
 import { ROUTES } from '@/lib/routes';
 import type { Locale } from '@/lib/routes';
@@ -14,7 +14,6 @@ const LOCALE: Locale = 'fr';
 const t = getDictionary(LOCALE);
 const r = ROUTES[LOCALE];
 
-export const revalidate = 86400;
 
 async function getLanding(slug: string): Promise<LandingPage | null> {
   return getLandingBySlug(slug, LOCALE);
@@ -77,7 +76,7 @@ const SERVICIOS_DATA: Record<string, {
   'abogados': {
     titulo: 'Avocats',
     subtitulo: 'Experts dans tous les domaines : famille, civil, travail, immigration',
-    descripcion: 'Vous avez besoin d\'un avocat pour un divorce, un héritage, des contrats de travail, des visas ou toute question juridique. Nous vous mettons en relation avec des professionnels vérifiés qui parlent votre langue et connaissent la législation espagnole.',
+    descripcion: 'Vous avez besoin d\'un avocat pour un divorce, un héritage, des contrats de travail, des visas ou toute question juridique. Nous vous mettons en relation avec des professionnels qui parlent votre langue et connaissent la législation espagnole.',
     beneficios: [
       {
         titulo: 'Toutes les spécialités',
@@ -255,13 +254,6 @@ export async function generateMetadata({
     openGraph: buildOpenGraph(LOCALE, { title, description, url }),
     twitter: buildTwitter({ title, description }),
   };
-}
-
-export async function generateStaticParams() {
-  const staticServices = Object.keys(SERVICIOS_DATA).map((slug) => ({ slug }));
-  const landingSlugs = await getActiveLandingSlugs(LOCALE);
-  const dynamicSlugs = landingSlugs.filter(s => s.includes('-'));
-  return [...staticServices, ...dynamicSlugs.map((slug) => ({ slug }))];
 }
 
 export default async function ServicioPage({ 
