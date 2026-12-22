@@ -1,3 +1,14 @@
+// 22/12/2026: cabeceras de la landing de profesionales. Solo carga lo suyo, nadie puede meterla en un
+// marco para imitarla y el formulario solo puede enviar a esta web.
+const SEGURIDAD_PROFESIONALES = [
+  { key: 'Content-Security-Policy', value: "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests" },
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'geolocation=(), microphone=(), camera=(), payment=()' },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -35,7 +46,7 @@ const nextConfig = {
   // Compresión
   compress: true,
   // Canonical: redirigir health4spain.com → www.health4spain.com
-  // Partners/profesionales sale de H4S hacia coasemed.com (decisión 16/11/2026, ver plan 19/11)
+  // 22/12/2026 (Adol): la landing de profesionales vuelve a H4S, en /es/profesionales, aparte de la web del cliente
   async redirects() {
     return [
       {
@@ -46,33 +57,32 @@ const nextConfig = {
       },
       {
         source: '/es/partners',
-        destination: 'https://coasemed.com/colaboradores.html',
+        destination: '/es/profesionales',
         permanent: true,
       },
       {
         source: '/es/partners/acceso',
-        destination: 'https://coasemed.com/colaboradores.html',
+        destination: '/es/profesionales',
         permanent: true,
       },
       {
         // El resto de páginas del sistema antiguo de partners (gracias, acceso/contrato…),
-        // retirado el 27/11/2026: el alta de colaboradores vive en coasemed.com.
+        // retirado el 27/11/2026.
         source: '/es/partners/:path*',
-        destination: 'https://coasemed.com/colaboradores.html',
+        destination: '/es/profesionales',
         permanent: true,
       },
       // Restos B2B (presupuesto web + directorio de profesionales) fuera de la web B2C (decisión de Adol 09/12/2026):
-      // el alta y la oferta a profesionales viven en coasemed.com, igual que /es/partners.
-      { source: '/es/presupuesto', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/es/profesionales', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/en/professionals', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/en/quote', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/fr/professionnels', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/fr/devis', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/de/fachleute', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/de/angebot', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/pt/profissionais', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/pt/orcamento', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
+      // van a la landing de profesionales, igual que /es/partners.
+      { source: '/es/presupuesto', destination: '/es/profesionales', permanent: true },
+      { source: '/en/professionals', destination: '/es/profesionales', permanent: true },
+      { source: '/en/quote', destination: '/es/profesionales', permanent: true },
+      { source: '/fr/professionnels', destination: '/es/profesionales', permanent: true },
+      { source: '/fr/devis', destination: '/es/profesionales', permanent: true },
+      { source: '/de/fachleute', destination: '/es/profesionales', permanent: true },
+      { source: '/de/angebot', destination: '/es/profesionales', permanent: true },
+      { source: '/pt/profissionais', destination: '/es/profesionales', permanent: true },
+      { source: '/pt/orcamento', destination: '/es/profesionales', permanent: true },
       {
         // El itinerario pasa a ser la home (01/12/2026): ya no es una página aparte,
         // evita las dos puertas de entrada duplicadas que generaban confusión.
@@ -80,6 +90,13 @@ const nextConfig = {
         destination: '/es',
         permanent: true,
       },
+      // 22/12/2026: guías del NIE en inglés y francés publicadas por error como españolas.
+      { source: '/es/blog/nie-in-lorca', destination: '/en/blog/nie-in-lorca', permanent: true },
+      { source: '/es/blog/nie-a-lorca', destination: '/fr/blog/nie-a-lorca', permanent: true },
+      { source: '/es/blog/nie-in-molina-de-segura', destination: '/en/blog/nie-in-molina-de-segura', permanent: true },
+      { source: '/es/blog/nie-a-molina-de-segura', destination: '/fr/blog/nie-a-molina-de-segura', permanent: true },
+      { source: '/es/blog/nie-in-murcia-city-centre', destination: '/en/blog/nie-in-murcia-city-centre', permanent: true },
+      { source: '/es/blog/nie-a-murcia-centre', destination: '/fr/blog/nie-a-murcia-centre', permanent: true },
       // 10/12/2026 (Taller): GHL enlaza /<idioma>/guia/{{contact.h4s_perfil_cliente}},
       // cuyos valores son los del itinerario (estudiante, trabajador, jubilado,
       // empresario): se llevan al slug de la guía.
@@ -127,6 +144,10 @@ const nextConfig = {
           },
         ],
       },
+      { source: '/profesionales/:path*(js|css)', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
+      { source: '/es/profesionales', headers: SEGURIDAD_PROFESIONALES },
+      { source: '/profesionales/:path*', headers: SEGURIDAD_PROFESIONALES },
+      { source: '/api/profesionales', headers: SEGURIDAD_PROFESIONALES },
     ];
   },
   // 10/12/2026 (Taller): guías por perfil en 5 idiomas, un único HTML estático
@@ -134,6 +155,8 @@ const nextConfig = {
   // URL estables para que GHL las envíe con la etiqueta pidio-guia.
   async rewrites() {
     return [
+      // Landing de profesionales: HTML estático, sin el menú ni el layout de la web del cliente
+      { source: '/es/profesionales', destination: '/profesionales/index.html' },
       { source: '/:lang(es|en|de|fr|pt)/guia', destination: '/guia/index.html' },
       { source: '/:lang(es|en|de|fr|pt)/guia/:perfil(estudiar|trabajar|jubilarse|emprender|ya-estoy)', destination: '/guia/index.html' },
     ];

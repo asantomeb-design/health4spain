@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { supabase } from '@/lib/supabase';
 import MediaManager from '@/components/admin/MediaManager';
+import CiudadesPicker from '@/components/admin/CiudadesPicker';
 import { useAuth } from '@/hooks/useAuth';
 
 // Importar TinyMCE dinámicamente para evitar SSR
@@ -22,6 +23,7 @@ interface BlogPost {
   featured_image: string;
   category: string;
   tags: string[];
+  ciudades: string[];
   meta_title: string;
   meta_description: string;
   status: string;
@@ -39,6 +41,7 @@ const emptyPost: BlogPost = {
   featured_image: '',
   category: 'guias',
   tags: [],
+  ciudades: [],
   meta_title: '',
   meta_description: '',
   status: 'draft',
@@ -125,7 +128,7 @@ function BlogEditorInner({ slug }: { slug: string }) {
 
       if (error) throw error;
       
-      setPost(data);
+      setPost({ ...data, ciudades: data.ciudades || [] });
       setTagsInput(data.tags?.join(', ') || '');
     } catch (error) {
       console.error('Error fetching post:', error);
@@ -569,6 +572,14 @@ function BlogEditorInner({ slug }: { slug: string }) {
             </div>
           </div>
 
+          {/* Ciudades */}
+          <div className="bg-white p-6 rounded-lg shadow-sm border">
+            <CiudadesPicker
+              value={post.ciudades}
+              onChange={(ciudades) => setPost(prev => ({ ...prev, ciudades }))}
+            />
+          </div>
+
           {/* Tags */}
           <div className="bg-white p-6 rounded-lg shadow-sm border">
             <label className="block text-sm font-medium text-gray-700 mb-2">Etiquetas</label>
@@ -613,7 +624,7 @@ function BlogEditorInner({ slug }: { slug: string }) {
           {!isNew && (
             <div className="bg-white p-6 rounded-lg shadow-sm border">
               <a
-                href={`/es/blog/${post.slug}`}
+                href={`/${post.lang}/blog/${post.slug}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm text-gray-600"

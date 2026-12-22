@@ -22,6 +22,7 @@ interface SaveDraftBody {
   category: string;
   language: SupportedLang;
   tags?: string[];
+  ciudades?: string[];
   sources?: Array<{ title?: string; url?: string }>;
   translation_group_id?: string;
 }
@@ -88,6 +89,7 @@ export async function POST(request: NextRequest) {
     tags: Array.isArray(body.tags)
       ? body.tags.map((t) => String(t).trim().toLowerCase()).filter(Boolean).slice(0, 8)
       : [],
+    ciudades: Array.isArray(body.ciudades) ? body.ciudades.map(String).slice(0, 3) : [],
     meta_title: (body.meta_title || body.title).trim().slice(0, 70),
     meta_description: (body.meta_description || body.excerpt || '').trim().slice(0, 200),
     lang: body.language,

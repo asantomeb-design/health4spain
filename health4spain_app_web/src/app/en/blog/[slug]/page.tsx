@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import RecuadroCiudad from '@/components/RecuadroCiudad';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { getBlogPost as fetchBlogPost, getBlogPostMeta as fetchBlogPostMeta, getBlogTranslations, getRelatedBlogPosts } from '@/lib/data';
@@ -90,11 +91,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       </div>
       <div className="container-narrow">
         <div className="prose prose-lg max-w-none blog-article-content" dangerouslySetInnerHTML={{ __html: post.content }} />
-        <div className="mt-16 p-10 bg-gray-50 border-l-4 border-accent">
-          <h3 className="text-2xl font-bold mb-4">{t.blog.needHelp}</h3>
-          <p className="text-gray-600 mb-6 leading-relaxed">{t.blog.needHelpDesc}</p>
-          <Link href="/en/request" className="btn-minimal-lg">{t.blog.talkToExpert}</Link>
-        </div>
+        <RecuadroCiudad slug={post.slug} ciudades={post.ciudades} locale={LOCALE}>
+          <div className="mt-16 p-10 bg-gray-50 border-l-4 border-accent">
+            <h3 className="text-2xl font-bold mb-4">{t.blog.needHelp}</h3>
+            <p className="text-gray-600 mb-6 leading-relaxed">{t.blog.needHelpDesc}</p>
+            <Link href="/en/request" className="btn-minimal-lg">{t.blog.talkToExpert}</Link>
+          </div>
+        </RecuadroCiudad>
         {relatedPosts.length > 0 && (
           <div className="mt-20 pt-12 border-t border-gray-200">
             <h3 className="text-2xl font-bold mb-8">{t.blog.relatedArticles}</h3>

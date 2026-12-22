@@ -212,6 +212,10 @@ export default async function Footer({ locale = 'es' }: FooterProps) {
             {t.footer.copyrightLine.replace('{year}', String(new Date().getFullYear()))}
           </p>
           <div className="flex items-center gap-6 text-sm text-gray-500">
+            {/* Única mención a profesionales en la web del cliente (Adol, 22/12/2026). La landing solo está en español. */}
+            {locale === 'es' && (
+              <a href="/es/profesionales?src=H4S-PIE" className="text-gray-400 hover:text-white transition-colors">¿Eres profesional?</a>
+            )}
             <span>🇪🇸 {t.footer.madeIn}</span>
           </div>
         </div>

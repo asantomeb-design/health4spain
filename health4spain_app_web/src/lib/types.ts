@@ -13,6 +13,8 @@ export interface BlogPost {
   // Taxonomía
   category: BlogCategory;
   tags: string[];
+  /** Slugs de ciudades_catalogo (máx. 3): el artículo sale en la página de cada una. */
+  ciudades?: string[];
   
   // SEO
   meta_title?: string;

@@ -52,6 +52,27 @@ export async function getCiudadContenido(ciudadSlug: string, locale: Locale = 'e
   }
 }
 
+/**
+ * true solo si la consulta fue bien y la ciudad no tiene contenido propio en ese
+ * idioma: su página es la plantilla común y no debe indexarse. Si la consulta
+ * falla devuelve false, para no sacar de Google una página buena por un error.
+ */
+export async function ciudadSinContenidoPropio(ciudadSlug: string, locale: Locale): Promise<boolean> {
+  try {
+    const sb = createServerSupabaseClient();
+    const { data, error } = await sb
+      .from('ciudades_contenido')
+      .select('ciudad_slug')
+      .eq('ciudad_slug', ciudadSlug)
+      .eq('activo', true)
+      .eq('idioma', locale)
+      .limit(1);
+    return !error && Array.isArray(data) && data.length === 0;
+  } catch {
+    return false;
+  }
+}
+
 // ── Ciudad Catalogo (sin idioma, datos base) ─────────────────────────────
 
 export async function getCiudadCatalogo(ciudadSlug: string) {
@@ -123,7 +144,7 @@ export async function getBlogPost(slug: string, locale: Locale) {
 
     if (error || !data) return null;
 
-    await supabase
+    await createServerSupabaseClient()
       .from('blog_posts')
       .update({ views: (data.views || 0) + 1 })
       .eq('slug', slug)

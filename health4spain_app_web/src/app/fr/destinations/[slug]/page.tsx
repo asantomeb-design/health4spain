@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GuiasCiudad from '@/components/GuiasCiudad';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { createServerSupabaseClient } from '@/lib/supabase';
@@ -8,9 +9,10 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import ServiceIcon from '@/components/ServiceIcon';
 import LandingFormEmbed from '@/components/LandingFormEmbed';
 
-export const revalidate = 86400;
+// 1 h: un artículo programado aparece en su ciudad el mismo día
+export const revalidate = 3600;
 
-import { getLandingBySlug, getCiudadContenido as getCiudadContenidoData, getCiudadCatalogo as getCiudadCatalogoData, getActiveLandingSlugs } from '@/lib/data';
+import { getLandingBySlug, getCiudadContenido as getCiudadContenidoData, getCiudadCatalogo as getCiudadCatalogoData, getActiveLandingSlugs, ciudadSinContenidoPropio } from '@/lib/data';
 import type { Locale } from '@/lib/routes';
 import { getDictionary } from '@/lib/dictionaries';
 import { ROUTES } from '@/lib/routes';
@@ -96,9 +98,12 @@ export async function generateMetadata({
       
       const title = `${t.landingUI.livIn} ${ciudadData.nombre} - Health4Spain`;
       const description = `${t.landingUI.allYouNeed} ${ciudadData.nombre} ${t.landingUI.asExpat}.`;
+      const sinContenido = await ciudadSinContenidoPropio(parsed.ciudad, LOCALE);
       return {
         title,
         description,
+        // Vuelve a indexarse sola cuando la ciudad tiene fila activa en ciudades_contenido.
+        ...(sinContenido ? { robots: { index: false, follow: true } } : {}),
         alternates,
         openGraph: buildOpenGraph(LOCALE, { title, description, url }),
         twitter: buildTwitter({ title, description }),
@@ -231,7 +236,7 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
       <section className="section-alt">
         <div className="container-base">
           <div className="grid lg:grid-cols-3 gap-16">
-            <div className="lg:col-span-2 space-y-16">
+            <div className="lg:col-span-2 space-y-16 min-w-0 [overflow-wrap:anywhere]">
               {landing.problem_title && landing.problems && landing.problems.length > 0 && (
                 <div>
                   <h2 className="mb-6 md:mb-8 text-xl sm:text-2xl md:text-3xl">
@@ -557,10 +562,12 @@ async function CityView({
         </div>
       </section>
 
+      <GuiasCiudad slug={slug} nombre={ciudadData.nombre} locale={LOCALE} />
+
       <section className="section-alt">
         <div className="container-narrow">
           <div className="grid lg:grid-cols-3 gap-16">
-            <div className="lg:col-span-2 space-y-16">
+            <div className="lg:col-span-2 space-y-16 min-w-0 [overflow-wrap:anywhere]">
               
               <div>
                 <h2 className="mb-8">
@@ -1081,6 +1088,8 @@ function CityViewBasic({
           </p>
         </div>
       </section>
+
+      <GuiasCiudad slug={slug} nombre={ciudadData.nombre} locale={LOCALE} />
 
       <section className="section-alt text-center">
         <div className="container-narrow">
