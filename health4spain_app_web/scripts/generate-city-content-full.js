@@ -45,6 +45,36 @@ try {
   process.exit(1);
 }
 
+// Organismo público de apoyo a emprendedores de la comunidad de la ciudad (solo los comprobados).
+function recursoRegional(ciudad) {
+  const recursos = {
+    Murcia: 'Recursos: INFO, Instituto de Fomento de la Región de Murcia',
+    Alicante: 'Recursos: IVACE+i (Generalitat Valenciana)'
+  };
+  const texto = recursos[ciudad.provincia];
+  return texto ? `      "${texto}",\n` : '';
+}
+
+// Servicio público de empleo de cada comunidad (el SEPE no tiene oficina en todas las ciudades).
+function servicioEmpleo(ciudad) {
+  const servicios = {
+    Murcia: 'SEF (servicio público de empleo de la Región de Murcia)',
+    Alicante: 'LABORA (servicio público de empleo de la Comunitat Valenciana)'
+  };
+  return servicios[ciudad.provincia] || 'Servicio público de empleo de tu comunidad autónoma';
+}
+
+// Rutas del contenido donde queda texto de plantilla sin rellenar (corchetes, XX, "verificar").
+function textosSinRellenar(valor, ruta = '') {
+  if (typeof valor === 'string') {
+    return /[\[\]]|X[.,]?XX|\bXX\b|\(verificar|\bsi aplica\]|si tiene delegación/.test(valor) ? [`${ruta}: ${valor}`] : [];
+  }
+  if (valor && typeof valor === 'object') {
+    return Object.entries(valor).flatMap(([k, v]) => textosSinRellenar(v, `${ruta}/${k}`));
+  }
+  return [];
+}
+
 async function generateCityContent(ciudad) {
   console.log(`\n📝 Generando contenido COMPLETO para ${ciudad.nombre} (${ciudad.slug})...`);
   
@@ -104,22 +134,22 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
     }
   ],
   
-  "coste_vida_alquiler": "Apartamento 1 dormitorio centro: XXX-XXX€/mes. Apartamento 2 dormitorios periferia: XXX-XXX€/mes. Habitación compartida: XXX-XXX€/mes. Datos específicos de ${ciudad.nombre}.",
+  "coste_vida_alquiler": "Apartamento 1 dormitorio centro: XXX-XXX€/mes. Apartamento 2 dormitorios periferia: XXX-XXX€/mes. Habitación compartida: XXX-XXX€/mes.",
   
   "coste_vida_compra": "Precio medio por m² en ${ciudad.nombre}: XXX-XXX€. Zona centro vs periferia. Tendencias 2026.",
   
   "coste_vida_alimentacion": "Supermercado semanal (2 personas): XX-XX€. Comida restaurante económico: XX€. Menú del día: XX€. Café: X,XX€.",
   
-  "coste_vida_transporte": "Billete bus/tranvía: X,XX€. Bono mensual: XX€. Taxi inicio: X€. Gasolina litro: X,XX€. Datos de ${ciudad.nombre}.",
+  "coste_vida_transporte": "Billete bus/tranvía: X,XX€. Bono mensual: XX€. Taxi inicio: X€. Gasolina litro: X,XX€.",
   
   "coste_vida_utilidades": "Luz + gas (piso 70m²): XX-XXX€/mes. Internet: XX-XX€/mes. Agua: XX-XX€/mes. Móvil: XX€/mes.",
   
   "tramites": [
-    "Paso 1: Descripción específica del trámite en ${ciudad.nombre} (dónde ir, qué documentos)",
-    "Paso 2: ...",
-    "Paso 3: ...",
-    "Paso 4: Empadronamiento en Ayuntamiento de ${ciudad.nombre} (dirección aproximada si es posible)",
-    "Paso 5: Solicitud TIE en Oficina de Extranjería (ubicación si es posible)"
+    "Empadronamiento en el Ayuntamiento de ${ciudad.nombre}: pasaporte y contrato de alquiler, escritura o autorización de quien vive en la casa",
+    "NIE: cita previa en la Oficina de Extranjería o en la comisaría de la Policía Nacional, con el formulario EX-15 y la tasa 790-012. Si tu visado o autorización ya lo lleva, no hace falta pedirlo aparte",
+    "TIE: si tu autorización supera los 6 meses, pídela en el plazo de un mes en la Policía Nacional, con cita previa en sede.administracionespublicas.gob.es/icpplus",
+    "Ciudadanos de la UE: si vas a quedarte más de 3 meses, pide el certificado de registro con el formulario EX-18 en los 3 primeros meses",
+    "Sanidad: comprueba si tienes derecho a la sanidad pública o si necesitas un seguro privado"
   ],
   
   "faqs": [
@@ -129,7 +159,7 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
     },
     {
       "pregunta": "¿Es difícil encontrar trabajo en ${ciudad.nombre}?",
-      "respuesta": "En ${ciudad.nombre} los sectores con más demanda son: [sectores específicos]. El mercado laboral es [característica]. Recursos: [mencionar algún recurso local]."
+      "respuesta": "En ${ciudad.nombre} los sectores con más demanda son: [sectores específicos]. El mercado laboral es [característica]. Para buscar: ${servicioEmpleo(ciudad)}, Infojobs y LinkedIn. Si no eres de la UE, el EEE o Suiza, necesitas autorización de trabajo."
     },
     {
       "pregunta": "¿Qué visado necesito para vivir en ${ciudad.nombre}?",
@@ -137,11 +167,11 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
     },
     {
       "pregunta": "¿Hay consulados en ${ciudad.nombre}?",
-      "respuesta": "En ${ciudad.nombre} o su provincia hay consulados de: [listar países si los hay, o decir 'para la mayoría de países debes ir a Madrid/Alicante/Valencia']."
+      "respuesta": "En ${ciudad.nombre} o su provincia puede haber consulados u oficinas honorarias. Compruébalo en la lista consular oficial del Ministerio de Asuntos Exteriores antes de ir."
     },
     {
       "pregunta": "¿Dónde puedo aprender español en ${ciudad.nombre}?",
-      "respuesta": "En ${ciudad.nombre} puedes: Escuela Oficial de Idiomas, ayuntamiento (cursos gratuitos), ONGs como [mencionar alguna], academias privadas."
+      "respuesta": "Opciones: la Escuela Oficial de Idiomas más cercana, ONG y academias privadas. Pregunta en el Ayuntamiento de ${ciudad.nombre} por cursos gratuitos y confirma que hay plazas de español para extranjeros."
     }
   ],
   
@@ -163,7 +193,7 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
     },
     {
       "titulo": "Semana 3: Cuenta bancaria y alquiler",
-      "descripcion": "Abre cuenta bancaria española (bancos en ${ciudad.nombre}: [mencionar algunos]). Busca vivienda definitiva en portales o grupos locales.",
+      "descripcion": "Abre cuenta bancaria española. Busca vivienda definitiva en portales o grupos locales.",
       "dias": "15-21"
     },
     {
@@ -174,27 +204,8 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
   ],
   
   "consulados_embajadas": {
-    "descripcion": "Los consulados extranjeros en ${ciudad.nombre} o provincia ofrecen servicios a ciudadanos de sus países. Algunos trámites requieren acudir al consulado en Madrid o capitales mayores.",
-    "lista_consulados": [
-      {
-        "pais": "Reino Unido",
-        "direccion": "Consulado Honorario en ${ciudad.nombre} (verificar dirección actualizada)",
-        "telefono": "Consultar gov.uk",
-        "web": "https://www.gov.uk/world/spain"
-      },
-      {
-        "pais": "Alemania / Francia / Países Bajos",
-        "direccion": "Consulados honorarios o agencias (verificar según país)",
-        "telefono": "Consultar web oficial",
-        "web": "Buscar en web del Ministerio de Asuntos Exteriores"
-      },
-      {
-        "pais": "Países latinoamericanos",
-        "direccion": "Algunos tienen consulados honorarios. Muchos remiten a Madrid/Barcelona",
-        "telefono": "Consultar embajada en Madrid",
-        "web": "Buscar 'Consulado de [país] en España'"
-      }
-    ],
+    "descripcion": "Consulta la lista consular oficial del Ministerio de Asuntos Exteriores y confirma cita y horario antes de ir.",
+    "lista_consulados": [],
     "documentos_basicos": [
       "Pasaporte o documento de identidad",
       "Formularios específicos del trámite",
@@ -212,17 +223,14 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
     ],
     "donde_buscar": [
       "Infojobs, Indeed, LinkedIn",
-      "Oficina del SEPE en ${ciudad.nombre}",
+      "${servicioEmpleo(ciudad)}",
       "Empresas de trabajo temporal (ETT): Adecco, Randstad",
-      "Redes personales y grupos de Facebook de ${ciudad.nombre}",
-      "Portales específicos del sector [si aplica]"
+      "Redes personales y grupos de Facebook de ${ciudad.nombre}"
     ],
     "tips_emprendimiento": [
-      "Alta como autónomo: ~250€/mes de cuota",
-      "Cámaras de Comercio de ${ciudad.nombre}/provincia ofrecen asesoramiento",
-      "Coworkings en ${ciudad.nombre}: [mencionar alguno si conoces o decir 'creciendo']",
-      "Recursos: INFO (Murcia) o IVACE (Valencia) según provincia",
-      "Plan de negocio esencial antes de empezar"
+      "Alta como autónomo: cuota reducida desde 80 €/mes los 12 primeros meses si cumples los requisitos; después, según tus ingresos",
+      "Cámara de Comercio de la provincia de ${ciudad.provincia}: asesoramiento para emprender",
+${recursoRegional(ciudad)}      "Plan de negocio esencial antes de empezar"
     ]
   },
   
@@ -230,18 +238,18 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
     "sin_visa": [
       "Ciudadanos UE/EEE/Suiza: libre circulación",
       "Muchos países latinoamericanos: hasta 90 días en 180 días sin visado",
-      "Debes llevar: pasaporte válido, billete de vuelta, justificante de alojamiento, medios económicos (mín 100€/día, primer día 900€), seguro médico 30.000€"
+      "Si entras como turista: pasaporte en vigor, billete de vuelta, justificante de alojamiento y medios económicos (122,10 € por persona y día, con un mínimo de 1.098,90 €; cifras de 2026)"
     ],
     "con_visa": [
       "Si tu país requiere visado Schengen: tramitarlo en consulado español",
       "Visados de larga duración (residencia): estudios, trabajo, no lucrativa, reagrupación",
-      "Una vez en España, recoger TIE en 30 días"
+      "Si tu autorización supera los 6 meses, pide la TIE en el plazo de un mes desde que entras en España"
     ],
     "documentos_requeridos": [
-      "Pasaporte vigente (mín 3 meses después de salida prevista)",
+      "Pasaporte válido al menos 3 meses después de la salida prevista y expedido en los últimos 10 años",
       "Billete de ida y vuelta (o salida del espacio Schengen)",
       "Reserva de alojamiento o carta de invitación",
-      "Seguro médico con cobertura 30.000€",
+      "Seguro médico de viaje con cobertura mínima de 30.000 € (obligatorio si necesitas visado Schengen)",
       "Justificante de medios económicos",
       "Visado (si aplica)"
     ]
@@ -273,18 +281,18 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
   
   "residencia_nacionalidad": {
     "tipos_residencia": [
-      "Residencia temporal (1 año, renovable): estudios, trabajo, reagrupación, no lucrativa",
-      "Residencia temporal renovada (2 años): tras primer año",
-      "Residencia de larga duración (5 años): tras 5 años de residencia legal continuada",
-      "Arraigo social: 3 años en España + contrato trabajo + vínculos",
-      "Arraigo laboral: 6 meses trabajados (aunque sin papeles, difícil probar)"
+      "Estancia por estudios: dura lo que tus estudios y, en general, permite trabajar hasta 30 horas a la semana",
+      "Residencia temporal (trabajo, no lucrativa, reagrupación): la primera autorización dura, en general, 1 año",
+      "Renovación de la residencia temporal: en general, 4 años",
+      "Arraigo (social, sociolaboral, socioformativo, familiar o de segunda oportunidad): en general se piden 2 años seguidos en España; el sociolaboral exige además contratos que sumen al menos 20 horas semanales",
+      "Residencia de larga duración: tras 5 años de residencia legal y continuada"
     ],
     "proceso_nacionalidad": [
-      "Tras 10 años de residencia legal (regla general)",
-      "Tras 2 años para iberoamericanos, Andorra, Filipinas, Guinea Ecuatorial, Portugal",
-      "Tras 1 año para nacidos en España, refugiados, casados con español",
-      "Requisitos: antecedentes limpios, DELE A2, CCSE, integración",
-      "Ventajas: ciudadanía UE, libertad movimiento, voto"
+      "Tras 10 años de residencia legal y continuada (regla general)",
+      "Tras 5 años si tienes la condición de refugiado",
+      "Tras 2 años si eres de un país iberoamericano, Andorra, Filipinas, Guinea Ecuatorial o Portugal, o de origen sefardí",
+      "Tras 1 año, entre otros casos, si naciste en España o llevas al menos un año casado con un español o una española",
+      "Requisitos: buena conducta, integración, examen CCSE y DELE A2 (el DELE no se pide a nacionales de países hispanohablantes)"
     ],
     "requisitos": [
       "Residencia legal continuada",
@@ -292,7 +300,7 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
       "Seguro médico (según caso)",
       "Empadronamiento",
       "Documentación apostillada y traducida",
-      "Para nacionalidad: exámenes DELE y CCSE"
+      "Para nacionalidad: examen CCSE y, si tu país no es hispanohablante, DELE A2"
     ]
   },
   
@@ -301,7 +309,6 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
       "Nombre de asociación real en ${ciudad.nombre} o provincia (ej: 'Murcia Acoge', 'Asti-Alicante', etc según corresponda)",
       "Cruz Roja ${ciudad.nombre}",
       "Servicios sociales del Ayuntamiento de ${ciudad.nombre}",
-      "Fundación Cepaim (si tiene delegación)",
       "Otras ONGs locales"
     ],
     "comunidades_online": [
@@ -314,12 +321,11 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
       "Mi Carpeta de la Seguridad Social (vida laboral)",
       "Certificado Digital / Cl@ve (trámites online)",
       "Google Maps / Moovit (transporte ${ciudad.nombre})",
-      "Idealista / Fotocasa (vivienda)",
-      "Aplicación del transporte público local si existe"
+      "Idealista / Fotocasa (vivienda)"
     ],
     "cursos_idiomas": [
-      "Escuela Oficial de Idiomas (EOI) de ${ciudad.nombre}",
-      "Cursos gratuitos en Ayuntamiento de ${ciudad.nombre}",
+      "Escuela Oficial de Idiomas (EOI) de ${ciudad.nombre}, su extensión o la más cercana (nombra solo la que exista)",
+      "Pregunta en el Ayuntamiento de ${ciudad.nombre} por cursos gratuitos de español",
       "ONGs: Cruz Roja, asociaciones de migrantes",
       "Academias privadas",
       "Intercambios de idiomas en cafés y centros culturales"
@@ -330,8 +336,8 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
     "antes_viajar": [
       "✅ Visado aprobado (si aplica)",
       "✅ Pasaporte vigente (mín 6 meses)",
-      "✅ Seguro médico contratado (30.000€)",
-      "✅ Billete de ida y vuelta",
+      "✅ Seguro médico contratado (con la cobertura que pida tu visado)",
+      "✅ Billete de vuelta (si entras como turista)",
       "✅ Reserva de alojamiento primeros días",
       "✅ Documentos apostillados y traducidos",
       "✅ Presupuesto inicial calculado",
@@ -372,6 +378,7 @@ RECUERDA:
 - Precios REALES aproximados de 2026
 - Asociaciones REALES si las conoces
 - Sé ESPECÍFICO, no genérico
+- Si no conoces un dato con certeza, omite la frase o el elemento de la lista: nunca copies una instrucción, un texto entre corchetes ni "si aplica" como contenido
 - JSON válido, sin comentarios, sin markdown`;
 
   const maxAttempts = 5;
@@ -387,6 +394,11 @@ RECUERDA:
       totalTokens += response.usage?.total_tokens || 0;
       const content = JSON.parse(response.choices[0].message.content);
       
+      const pendientes = textosSinRellenar(content);
+      if (pendientes.length > 0) {
+        throw new Error(`Texto de plantilla sin rellenar: ${pendientes.join(' | ')}`);
+      }
+
       console.log(`  ✅ Contenido generado (${response.usage?.total_tokens} tokens)`);
       return content;
       
