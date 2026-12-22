@@ -90,6 +90,7 @@ footer{background:var(--k);color:#d0d0d0;font-size:15px;padding-block:28px}foote
 <div class="hp" aria-hidden="true"><label for="empresa_web">No rellenes este campo<input id="empresa_web" tabindex="-1" autocomplete="off"></label></div>
 <label class="c" for="ok"><input type="checkbox" id="ok" required><span>Acepto que COASEMED, S.L., titular de Health4Spain, trate mis datos para la lista de espera y para contactar conmigo. <a href="https://coasemed.com/legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a>.</span></label>
 <button class="btn" id="b">Apuntarme</button><p class="err" id="m" role="alert" hidden></p>
+<p class="wa">Nunca te pediremos tarjeta, claves ni códigos por WhatsApp, correo o teléfono. Si alguien lo hace en nombre de Health4Spain, no somos nosotros: avísanos.</p>
 <p class="wa">¿Prefieres escribirnos? <a id="wa" target="_blank" rel="noopener" href="https://wa.me/34614404562">Hazlo por WhatsApp</a>.</p></form>
 <div class="hecho" id="h" role="status" tabindex="-1" hidden><h3>Estás en la lista de espera</h3><p style="margin-top:8px">Te llamaremos para contarte cómo funciona. Hasta entonces no recibes clientes ni pagas nada.</p></div></div></div></section>
 
@@ -97,31 +98,6 @@ footer{background:var(--k);color:#d0d0d0;font-size:15px;padding-block:28px}foote
 <footer><div class="w">Health4Spain es una marca de COASEMED, S.L., CIF B26891572, calle Emilio Castelar 45, San Pedro del Pinatar (Murcia). No es un organismo oficial. Cada profesional presta y cobra su servicio por su cuenta. <a href="/es/aviso-legal">Aviso legal</a> · <a href="https://coasemed.com/legal.html#privacidad">Privacidad</a></div></footer>
 </main>
 
-<script>{
-// [clave del CRM (h4s_categoria_colaborador), nombre que se ve]
-const S=[['Papeles',[['gestorias','Gestoría'],['abogados_extranjeria','Abogacía y extranjería'],['cuenta_bancaria','Cuenta bancaria']]],['Vivienda',[['inmobiliarias','Inmobiliaria']]],['La casa, estés o no',[['guarda_llaves','Guarda llaves'],['mantenimiento_hogar','Mantenimiento del hogar'],['guardacoches','Guardacoches']]],['La llegada',[['traslados_aeropuerto','Traslados al aeropuerto'],['alquiler_coches','Alquiler de coches'],['telefonia_sim','Teléfono y SIM'],['agencias_viaje','Agencia de viajes']]],['Cuidado',[['clinica_dental','Clínica dental'],['fisioterapia','Fisioterapia'],['optica','Óptica'],['peluqueria_estetica','Peluquería y estética'],['veterinario','Veterinario']]],['Deporte y ocio',[['gimnasios','Gimnasio'],['clubs_deportivos','Club deportivo'],['campos_golf','Golf'],['senderismo','Senderismo'],['yoga','Yoga'],['alpinismo','Alpinismo']]]];
-const $=i=>document.getElementById(i);
-$('ser').innerHTML=S.map(([g,l])=>`<div><h3>${g}</h3><p>${l.map(x=>x[1]).join(', ')}</p></div>`).join('');
-$('s').innerHTML+=S.map(([g,l])=>`<optgroup label="${g}">${l.map(([k,x])=>`<option value="${k}">${x}</option>`).join('')}</optgroup>`).join('')+'<option value="otro">Otro servicio</option>';
-// Origen de campaña (?src=): en la sesión, sin cookies
-let src=new URLSearchParams(location.search).get('src');
-try{if(src)sessionStorage.setItem('src',src);else src=sessionStorage.getItem('src')}catch{}
-src=src||'directo';
-$('seg').href='https://coasemed.com/colaboradores-seguros.html'+(src=='directo'?'':'?src='+encodeURIComponent(src));
-$('wa').href='https://wa.me/34614404562?text='+encodeURIComponent('Hola, soy profesional y quiero apuntarme a la lista de espera de Health4Spain. Nombre: ___ Servicio: ___ Municipios: ___ [origen: '+src+']');
-// Los enlaces antiguos a coasemed.com/colaboradores.html#seguros acaban aquí con el ancla: van a su página
-if(location.hash=='#seguros')location.replace($('seg').href);
-$('s').addEventListener('change',()=>{const o=$('s').value=='otro';$('lo').hidden=!o;$('o').required=o});
-const decir=t=>{$('m').textContent=t;$('m').hidden=false};
-$('fo').addEventListener('submit',async e=>{e.preventDefault();const f=$('fo'),b=$('b');$('m').hidden=true;
- if(!f.checkValidity()){f.reportValidity();return}
- b.disabled=true;b.textContent='Enviando…';
- try{
-  const r=await fetch('/api/profesionales',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:$('n').value,categoria:$('s').value,zona:$('z').value,atiende:$('d').value,otro:$('s').value=='otro'?$('o').value:'',idiomas:$('i').value,contacto:$('t').value,email:$('e').value,consent:$('ok').checked,empresa_web:$('empresa_web').value,campana:src})});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok||!j.ok)throw Error(j.error||'');
-  f.hidden=true;$('h').hidden=false;$('h').focus();
- }catch(x){b.disabled=false;b.textContent='Apuntarme';decir(x.message&&x.message.length>12&&!/fetch|network/i.test(x.message)?x.message:'No hemos podido guardar tus datos. Inténtalo de nuevo en unos minutos o escríbenos por WhatsApp.')}
-});
-}</script>
+<script src="/profesionales/antibot.js" data-reto="/api/profesionales" defer></script>
+<script src="/profesionales/app.js" defer></script>
 </body></html>

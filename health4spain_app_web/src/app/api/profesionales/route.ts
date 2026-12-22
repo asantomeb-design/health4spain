@@ -5,10 +5,21 @@ import { NextRequest, NextResponse } from 'next/server';
 // comprueba el origen y se reenvían. No pasa por /api/leads, que es el de los clientes.
 export const dynamic = 'force-dynamic';
 
-const DESTINO = 'https://coasemed.com/api/colaboradores/registro';
+const API = 'https://coasemed.com/api/colaboradores';
 const FALLO = 'No hemos podido guardar tus datos. Inténtalo de nuevo en unos minutos.';
 
 const txt = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
+// Reto contra robots: lo firma y lo comprueba la API de coasemed.com; aquí solo se pasa.
+export async function GET() {
+  try {
+    const r = await fetch(`${API}/reto`, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+    if (!r.ok) throw new Error(String(r.status));
+    return NextResponse.json(await r.json(), { headers: { 'Cache-Control': 'no-store' } });
+  } catch {
+    return NextResponse.json({ ok: false }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+  }
+}
 
 export async function POST(req: NextRequest) {
   const origin = req.headers.get('origin');
@@ -20,6 +31,11 @@ export async function POST(req: NextRequest) {
   }
   if (!mismoSitio) {
     return NextResponse.json({ ok: false, error: 'Origen no permitido.' }, { status: 403 });
+  }
+
+  const tipo = req.headers.get('content-type') || '';
+  if (!/^application\/json\b/i.test(tipo) || Number(req.headers.get('content-length')) > 10_000) {
+    return NextResponse.json({ ok: false, error: 'Formato no permitido.' }, { status: 413 });
   }
 
   const b = await req.json().catch(() => null);
@@ -34,7 +50,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const r = await fetch(DESTINO, {
+    const r = await fetch(`${API}/registro`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       cache: 'no-store',
@@ -52,12 +68,14 @@ export async function POST(req: NextRequest) {
         consent: b.consent === true,
         campana: txt(b.campana, 80) || 'directo',
         empresa_web: txt(b.empresa_web, 80),
+        reto: txt(b.reto, 200),
+        solucion: typeof b.solucion === 'number' ? b.solucion : null,
       }),
     });
     const j = await r.json().catch(() => null);
     if (!r.ok || !j?.ok) {
       console.error('profesionales', r.status);
-      return NextResponse.json({ ok: false, error: j?.error || FALLO }, { status: r.status === 400 ? 400 : 502 });
+      return NextResponse.json({ ok: false, codigo: j?.codigo, error: j?.error || FALLO }, { status: [400, 403].includes(r.status) ? r.status : 502 });
     }
     return NextResponse.json({ ok: true });
   } catch (e) {

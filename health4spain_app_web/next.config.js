@@ -1,3 +1,14 @@
+// 22/12/2026: cabeceras de la landing de profesionales. Solo carga lo suyo, nadie puede meterla en un
+// marco para imitarla y el formulario solo puede enviar a esta web.
+const SEGURIDAD_PROFESIONALES = [
+  { key: 'Content-Security-Policy', value: "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests" },
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'geolocation=(), microphone=(), camera=(), payment=()' },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -126,6 +137,10 @@ const nextConfig = {
           },
         ],
       },
+      { source: '/profesionales/:path*(js|css)', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
+      { source: '/es/profesionales', headers: SEGURIDAD_PROFESIONALES },
+      { source: '/profesionales/:path*', headers: SEGURIDAD_PROFESIONALES },
+      { source: '/api/profesionales', headers: SEGURIDAD_PROFESIONALES },
     ];
   },
   // 10/12/2026 (Taller): guías por perfil en 5 idiomas, un único HTML estático
