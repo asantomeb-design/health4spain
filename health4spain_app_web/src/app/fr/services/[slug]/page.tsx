@@ -77,7 +77,7 @@ const SERVICIOS_DATA: Record<string, {
   'abogados': {
     titulo: 'Avocats',
     subtitulo: 'Experts dans tous les domaines : famille, civil, travail, immigration',
-    descripcion: 'Vous avez besoin d\'un avocat pour un divorce, un héritage, des contrats de travail, des visas ou toute question juridique. Nous vous mettons en relation avec des professionnels vérifiés qui parlent votre langue et connaissent la législation espagnole.',
+    descripcion: 'Vous avez besoin d\'un avocat pour un divorce, un héritage, des contrats de travail, des visas ou toute question juridique. Nous vous mettons en relation avec des professionnels qui parlent votre langue et connaissent la législation espagnole.',
     beneficios: [
       {
         titulo: 'Toutes les spécialités',

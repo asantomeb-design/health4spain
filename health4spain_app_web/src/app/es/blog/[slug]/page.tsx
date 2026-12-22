@@ -211,7 +211,7 @@ export default async function BlogPostPage({
                 ¿Necesitas ayuda para establecerte en España?
               </h3>
               <p className="text-gray-600 mb-6 leading-relaxed">
-                Te conectamos con profesionales verificados que hablan tu idioma y conocen tus necesidades específicas.
+                Te conectamos con profesionales que hablan tu idioma y conocen tus necesidades específicas.
               </p>
               <Link
                 href="/es/solicitar"

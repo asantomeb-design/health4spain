@@ -50,7 +50,7 @@ export default function DatenschutzPage() {
               Wir verwenden Ihre personenbezogenen Daten für:
             </p>
             <ul className="list-disc pl-6 text-gray-700 space-y-2">
-              <li>Vermittlung mit verifizierten Fachleuten, die Ihnen helfen können</li>
+              <li>Vermittlung mit Fachleuten, die Ihnen helfen können</li>
               <li>Beantwortung Ihrer Anfragen</li>
               <li>Zusendung relevanter Informationen über unsere Dienstleistungen</li>
               <li>Verbesserung unserer Dienstleistungen</li>

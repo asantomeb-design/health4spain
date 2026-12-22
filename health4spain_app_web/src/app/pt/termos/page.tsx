@@ -33,7 +33,7 @@ export default function TermosPage() {
           <section>
             <h2 className="mb-6 text-2xl font-bold">2. Descrição do Serviço</h2>
             <p className="text-gray-700 leading-relaxed">
-              A Health4Spain é uma plataforma de conexão que coloca em contacto pessoas que desejam estabelecer-se em Espanha com profissionais verificados (advogados, corretores de seguros, agentes imobiliários e gestores administrativos).
+              A Health4Spain é uma plataforma de conexão que coloca em contacto pessoas que desejam estabelecer-se em Espanha com profissionais (advogados, corretores de seguros, agentes imobiliários e gestores administrativos).
             </p>
           </section>
 

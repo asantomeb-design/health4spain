@@ -180,7 +180,7 @@ export function organizationJsonLd() {
     // verificados") es lenguaje de marketplace/mediación — no es lo que hace
     // COASEMED (tecnología y marketing, no media ni compara). Reescrito igual
     // que footer.description.
-    description: 'La ruta para instalarte en España: seguro de salud vía agente colegiado y una red real de colaboradores para vivienda, gestoría y abogados.',
+    description: 'La ruta para instalarte en España: seguro de salud vía agente colegiado, y te buscamos profesional para vivienda, gestoría y abogados.',
     contactPoint: {
       '@type': 'ContactPoint',
       email: 'info@health4spain.com',

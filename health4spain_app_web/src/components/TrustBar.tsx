@@ -7,7 +7,7 @@ const CONTENT = {
   es: {
     items: [
       { icon: '⚡', value: '48h', label: 'Tiempo de respuesta' },
-      { icon: '✓', value: '100%', label: 'Profesionales verificados' },
+      { icon: '✓', value: '0 €', label: 'Por el contacto' },
       { icon: '💰', value: '0€', label: 'Coste para ti' },
       { icon: '🌐', value: '4', label: 'Idiomas disponibles' },
     ]
@@ -15,7 +15,7 @@ const CONTENT = {
   en: {
     items: [
       { icon: '⚡', value: '48h', label: 'Response time' },
-      { icon: '✓', value: '100%', label: 'Verified professionals' },
+      { icon: '✓', value: '€0', label: 'For the contact' },
       { icon: '💰', value: '€0', label: 'Cost for you' },
       { icon: '🌐', value: '4', label: 'Languages available' },
     ]

@@ -77,7 +77,7 @@ const SERVICIOS_DATA: Record<string, {
   'abogados': {
     titulo: 'Lawyers',
     subtitulo: 'Experts in all areas: family, civil, labour, immigration',
-    descripcion: 'You need a lawyer for divorce, inheritance, employment contracts, visas or any legal matter. We connect you with verified professionals who speak your language and know Spanish law.',
+    descripcion: 'You need a lawyer for divorce, inheritance, employment contracts, visas or any legal matter. We connect you with professionals who speak your language and know Spanish law.',
     beneficios: [
       {
         titulo: 'All specialities',

@@ -77,7 +77,7 @@ const SERVICIOS_DATA: Record<string, {
   'abogados': {
     titulo: 'Advogados',
     subtitulo: 'Especialistas em todas as áreas: família, civil, trabalho, imigração',
-    descripcion: 'Precisa de um advogado para divórcio, heranças, contratos de trabalho, vistos ou qualquer questão legal. Conectamos com profissionais verificados que falam o seu idioma e conhecem a legislação espanhola.',
+    descripcion: 'Precisa de um advogado para divórcio, heranças, contratos de trabalho, vistos ou qualquer questão legal. Conectamos com profissionais que falam o seu idioma e conhecem a legislação espanhola.',
     beneficios: [
       {
         titulo: 'Todas as especialidades',

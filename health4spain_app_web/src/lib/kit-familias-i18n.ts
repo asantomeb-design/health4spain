@@ -40,7 +40,6 @@ export interface KitUiText {
   orWord: string; // separador entre varios seguros: "o" / "or" / "ou" / "oder" / "ou"
   includedIn: (nombres: string) => string; // "may be included in your home insurance — "
   talkToAdvisor: string;
-  checkWithKubeo: string;
 }
 
 export interface KitDictionary {
@@ -546,7 +545,6 @@ const UI_EN: KitUiText = {
   orWord: 'or',
   includedIn: (nombres) => `may be included in your ${nombres} — `,
   talkToAdvisor: 'talk to an advisor',
-  checkWithKubeo: 'check with KUBEO³',
 };
 
 const UI_FR: KitUiText = {
@@ -569,7 +567,6 @@ const UI_FR: KitUiText = {
   orWord: 'ou',
   includedIn: (nombres) => `peut être inclus dans ton ${nombres} — `,
   talkToAdvisor: 'parle à un conseiller',
-  checkWithKubeo: 'vérifie-le avec KUBEO³',
 };
 
 const UI_DE: KitUiText = {
@@ -592,7 +589,6 @@ const UI_DE: KitUiText = {
   orWord: 'oder',
   includedIn: (nombres) => `kann in deiner ${nombres} enthalten sein — `,
   talkToAdvisor: 'mit einem Berater sprechen',
-  checkWithKubeo: 'bei KUBEO³ nachfragen',
 };
 
 const UI_PT: KitUiText = {
@@ -615,7 +611,6 @@ const UI_PT: KitUiText = {
   orWord: 'ou',
   includedIn: (nombres) => `pode estar incluído no teu ${nombres} — `,
   talkToAdvisor: 'fala com um assessor',
-  checkWithKubeo: 'confirma com a KUBEO³',
 };
 
 export const KIT_I18N: Record<KitLocale, KitDictionary> = {

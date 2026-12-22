@@ -33,7 +33,7 @@ export default function AgbPage() {
           <section>
             <h2 className="mb-6 text-2xl font-bold">2. Beschreibung des Dienstes</h2>
             <p className="text-gray-700 leading-relaxed">
-              Health4Spain ist eine Vermittlungsplattform, die Menschen, die sich in Spanien niederlassen möchten, mit verifizierten Fachleuten (Anwälte, Versicherungsmakler, Immobilienmakler und Verwaltungsmanager) verbindet.
+              Health4Spain ist eine Vermittlungsplattform, die Menschen, die sich in Spanien niederlassen möchten, mit Fachleuten (Anwälte, Versicherungsmakler, Immobilienmakler und Verwaltungsmanager) verbindet.
             </p>
           </section>
 
