@@ -2,24 +2,48 @@ import { createServerSupabaseClient, supabase } from './supabase';
 import { LandingPage } from './types';
 import type { Locale } from './routes';
 
+// ── Lectura de una fila ──────────────────────────────────────────────────
+
+/** Código de PostgREST cuando `.single()` no encuentra la fila: el dato no existe. */
+const SIN_FILA = 'PGRST116';
+
+/**
+ * Lee una fila y distingue «no existe» (null) de «la base no contesta» (error).
+ * Antes las dos cosas daban null, y con la base saturada una página buena salía
+ * como 404 y noindex. Ahora se reintenta y, si sigue fallando, la página da 500,
+ * que Google trata como fallo pasajero.
+ */
+export async function leerFila<T = any>(
+  consulta: () => PromiseLike<{ data: T | null; error: { code?: string; message?: string } | null }>
+): Promise<T | null> {
+  let fallo = '';
+  for (let intento = 0; intento < 3; intento++) {
+    if (intento > 0) await new Promise((r) => setTimeout(r, 300 * intento));
+    try {
+      const { data, error } = await consulta();
+      if (!error) return data;
+      if (error.code === SIN_FILA) return null;
+      fallo = error.message || error.code || '';
+    } catch (e) {
+      fallo = e instanceof Error ? e.message : String(e);
+    }
+  }
+  throw new Error(`Supabase no responde: ${fallo}`);
+}
+
 // ── Landing Pages ────────────────────────────────────────────────────────
 
 export async function getLandingBySlug(slug: string, locale: Locale): Promise<LandingPage | null> {
-  try {
-    const sb = createServerSupabaseClient();
-    const { data, error } = await sb
+  const sb = createServerSupabaseClient();
+  return leerFila<LandingPage>(() =>
+    sb
       .from('landing_pages')
       .select('*')
       .eq('slug', slug)
       .eq('activo', true)
       .eq('idioma', locale)
-      .single();
-
-    if (error || !data) return null;
-    return data as LandingPage;
-  } catch {
-    return null;
-  }
+      .single()
+  );
 }
 
 export async function getActiveLandingSlugs(locale: Locale) {
@@ -35,21 +59,16 @@ export async function getActiveLandingSlugs(locale: Locale) {
 // ── Ciudad Contenido ─────────────────────────────────────────────────────
 
 export async function getCiudadContenido(ciudadSlug: string, locale: Locale = 'es') {
-  try {
-    const sb = createServerSupabaseClient();
-    const { data, error } = await sb
+  const sb = createServerSupabaseClient();
+  return leerFila(() =>
+    sb
       .from('ciudades_contenido')
       .select('*')
       .eq('ciudad_slug', ciudadSlug)
       .eq('activo', true)
       .eq('idioma', locale)
-      .single();
-
-    if (error || !data) return null;
-    return data;
-  } catch {
-    return null;
-  }
+      .single()
+  );
 }
 
 /**
@@ -76,19 +95,14 @@ export async function ciudadSinContenidoPropio(ciudadSlug: string, locale: Local
 // ── Ciudad Catalogo (sin idioma, datos base) ─────────────────────────────
 
 export async function getCiudadCatalogo(ciudadSlug: string) {
-  try {
-    const sb = createServerSupabaseClient();
-    const { data, error } = await sb
+  const sb = createServerSupabaseClient();
+  return leerFila(() =>
+    sb
       .from('ciudades_catalogo')
       .select('*')
       .eq('slug', ciudadSlug)
-      .single();
-
-    if (error || !data) return null;
-    return data;
-  } catch {
-    return null;
-  }
+      .single()
+  );
 }
 
 // ── Blog Posts ────────────────────────────────────────────────────────────
@@ -131,29 +145,29 @@ export async function getPopularBlogPosts(locale: Locale, limit = 5) {
 }
 
 export async function getBlogPost(slug: string, locale: Locale) {
-  try {
-    const nowIso = new Date().toISOString();
-    const { data, error } = await supabase
+  const nowIso = new Date().toISOString();
+  const data = await leerFila(() =>
+    supabase
       .from('blog_posts')
       .select('*')
       .eq('slug', slug)
       .eq('status', 'published')
       .eq('lang', locale)
       .lte('published_at', nowIso)
-      .single();
+      .single()
+  );
+  if (!data) return null;
 
-    if (error || !data) return null;
-
+  try {
     await createServerSupabaseClient()
       .from('blog_posts')
       .update({ views: (data.views || 0) + 1 })
       .eq('slug', slug)
       .eq('lang', locale);
-
-    return data;
   } catch {
-    return null;
+    // El contador de visitas no debe tumbar el artículo.
   }
+  return data;
 }
 
 export async function getBlogPostMeta(slug: string, locale: Locale) {
