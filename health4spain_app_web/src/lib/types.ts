@@ -202,6 +202,10 @@ export interface LandingPage {
   activo: boolean;
   revisado: boolean;
   generado_por_ia: boolean;
+  fecha_revision?: string | null;
+
+  // Datos estructurados: fuentes citadas al pie de la landing
+  schema_org?: { citation?: Array<{ name: string; url: string }> } | null;
   
   // Timestamps
   created_at: string;

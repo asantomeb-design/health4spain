@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import GuiasCiudad from '@/components/GuiasCiudad';
+import FuentesLanding from '@/components/FuentesLanding';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { getServicios, getServicioBySlug } from '@/lib/services';
@@ -160,6 +161,14 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
   
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([
+        { name: t.common.breadcrumbHome, url: `/${LOCALE}` },
+        { name: t.destinations.title, url: `/${LOCALE}/${r.destinations}` },
+        { name: landing.hero_title, url: `/${LOCALE}/${r.destinations}/${landing.slug}` },
+      ])} />
+      {landing.faqs && landing.faqs.length > 0 && (
+        <JsonLd data={faqPageJsonLd(landing.faqs)} />
+      )}
       <section className="section">
         <div className="container-base">
           <Breadcrumbs items={[
@@ -324,6 +333,8 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
                   </div>
                 </div>
               )}
+
+              <FuentesLanding landing={landing} locale={LOCALE} />
             </div>
 
             <div className="space-y-8">

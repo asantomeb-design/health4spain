@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import GuiasCiudad from '@/components/GuiasCiudad';
+import FuentesLanding from '@/components/FuentesLanding';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { getServicios, getServicioBySlug } from '@/lib/services';
@@ -333,6 +334,8 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
                   </div>
                 </div>
               )}
+
+              <FuentesLanding landing={landing} locale={LOCALE} />
             </div>
 
             <div className="space-y-8">
