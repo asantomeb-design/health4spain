@@ -405,12 +405,12 @@ function PasoDatos({ f, set, errores, tx, t, locale, pideFecha }: {
           <div className="flex gap-2">
             <label htmlFor="f-prefijo" className="sr-only">{tx.labelPrefijo}</label>
             <select id="f-prefijo" autoComplete="tel-country-code" value={f.codigo_pais}
-              onChange={(e) => { setPrefijoElegido(true); set('codigo_pais', e.target.value); }} className={`${inputCls(errores.codigo_pais)} w-[96px] shrink-0`}>
+              onChange={(e) => { setPrefijoElegido(true); set('codigo_pais', e.target.value); }} className={`${inputCls(errores.codigo_pais)} !w-[96px] shrink-0`}>
               {PREFIJOS.map(({ codigo }) => <option key={codigo} value={codigo}>{codigo}</option>)}
             </select>
             <input id="f-tel" type="tel" inputMode="tel" autoComplete="tel-national" value={f.telefono}
               onChange={(e) => set('telefono', e.target.value.replace(/[^\d ]/g, ''))}
-              placeholder={t.placeholderTelefono} className={inputCls(errores.telefono)}
+              placeholder={t.placeholderTelefono} className={`${inputCls(errores.telefono)} min-w-0`}
               aria-invalid={Boolean(errores.telefono)} aria-describedby={errores.telefono ? 'err-telefono' : undefined} />
           </div>
           {err('telefono')}
