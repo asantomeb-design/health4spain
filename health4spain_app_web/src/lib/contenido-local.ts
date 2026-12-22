@@ -1,4 +1,4 @@
-import { createServerSupabaseClient } from './supabase';
+import { ahoraParaCache, lecturaServidor } from './lectura';
 import type { Locale } from './routes';
 
 /** Artículo del blog tal como se enseña en la página de su ciudad. */
@@ -63,13 +63,13 @@ export const TEXTOS_LOCAL: Record<Locale, {
 /** Artículos publicados de una ciudad, en el idioma de la página: primero los que solo hablan de ella. */
 export async function getGuiasDeCiudad(ciudadSlug: string, locale: Locale, limite = 4): Promise<GuiaLocal[]> {
   try {
-    const { data, error } = await createServerSupabaseClient()
+    const { data, error } = await lecturaServidor()
       .from('blog_posts')
       .select('slug, title, excerpt, category, featured_image, ciudades')
       .eq('status', 'published')
       .eq('lang', locale)
       .contains('ciudades', [ciudadSlug])
-      .lte('published_at', new Date().toISOString())
+      .lte('published_at', ahoraParaCache())
       .order('published_at', { ascending: false });
 
     if (error || !data) return [];
@@ -82,7 +82,7 @@ export async function getGuiasDeCiudad(ciudadSlug: string, locale: Locale, limit
 /** ¿Existe la página de gestoría de esta ciudad en este idioma? */
 export async function hayGestoriaEnCiudad(ciudadSlug: string, locale: Locale): Promise<boolean> {
   try {
-    const { data } = await createServerSupabaseClient()
+    const { data } = await lecturaServidor()
       .from('landing_pages')
       .select('slug')
       .eq('slug', `gestorias-${ciudadSlug}`)
@@ -99,7 +99,7 @@ export async function hayGestoriaEnCiudad(ciudadSlug: string, locale: Locale): P
 export async function getNombresCiudades(slugs: string[]): Promise<Array<{ slug: string; nombre: string }>> {
   if (slugs.length === 0) return [];
   try {
-    const { data } = await createServerSupabaseClient()
+    const { data } = await lecturaServidor()
       .from('ciudades_catalogo')
       .select('slug, nombre')
       .in('slug', slugs);

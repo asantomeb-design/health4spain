@@ -1,4 +1,5 @@
-import { createServerSupabaseClient, supabase } from './supabase';
+import { createServerSupabaseClient } from './supabase';
+import { ahoraParaCache, lecturaPublica, lecturaServidor } from './lectura';
 import { LandingPage } from './types';
 import type { Locale } from './routes';
 
@@ -17,7 +18,7 @@ export async function leerFila<T>(
   consulta: () => PromiseLike<{ data: T | null; error: { code?: string; message?: string } | null }>
 ): Promise<T | null> {
   let fallo = '';
-  for (let intento = 0; intento < 3; intento++) {
+  for (let intento = 0; intento < 2; intento++) {
     if (intento > 0) await new Promise((r) => setTimeout(r, 300 * intento));
     try {
       const { data, error } = await consulta();
@@ -34,7 +35,7 @@ export async function leerFila<T>(
 // ── Landing Pages ────────────────────────────────────────────────────────
 
 export async function getLandingBySlug(slug: string, locale: Locale): Promise<LandingPage | null> {
-  const sb = createServerSupabaseClient();
+  const sb = lecturaServidor();
   return leerFila<LandingPage>(() =>
     sb
       .from('landing_pages')
@@ -42,12 +43,12 @@ export async function getLandingBySlug(slug: string, locale: Locale): Promise<La
       .eq('slug', slug)
       .eq('activo', true)
       .eq('idioma', locale)
-      .single()
+      .maybeSingle()
   );
 }
 
 export async function getActiveLandingSlugs(locale: Locale) {
-  const sb = createServerSupabaseClient();
+  const sb = lecturaServidor();
   const { data } = await sb
     .from('landing_pages')
     .select('slug')
@@ -59,7 +60,7 @@ export async function getActiveLandingSlugs(locale: Locale) {
 // ── Ciudad Contenido ─────────────────────────────────────────────────────
 
 export async function getCiudadContenido(ciudadSlug: string, locale: Locale = 'es') {
-  const sb = createServerSupabaseClient();
+  const sb = lecturaServidor();
   return leerFila<any>(() =>
     sb
       .from('ciudades_contenido')
@@ -67,7 +68,7 @@ export async function getCiudadContenido(ciudadSlug: string, locale: Locale = 'e
       .eq('ciudad_slug', ciudadSlug)
       .eq('activo', true)
       .eq('idioma', locale)
-      .single()
+      .maybeSingle()
   );
 }
 
@@ -78,7 +79,7 @@ export async function getCiudadContenido(ciudadSlug: string, locale: Locale = 'e
  */
 export async function ciudadSinContenidoPropio(ciudadSlug: string, locale: Locale): Promise<boolean> {
   try {
-    const sb = createServerSupabaseClient();
+    const sb = lecturaServidor();
     const { data, error } = await sb
       .from('ciudades_contenido')
       .select('ciudad_slug')
@@ -95,13 +96,13 @@ export async function ciudadSinContenidoPropio(ciudadSlug: string, locale: Local
 // ── Ciudad Catalogo (sin idioma, datos base) ─────────────────────────────
 
 export async function getCiudadCatalogo(ciudadSlug: string) {
-  const sb = createServerSupabaseClient();
+  const sb = lecturaServidor();
   return leerFila<any>(() =>
     sb
       .from('ciudades_catalogo')
       .select('*')
       .eq('slug', ciudadSlug)
-      .single()
+      .maybeSingle()
   );
 }
 
@@ -109,8 +110,8 @@ export async function getCiudadCatalogo(ciudadSlug: string) {
 
 export async function getBlogPosts(locale: Locale) {
   try {
-    const nowIso = new Date().toISOString();
-    const { data, error } = await supabase
+    const nowIso = ahoraParaCache();
+    const { data, error } = await lecturaPublica
       .from('blog_posts')
       .select('slug, title, excerpt, category, published_at, featured_image, views')
       .eq('status', 'published')
@@ -127,8 +128,8 @@ export async function getBlogPosts(locale: Locale) {
 
 export async function getPopularBlogPosts(locale: Locale, limit = 5) {
   try {
-    const nowIso = new Date().toISOString();
-    const { data, error } = await supabase
+    const nowIso = ahoraParaCache();
+    const { data, error } = await lecturaPublica
       .from('blog_posts')
       .select('slug, title, excerpt, category, published_at, views, featured_image')
       .eq('status', 'published')
@@ -145,25 +146,24 @@ export async function getPopularBlogPosts(locale: Locale, limit = 5) {
 }
 
 export async function getBlogPost(slug: string, locale: Locale) {
-  const nowIso = new Date().toISOString();
+  const nowIso = ahoraParaCache();
   const data = await leerFila<any>(() =>
-    supabase
+    lecturaPublica
       .from('blog_posts')
       .select('*')
       .eq('slug', slug)
       .eq('status', 'published')
       .eq('lang', locale)
       .lte('published_at', nowIso)
-      .single()
+      .maybeSingle()
   );
   if (!data) return null;
 
   try {
-    await createServerSupabaseClient()
-      .from('blog_posts')
-      .update({ views: (data.views || 0) + 1 })
-      .eq('slug', slug)
-      .eq('lang', locale);
+    // El artículo puede venir de la caché: las visitas se leen aparte para no pisarlas.
+    const sb = createServerSupabaseClient();
+    const { data: fila } = await sb.from('blog_posts').select('id, views').eq('slug', slug).eq('lang', locale).maybeSingle();
+    if (fila) await sb.from('blog_posts').update({ views: (fila.views || 0) + 1 }).eq('id', fila.id);
   } catch {
     // El contador de visitas no debe tumbar el artículo.
   }
@@ -172,15 +172,15 @@ export async function getBlogPost(slug: string, locale: Locale) {
 
 export async function getBlogPostMeta(slug: string, locale: Locale) {
   try {
-    const nowIso = new Date().toISOString();
-    const { data, error } = await supabase
+    const nowIso = ahoraParaCache();
+    const { data, error } = await lecturaPublica
       .from('blog_posts')
       .select('title, excerpt, category, published_at, featured_image')
       .eq('slug', slug)
       .eq('status', 'published')
       .eq('lang', locale)
       .lte('published_at', nowIso)
-      .single();
+      .maybeSingle();
     return error || !data ? null : data;
   } catch {
     return null;
@@ -189,8 +189,8 @@ export async function getBlogPostMeta(slug: string, locale: Locale) {
 
 export async function getRelatedBlogPosts(category: string, currentSlug: string, locale: Locale, limit = 2) {
   try {
-    const nowIso = new Date().toISOString();
-    const { data, error } = await supabase
+    const nowIso = ahoraParaCache();
+    const { data, error } = await lecturaPublica
       .from('blog_posts')
       .select('slug, title, category, featured_image')
       .eq('status', 'published')
@@ -209,8 +209,8 @@ export async function getRelatedBlogPosts(category: string, currentSlug: string,
 
 export async function getBlogSlugs(locale: Locale) {
   try {
-    const nowIso = new Date().toISOString();
-    const { data } = await supabase
+    const nowIso = ahoraParaCache();
+    const { data } = await lecturaPublica
       .from('blog_posts')
       .select('slug')
       .eq('status', 'published')
@@ -239,22 +239,22 @@ export async function getBlogTranslations(
   locale: Locale
 ): Promise<Partial<Record<Locale, string>>> {
   try {
-    const nowIso = new Date().toISOString();
-    const { data: source, error: sourceError } = await supabase
+    const nowIso = ahoraParaCache();
+    const { data: source, error: sourceError } = await lecturaPublica
       .from('blog_posts')
       .select('translation_group_id')
       .eq('slug', slug)
       .eq('lang', locale)
       .eq('status', 'published')
       .lte('published_at', nowIso)
-      .single();
+      .maybeSingle();
 
     if (sourceError || !source?.translation_group_id) {
       // Sin grupo, el único "hermano" es el propio artículo en su idioma
       return { [locale]: slug };
     }
 
-    const { data: siblings, error } = await supabase
+    const { data: siblings, error } = await lecturaPublica
       .from('blog_posts')
       .select('lang, slug')
       .eq('translation_group_id', source.translation_group_id)
@@ -311,7 +311,7 @@ export async function getBlogTranslationsAllStatuses(
 
 export async function getLandingPagesForSitemap(locale: Locale) {
   try {
-    const { data, error } = await supabase
+    const { data, error } = await lecturaPublica
       .from('landing_pages')
       .select('slug, servicio_nombre, ciudad_nombre, meta_title')
       .eq('activo', true)

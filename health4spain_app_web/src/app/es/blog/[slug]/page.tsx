@@ -9,7 +9,6 @@ import { buildBlogAlternates, buildOpenGraph, buildTwitter, blogPostingJsonLd, J
 const LOCALE: Locale = 'es';
 
 // Sin cache ISR: los posts programados aparecen al instante en cuanto llega su fecha.
-export const revalidate = 0;
 
 // Mapeo de categorías
 const categoryLabels: Record<string, string> = {
@@ -99,12 +98,6 @@ export async function generateMetadata({
       image: ogImage,
     }),
   };
-}
-
-export async function generateStaticParams() {
-  const { getBlogSlugs } = await import('@/lib/data');
-  const slugs = await getBlogSlugs(LOCALE);
-  return slugs.map((slug) => ({ slug }));
 }
 
 export default async function BlogPostPage({ 

@@ -2,17 +2,14 @@ import Link from 'next/link';
 import GuiasCiudad from '@/components/GuiasCiudad';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
-import { createServerSupabaseClient } from '@/lib/supabase';
 import { getServicios, getServicioBySlug } from '@/lib/services';
 import { LandingPage } from '@/lib/types';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ServiceIcon from '@/components/ServiceIcon';
 import LandingFormEmbed from '@/components/LandingFormEmbed';
 
-// 1 h: un artículo programado aparece en su ciudad el mismo día
-export const revalidate = 3600;
 
-import { getLandingBySlug, getCiudadContenido as getCiudadContenidoData, getCiudadCatalogo as getCiudadCatalogoData, getActiveLandingSlugs, ciudadSinContenidoPropio } from '@/lib/data';
+import { getLandingBySlug, getCiudadContenido as getCiudadContenidoData, getCiudadCatalogo as getCiudadCatalogoData, ciudadSinContenidoPropio } from '@/lib/data';
 import type { Locale } from '@/lib/routes';
 import { getDictionary } from '@/lib/dictionaries';
 import { ROUTES } from '@/lib/routes';
@@ -115,20 +112,6 @@ export async function generateMetadata({
     title: t.landingUI.destinationNotFound,
     alternates,
   };
-}
-
-export async function generateStaticParams() {
-  const landingSlugs = await getActiveLandingSlugs(LOCALE);
-
-  const supabase = createServerSupabaseClient();
-  const { data: ciudades } = await supabase
-    .from('ciudades_catalogo')
-    .select('slug');
-
-  const citySlugs = (ciudades || []).map((c) => c.slug).filter((s): s is string => !!s);
-
-  const allSlugs = [...new Set([...landingSlugs, ...citySlugs])];
-  return allSlugs.map((slug) => ({ slug }));
 }
 
 export default async function ReisezielPage({ 

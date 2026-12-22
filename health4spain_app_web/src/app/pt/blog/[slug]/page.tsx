@@ -11,13 +11,6 @@ const locale: Locale = 'pt';
 const t = getDictionary(locale);
 
 // Sin cache ISR: los posts programados aparecen al instante en cuanto llega su fecha.
-export const revalidate = 0;
-
-export async function generateStaticParams() {
-  const { getBlogSlugs } = await import('@/lib/data');
-  const slugs = await getBlogSlugs(locale);
-  return slugs.map((slug) => ({ slug }));
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;

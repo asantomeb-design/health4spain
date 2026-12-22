@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { createClient } from '@supabase/supabase-js';
+import { ahoraParaCache, lecturaServidor } from '@/lib/lectura';
 import { LOCALES, ROUTES, type Locale } from '@/lib/routes';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.health4spain.com';
@@ -26,17 +26,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let conContenido: Set<string> | null = null;
 
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL,
-      process.env.SUPABASE_SERVICE_ROLE_KEY
-    );
+    const supabase = lecturaServidor();
 
     const results = await Promise.all([
       ...LOCALES.map((l) =>
         supabase.from('landing_pages').select('slug, updated_at, idioma').eq('activo', true).eq('idioma', l)
       ),
       ...LOCALES.map((l) =>
-        supabase.from('blog_posts').select('slug, updated_at, lang').eq('status', 'published').eq('lang', l).lte('published_at', new Date().toISOString())
+        supabase.from('blog_posts').select('slug, updated_at, lang').eq('status', 'published').eq('lang', l).lte('published_at', ahoraParaCache())
       ),
       supabase.from('ciudades_catalogo').select('slug'),
     ]);
