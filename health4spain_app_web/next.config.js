@@ -35,7 +35,7 @@ const nextConfig = {
   // Compresión
   compress: true,
   // Canonical: redirigir health4spain.com → www.health4spain.com
-  // Partners/profesionales sale de H4S hacia coasemed.com (decisión 16/11/2026, ver plan 19/11)
+  // 22/12/2026 (Adol): la landing de profesionales vuelve a H4S, en /es/profesionales, aparte de la web del cliente
   async redirects() {
     return [
       {
@@ -46,33 +46,32 @@ const nextConfig = {
       },
       {
         source: '/es/partners',
-        destination: 'https://coasemed.com/colaboradores.html',
+        destination: '/es/profesionales',
         permanent: true,
       },
       {
         source: '/es/partners/acceso',
-        destination: 'https://coasemed.com/colaboradores.html',
+        destination: '/es/profesionales',
         permanent: true,
       },
       {
         // El resto de páginas del sistema antiguo de partners (gracias, acceso/contrato…),
-        // retirado el 27/11/2026: el alta de colaboradores vive en coasemed.com.
+        // retirado el 27/11/2026.
         source: '/es/partners/:path*',
-        destination: 'https://coasemed.com/colaboradores.html',
+        destination: '/es/profesionales',
         permanent: true,
       },
       // Restos B2B (presupuesto web + directorio de profesionales) fuera de la web B2C (decisión de Adol 09/12/2026):
-      // el alta y la oferta a profesionales viven en coasemed.com, igual que /es/partners.
-      { source: '/es/presupuesto', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/es/profesionales', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/en/professionals', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/en/quote', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/fr/professionnels', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/fr/devis', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/de/fachleute', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/de/angebot', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/pt/profissionais', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
-      { source: '/pt/orcamento', destination: 'https://coasemed.com/colaboradores.html', permanent: true },
+      // van a la landing de profesionales, igual que /es/partners.
+      { source: '/es/presupuesto', destination: '/es/profesionales', permanent: true },
+      { source: '/en/professionals', destination: '/es/profesionales', permanent: true },
+      { source: '/en/quote', destination: '/es/profesionales', permanent: true },
+      { source: '/fr/professionnels', destination: '/es/profesionales', permanent: true },
+      { source: '/fr/devis', destination: '/es/profesionales', permanent: true },
+      { source: '/de/fachleute', destination: '/es/profesionales', permanent: true },
+      { source: '/de/angebot', destination: '/es/profesionales', permanent: true },
+      { source: '/pt/profissionais', destination: '/es/profesionales', permanent: true },
+      { source: '/pt/orcamento', destination: '/es/profesionales', permanent: true },
       {
         // El itinerario pasa a ser la home (01/12/2026): ya no es una página aparte,
         // evita las dos puertas de entrada duplicadas que generaban confusión.
@@ -134,6 +133,8 @@ const nextConfig = {
   // URL estables para que GHL las envíe con la etiqueta pidio-guia.
   async rewrites() {
     return [
+      // Landing de profesionales: HTML estático, sin el menú ni el layout de la web del cliente
+      { source: '/es/profesionales', destination: '/profesionales/index.html' },
       { source: '/:lang(es|en|de|fr|pt)/guia', destination: '/guia/index.html' },
       { source: '/:lang(es|en|de|fr|pt)/guia/:perfil(estudiar|trabajar|jubilarse|emprender|ya-estoy)', destination: '/guia/index.html' },
     ];
