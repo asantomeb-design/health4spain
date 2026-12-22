@@ -52,7 +52,6 @@ interface ArmaTuKitProps {
    * que subir a buscar la tarjeta — por eso enlazan directo a la misma
    * solicitud que usan las dos tarjetas de cabecera (salud / KUBEO³). */
   hrefSalud?: string;
-  hrefKubeo?: string;
   /** Ruta de "enviar mi kit": por defecto /es/solicitar; EN/FR/DE/PT pasan
    * la suya (p.ej. /en/request) para no enviar siempre a la versión ES. */
   hrefSolicitar?: string;
@@ -64,7 +63,7 @@ interface ArmaTuKitProps {
   locale?: Locale;
 }
 
-export default function ArmaTuKit({ ciudad, hrefSalud, hrefKubeo, hrefSolicitar, locale }: ArmaTuKitProps) {
+export default function ArmaTuKit({ ciudad, hrefSalud, hrefSolicitar, locale }: ArmaTuKitProps) {
   const dict = locale && locale !== 'es' ? KIT_I18N[locale as KitLocale] : null;
   const ui = dict?.ui;
   const tFamilia = (f: Familia) => dict?.familias[f.id] || f.nombre;
@@ -175,7 +174,6 @@ export default function ArmaTuKit({ ciudad, hrefSalud, hrefKubeo, hrefSolicitar,
             busqueda={familia.buscador ? busquedaSalud : ''}
             onBusqueda={familia.buscador ? setBusquedaSalud : undefined}
             hrefSalud={hrefSalud}
-            hrefKubeo={hrefKubeo}
             tFamilia={tFamilia}
             tItemLabel={tItemLabel}
             tItemParaQue={tItemParaQue}
@@ -241,7 +239,7 @@ export default function ArmaTuKit({ ciudad, hrefSalud, hrefKubeo, hrefSolicitar,
 }
 
 function FamiliaCard({
-  familia, numero, abierta, onToggle, kit, onToggleItem, busqueda, onBusqueda, hrefSalud, hrefKubeo,
+  familia, numero, abierta, onToggle, kit, onToggleItem, busqueda, onBusqueda, hrefSalud,
   tFamilia, tItemLabel, tItemParaQue, tGrupo, tSeguro, ui,
 }: {
   familia: Familia;
@@ -253,7 +251,6 @@ function FamiliaCard({
   busqueda: string;
   onBusqueda?: (v: string) => void;
   hrefSalud?: string;
-  hrefKubeo?: string;
   tFamilia: (f: Familia) => string;
   tItemLabel: (i: KitItem) => string;
   tItemParaQue: (i: KitItem) => string | undefined;
@@ -281,13 +278,11 @@ function FamiliaCard({
     return mapa;
   }, [familia.buscador, itemsFiltrados]);
 
-  // coletilla por familia: si algún ítem tiene seguro relacionado, se avisa
-  // una vez por CANAL (salud vs KUBEO³) — nunca mezclados en la misma
-  // frase, aunque una familia (Bienestar: dental es KUBEO³, fisio/óptica
-  // son salud) tenga ítems de los dos canales a la vez.
+  // coletilla por familia, solo para el seguro de salud. La de los demás
+  // seguros (hogar, dental…) se quitó el 22/12/2026: mandaba al cliente a su
+  // compañía antes de pedir la cita. Esa pregunta va después de reservar.
   const segurosDeFamilia = [...new Set(familia.items.map((i) => i.seguroRelacionado).filter(Boolean))] as SeguroSlug[];
   const segurosSalud = segurosDeFamilia.filter((s) => canalSeguro(s) === 'salud');
-  const segurosKubeo = segurosDeFamilia.filter((s) => canalSeguro(s) === 'kubeo');
 
   return (
     <div className={`fam-card${abierta ? ' abierto' : ''}`}>
@@ -345,14 +340,6 @@ function FamiliaCard({
               : `puede estar incluido en tu ${segurosSalud.map((s) => NOMBRE_SEGURO[s]).join(' o ')} — `}
             {hrefSalud ? <a href={hrefSalud}>{ui?.talkToAdvisor || 'habla con un asesor'}</a> : (ui?.talkToAdvisor || 'habla con un asesor')}
             {!ui && ' para comprobarlo'}.
-          </p>
-        )}
-        {segurosKubeo.length > 0 && (
-          <p style={{ fontSize: '0.78rem', color: 'var(--color-gray-muted)', marginTop: '0.4rem' }}>
-            {ui
-              ? ui.includedIn(segurosKubeo.map(tSeguro).join(` ${ui.orWord} `))
-              : `puede estar incluido en tu ${segurosKubeo.map((s) => NOMBRE_SEGURO[s]).join(' o ')} — `}
-            {hrefKubeo ? <a href={hrefKubeo}>{ui?.checkWithKubeo || 'compruébalo con KUBEO³'}</a> : (ui?.checkWithKubeo || 'compruébalo con KUBEO³')}.
           </p>
         )}
       </div>

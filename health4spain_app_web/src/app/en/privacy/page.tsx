@@ -51,7 +51,7 @@ export default function PrivacyPage() {
               We use your personal information to:
             </p>
             <ul className="list-disc pl-6 text-gray-700 space-y-2">
-              <li>Connect you with verified professionals who can help you</li>
+              <li>Connect you with professionals who can help you</li>
               <li>Respond to your enquiries</li>
               <li>Send you relevant information about our services</li>
               <li>Improve our services</li>

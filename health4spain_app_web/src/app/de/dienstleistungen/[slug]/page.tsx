@@ -76,7 +76,7 @@ const SERVICIOS_DATA: Record<string, {
   'abogados': {
     titulo: 'Anwälte',
     subtitulo: 'Experten in allen Bereichen: Familie, Zivil-, Arbeits- und Ausländerrecht',
-    descripcion: 'Sie brauchen einen Anwalt für Scheidung, Erbschaft, Arbeitsverträge, Visa oder jede andere Rechtsangelegenheit. Wir verbinden Sie mit verifizierten Fachleuten, die Ihre Sprache sprechen und das spanische Recht kennen.',
+    descripcion: 'Sie brauchen einen Anwalt für Scheidung, Erbschaft, Arbeitsverträge, Visa oder jede andere Rechtsangelegenheit. Wir verbinden Sie mit Fachleuten, die Ihre Sprache sprechen und das spanische Recht kennen.',
     beneficios: [
       {
         titulo: 'Alle Fachgebiete',
