@@ -76,7 +76,7 @@ const SERVICIOS_DATA: Record<string, {
   'abogados': {
     titulo: 'Abogados',
     subtitulo: 'Expertos en todas las materias: familia, civil, laboral, extranjería',
-    descripcion: 'Necesitas un abogado para divorcio, herencias, contratos laborales, visados o cualquier asunto legal. Te conectamos con profesionales verificados que hablan tu idioma y conocen la legislación española.',
+    descripcion: 'Necesitas un abogado para divorcio, herencias, contratos laborales, visados o cualquier asunto legal. Te conectamos con profesionales que hablan tu idioma y conocen la legislación española.',
     beneficios: [
       {
         titulo: 'Todas las especialidades',

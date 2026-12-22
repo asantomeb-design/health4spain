@@ -51,7 +51,7 @@ export default function PrivacidadPage() {
               Utilizamos tu información personal para:
             </p>
             <ul className="list-disc pl-6 text-gray-700 space-y-2">
-              <li>Conectarte con profesionales verificados que pueden ayudarte</li>
+              <li>Conectarte con profesionales que pueden ayudarte</li>
               <li>Responder a tus consultas</li>
               <li>Enviarte información relevante sobre nuestros servicios</li>
               <li>Mejorar nuestros servicios</li>

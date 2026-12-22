@@ -153,7 +153,7 @@ export default async function ServiciosPage({ searchParams }: { searchParams: { 
           <p className="fam-sub" style={{ marginBottom: '1.25rem' }}>
             marca lo que necesitas por familia — lo guardamos en tu carpeta y lo envías todo junto cuando quieras.
           </p>
-          <ArmaTuKit ciudad={ciudad} hrefSalud={requestHrefSalud} hrefKubeo={requestHrefKubeo} />
+          <ArmaTuKit ciudad={ciudad} hrefSalud={requestHrefSalud} />
         </div>
       </section>
 
