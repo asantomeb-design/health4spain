@@ -12,7 +12,7 @@ import LandingFormEmbed from '@/components/LandingFormEmbed';
 // 1 h: un artículo programado aparece en su ciudad el mismo día
 export const revalidate = 3600;
 
-import { getLandingBySlug, getCiudadContenido as getCiudadContenidoData, getCiudadCatalogo as getCiudadCatalogoData, getActiveLandingSlugs } from '@/lib/data';
+import { getLandingBySlug, getCiudadContenido as getCiudadContenidoData, getCiudadCatalogo as getCiudadCatalogoData, getActiveLandingSlugs, ciudadSinContenidoPropio } from '@/lib/data';
 import type { Locale } from '@/lib/routes';
 import { getDictionary } from '@/lib/dictionaries';
 import { ROUTES } from '@/lib/routes';
@@ -98,9 +98,12 @@ export async function generateMetadata({
       
       const title = `${t.landingUI.livIn} ${ciudadData.nombre} - Health4Spain`;
       const description = `${t.landingUI.allYouNeed} ${ciudadData.nombre} ${t.landingUI.asExpat}.`;
+      const sinContenido = await ciudadSinContenidoPropio(parsed.ciudad, LOCALE);
       return {
         title,
         description,
+        // Vuelve a indexarse sola cuando la ciudad tiene fila activa en ciudades_contenido.
+        ...(sinContenido ? { robots: { index: false, follow: true } } : {}),
         alternates,
         openGraph: buildOpenGraph(LOCALE, { title, description, url }),
         twitter: buildTwitter({ title, description }),
