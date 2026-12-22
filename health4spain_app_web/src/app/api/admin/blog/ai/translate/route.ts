@@ -215,6 +215,7 @@ export async function POST(request: NextRequest) {
         content: sanitizeAIHtml(String(translated.content_html || '')),
         featured_image: sourcePost.featured_image,
         category: sourcePost.category,
+        ciudades: sourcePost.ciudades || [],
         tags: Array.isArray(translated.tags)
           ? translated.tags.map((t) => String(t).trim().toLowerCase()).filter(Boolean).slice(0, 8)
           : sourcePost.tags || [],

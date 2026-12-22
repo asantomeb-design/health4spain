@@ -90,6 +90,13 @@ const nextConfig = {
         destination: '/es',
         permanent: true,
       },
+      // 22/12/2026: guías del NIE en inglés y francés publicadas por error como españolas.
+      { source: '/es/blog/nie-in-lorca', destination: '/en/blog/nie-in-lorca', permanent: true },
+      { source: '/es/blog/nie-a-lorca', destination: '/fr/blog/nie-a-lorca', permanent: true },
+      { source: '/es/blog/nie-in-molina-de-segura', destination: '/en/blog/nie-in-molina-de-segura', permanent: true },
+      { source: '/es/blog/nie-a-molina-de-segura', destination: '/fr/blog/nie-a-molina-de-segura', permanent: true },
+      { source: '/es/blog/nie-in-murcia-city-centre', destination: '/en/blog/nie-in-murcia-city-centre', permanent: true },
+      { source: '/es/blog/nie-a-murcia-centre', destination: '/fr/blog/nie-a-murcia-centre', permanent: true },
       // 10/12/2026 (Taller): GHL enlaza /<idioma>/guia/{{contact.h4s_perfil_cliente}},
       // cuyos valores son los del itinerario (estudiante, trabajador, jubilado,
       // empresario): se llevan al slug de la guía.

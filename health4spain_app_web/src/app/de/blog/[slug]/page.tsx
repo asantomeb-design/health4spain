@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
+import RecuadroCiudad from '@/components/RecuadroCiudad';
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { supabase } from '@/lib/supabase';
-import { getBlogTranslations } from '@/lib/data';
+import { getBlogPost, getBlogPostMeta, getBlogTranslations, getRelatedBlogPosts } from '@/lib/data';
 import { getDictionary } from '@/lib/dictionaries';
 import type { Locale } from '@/lib/routes';
 import { buildBlogAlternates, buildOpenGraph, buildTwitter, blogPostingJsonLd, JsonLd, resolveBlogImage } from '@/lib/seo';
@@ -19,21 +19,9 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
-async function getBlogPost(slug: string) {
-  const { data, error } = await supabase.from('blog_posts').select('*').eq('slug', slug).eq('status', 'published').eq('lang', 'de').single();
-  if (error || !data) return null;
-  await supabase.from('blog_posts').update({ views: (data.views || 0) + 1 }).eq('slug', slug);
-  return data;
-}
-
-async function getRelatedPosts(category: string, currentSlug: string) {
-  const { data } = await supabase.from('blog_posts').select('slug, title, category, featured_image').eq('status', 'published').eq('lang', 'de').eq('category', category).neq('slug', currentSlug).limit(2);
-  return data || [];
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const { data } = await supabase.from('blog_posts').select('title, excerpt, category, published_at, featured_image').eq('slug', slug).eq('status', 'published').eq('lang', 'de').single();
+  const data = await getBlogPostMeta(slug, locale);
   if (!data) return { title: t.blog.articleNotFound };
   
   const BASE = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.health4spain.com';
@@ -63,10 +51,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = await getBlogPost(slug);
+  const post = await getBlogPost(slug, locale);
   if (!post) notFound();
 
-  const relatedPosts = await getRelatedPosts(post.category, post.slug);
+  const relatedPosts = await getRelatedBlogPosts(post.category, post.slug, locale);
   const categoryLabel = t.blog.categoryLabels[post.category] || post.category;
 
   const blogJsonLd = blogPostingJsonLd({
@@ -103,11 +91,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       </div>
       <div className="container-narrow">
         <div className="prose prose-lg max-w-none blog-article-content" dangerouslySetInnerHTML={{ __html: post.content }} />
-        <div className="mt-16 p-10 bg-gray-50 border-l-4 border-accent">
-          <h3 className="text-2xl font-bold mb-4">{t.blog.needHelp}</h3>
-          <p className="text-gray-600 mb-6 leading-relaxed">{t.blog.needHelpDesc}</p>
-          <Link href="/de/anfrage" className="btn-minimal-lg">{t.blog.talkToExpert}</Link>
-        </div>
+        <RecuadroCiudad slug={post.slug} ciudades={post.ciudades} locale={locale}>
+          <div className="mt-16 p-10 bg-gray-50 border-l-4 border-accent">
+            <h3 className="text-2xl font-bold mb-4">{t.blog.needHelp}</h3>
+            <p className="text-gray-600 mb-6 leading-relaxed">{t.blog.needHelpDesc}</p>
+            <Link href="/de/anfrage" className="btn-minimal-lg">{t.blog.talkToExpert}</Link>
+          </div>
+        </RecuadroCiudad>
         {relatedPosts.length > 0 && (
           <div className="mt-20 pt-12 border-t border-gray-200">
             <h3 className="text-2xl font-bold mb-8">{t.blog.relatedArticles}</h3>

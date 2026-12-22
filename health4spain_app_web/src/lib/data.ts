@@ -123,7 +123,7 @@ export async function getBlogPost(slug: string, locale: Locale) {
 
     if (error || !data) return null;
 
-    await supabase
+    await createServerSupabaseClient()
       .from('blog_posts')
       .update({ views: (data.views || 0) + 1 })
       .eq('slug', slug)

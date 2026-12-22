@@ -34,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         supabase.from('landing_pages').select('slug, updated_at, idioma').eq('activo', true).eq('idioma', l)
       ),
       ...LOCALES.map((l) =>
-        supabase.from('blog_posts').select('slug, updated_at, lang').eq('status', 'published').eq('lang', l)
+        supabase.from('blog_posts').select('slug, updated_at, lang').eq('status', 'published').eq('lang', l).lte('published_at', new Date().toISOString())
       ),
       supabase.from('ciudades_catalogo').select('slug'),
     ]);

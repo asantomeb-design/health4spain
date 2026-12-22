@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import RecuadroCiudad from '@/components/RecuadroCiudad';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { getBlogPost as fetchBlogPost, getBlogPostMeta as fetchBlogPostMeta, getBlogTranslations, getRelatedBlogPosts } from '@/lib/data';
@@ -45,6 +46,7 @@ interface BlogPost {
   author_name: string;
   featured_image?: string;
   views: number;
+  ciudades: string[];
 }
 
 async function getBlogPostMeta(slug: string) {
@@ -202,21 +204,23 @@ export default async function BlogPostPage({
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
 
-          {/* CTA Box */}
-          <div className="mt-16 p-10 bg-gray-50 border-l-4 border-accent">
-            <h3 className="text-2xl font-bold mb-4">
-              ¿Necesitas ayuda para establecerte en España?
-            </h3>
-            <p className="text-gray-600 mb-6 leading-relaxed">
-              Te conectamos con profesionales verificados que hablan tu idioma y conocen tus necesidades específicas.
-            </p>
-            <Link
-              href="/es/solicitar"
-              className="btn-minimal-lg"
-            >
-              Hablar con un Experto
-            </Link>
-          </div>
+          <RecuadroCiudad slug={post.slug} ciudades={post.ciudades} locale={LOCALE}>
+            {/* CTA Box */}
+            <div className="mt-16 p-10 bg-gray-50 border-l-4 border-accent">
+              <h3 className="text-2xl font-bold mb-4">
+                ¿Necesitas ayuda para establecerte en España?
+              </h3>
+              <p className="text-gray-600 mb-6 leading-relaxed">
+                Te conectamos con profesionales verificados que hablan tu idioma y conocen tus necesidades específicas.
+              </p>
+              <Link
+                href="/es/solicitar"
+                className="btn-minimal-lg"
+              >
+                Hablar con un Experto
+              </Link>
+            </div>
+          </RecuadroCiudad>
 
           {/* Related Articles */}
           {relatedPosts.length > 0 && (

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GuiasCiudad from '@/components/GuiasCiudad';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { createServerSupabaseClient } from '@/lib/supabase';
@@ -8,7 +9,8 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import ServiceIcon from '@/components/ServiceIcon';
 import LandingFormEmbed from '@/components/LandingFormEmbed';
 
-export const revalidate = 86400;
+// 1 h: un artículo programado aparece en su ciudad el mismo día
+export const revalidate = 3600;
 
 import { getLandingBySlug, getCiudadContenido as getCiudadContenidoData, getCiudadCatalogo as getCiudadCatalogoData, getActiveLandingSlugs } from '@/lib/data';
 import type { Locale } from '@/lib/routes';
@@ -557,6 +559,8 @@ async function CityView({
         </div>
       </section>
 
+      <GuiasCiudad slug={slug} nombre={ciudadData.nombre} locale={LOCALE} />
+
       <section className="section-alt">
         <div className="container-narrow">
           <div className="grid lg:grid-cols-3 gap-16">
@@ -964,6 +968,8 @@ function CityViewBasic({
           </p>
         </div>
       </section>
+
+      <GuiasCiudad slug={slug} nombre={ciudadData.nombre} locale={LOCALE} />
 
       <section className="section-alt text-center">
         <div className="container-narrow">
