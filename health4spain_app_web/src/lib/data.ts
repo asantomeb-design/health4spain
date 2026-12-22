@@ -13,7 +13,7 @@ const SIN_FILA = 'PGRST116';
  * como 404 y noindex. Ahora se reintenta y, si sigue fallando, la página da 500,
  * que Google trata como fallo pasajero.
  */
-export async function leerFila<T = any>(
+export async function leerFila<T>(
   consulta: () => PromiseLike<{ data: T | null; error: { code?: string; message?: string } | null }>
 ): Promise<T | null> {
   let fallo = '';
@@ -60,7 +60,7 @@ export async function getActiveLandingSlugs(locale: Locale) {
 
 export async function getCiudadContenido(ciudadSlug: string, locale: Locale = 'es') {
   const sb = createServerSupabaseClient();
-  return leerFila(() =>
+  return leerFila<any>(() =>
     sb
       .from('ciudades_contenido')
       .select('*')
@@ -96,7 +96,7 @@ export async function ciudadSinContenidoPropio(ciudadSlug: string, locale: Local
 
 export async function getCiudadCatalogo(ciudadSlug: string) {
   const sb = createServerSupabaseClient();
-  return leerFila(() =>
+  return leerFila<any>(() =>
     sb
       .from('ciudades_catalogo')
       .select('*')
@@ -146,7 +146,7 @@ export async function getPopularBlogPosts(locale: Locale, limit = 5) {
 
 export async function getBlogPost(slug: string, locale: Locale) {
   const nowIso = new Date().toISOString();
-  const data = await leerFila(() =>
+  const data = await leerFila<any>(() =>
     supabase
       .from('blog_posts')
       .select('*')
