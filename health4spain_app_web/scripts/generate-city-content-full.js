@@ -45,6 +45,27 @@ try {
   process.exit(1);
 }
 
+// Organismo público de apoyo a emprendedores de la comunidad de la ciudad (solo los comprobados).
+function recursoRegional(ciudad) {
+  const recursos = {
+    Murcia: 'Recursos: INFO, Instituto de Fomento de la Región de Murcia',
+    Alicante: 'Recursos: IVACE+i (Generalitat Valenciana)'
+  };
+  const texto = recursos[ciudad.provincia];
+  return texto ? `      "${texto}",\n` : '';
+}
+
+// Rutas del contenido donde queda texto de plantilla sin rellenar (corchetes, XX, "verificar").
+function textosSinRellenar(valor, ruta = '') {
+  if (typeof valor === 'string') {
+    return /[\[\]]|X[.,]?XX|\bXX\b|\(verificar|\bsi aplica\]|si tiene delegación/.test(valor) ? [`${ruta}: ${valor}`] : [];
+  }
+  if (valor && typeof valor === 'object') {
+    return Object.entries(valor).flatMap(([k, v]) => textosSinRellenar(v, `${ruta}/${k}`));
+  }
+  return [];
+}
+
 async function generateCityContent(ciudad) {
   console.log(`\n📝 Generando contenido COMPLETO para ${ciudad.nombre} (${ciudad.slug})...`);
   
@@ -104,13 +125,13 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
     }
   ],
   
-  "coste_vida_alquiler": "Apartamento 1 dormitorio centro: XXX-XXX€/mes. Apartamento 2 dormitorios periferia: XXX-XXX€/mes. Habitación compartida: XXX-XXX€/mes. Datos específicos de ${ciudad.nombre}.",
+  "coste_vida_alquiler": "Apartamento 1 dormitorio centro: XXX-XXX€/mes. Apartamento 2 dormitorios periferia: XXX-XXX€/mes. Habitación compartida: XXX-XXX€/mes.",
   
   "coste_vida_compra": "Precio medio por m² en ${ciudad.nombre}: XXX-XXX€. Zona centro vs periferia. Tendencias 2026.",
   
   "coste_vida_alimentacion": "Supermercado semanal (2 personas): XX-XX€. Comida restaurante económico: XX€. Menú del día: XX€. Café: X,XX€.",
   
-  "coste_vida_transporte": "Billete bus/tranvía: X,XX€. Bono mensual: XX€. Taxi inicio: X€. Gasolina litro: X,XX€. Datos de ${ciudad.nombre}.",
+  "coste_vida_transporte": "Billete bus/tranvía: X,XX€. Bono mensual: XX€. Taxi inicio: X€. Gasolina litro: X,XX€.",
   
   "coste_vida_utilidades": "Luz + gas (piso 70m²): XX-XXX€/mes. Internet: XX-XX€/mes. Agua: XX-XX€/mes. Móvil: XX€/mes.",
   
@@ -137,7 +158,7 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
     },
     {
       "pregunta": "¿Hay consulados en ${ciudad.nombre}?",
-      "respuesta": "En ${ciudad.nombre} o su provincia hay consulados de: [listar países si los hay, o decir 'para la mayoría de países debes ir a Madrid/Alicante/Valencia']."
+      "respuesta": "En ${ciudad.nombre} o su provincia puede haber consulados u oficinas honorarias. Compruébalo en la lista consular oficial del Ministerio de Asuntos Exteriores antes de ir."
     },
     {
       "pregunta": "¿Dónde puedo aprender español en ${ciudad.nombre}?",
@@ -174,27 +195,8 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
   ],
   
   "consulados_embajadas": {
-    "descripcion": "Los consulados extranjeros en ${ciudad.nombre} o provincia ofrecen servicios a ciudadanos de sus países. Algunos trámites requieren acudir al consulado en Madrid o capitales mayores.",
-    "lista_consulados": [
-      {
-        "pais": "Reino Unido",
-        "direccion": "Consulado Honorario en ${ciudad.nombre} (verificar dirección actualizada)",
-        "telefono": "Consultar gov.uk",
-        "web": "https://www.gov.uk/world/spain"
-      },
-      {
-        "pais": "Alemania / Francia / Países Bajos",
-        "direccion": "Consulados honorarios o agencias (verificar según país)",
-        "telefono": "Consultar web oficial",
-        "web": "Buscar en web del Ministerio de Asuntos Exteriores"
-      },
-      {
-        "pais": "Países latinoamericanos",
-        "direccion": "Algunos tienen consulados honorarios. Muchos remiten a Madrid/Barcelona",
-        "telefono": "Consultar embajada en Madrid",
-        "web": "Buscar 'Consulado de [país] en España'"
-      }
-    ],
+    "descripcion": "Consulta la lista consular oficial del Ministerio de Asuntos Exteriores y confirma cita y horario antes de ir.",
+    "lista_consulados": [],
     "documentos_basicos": [
       "Pasaporte o documento de identidad",
       "Formularios específicos del trámite",
@@ -214,15 +216,12 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
       "Infojobs, Indeed, LinkedIn",
       "Oficina del SEPE en ${ciudad.nombre}",
       "Empresas de trabajo temporal (ETT): Adecco, Randstad",
-      "Redes personales y grupos de Facebook de ${ciudad.nombre}",
-      "Portales específicos del sector [si aplica]"
+      "Redes personales y grupos de Facebook de ${ciudad.nombre}"
     ],
     "tips_emprendimiento": [
       "Alta como autónomo: ~250€/mes de cuota",
-      "Cámaras de Comercio de ${ciudad.nombre}/provincia ofrecen asesoramiento",
-      "Coworkings en ${ciudad.nombre}: [mencionar alguno si conoces o decir 'creciendo']",
-      "Recursos: INFO (Murcia) o IVACE (Valencia) según provincia",
-      "Plan de negocio esencial antes de empezar"
+      "Cámara de Comercio de la provincia de ${ciudad.provincia}: asesoramiento para emprender",
+${recursoRegional(ciudad)}      "Plan de negocio esencial antes de empezar"
     ]
   },
   
@@ -301,7 +300,6 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
       "Nombre de asociación real en ${ciudad.nombre} o provincia (ej: 'Murcia Acoge', 'Asti-Alicante', etc según corresponda)",
       "Cruz Roja ${ciudad.nombre}",
       "Servicios sociales del Ayuntamiento de ${ciudad.nombre}",
-      "Fundación Cepaim (si tiene delegación)",
       "Otras ONGs locales"
     ],
     "comunidades_online": [
@@ -314,8 +312,7 @@ GENERA EL SIGUIENTE JSON COMPLETO (SOLO JSON, SIN MARKDOWN):
       "Mi Carpeta de la Seguridad Social (vida laboral)",
       "Certificado Digital / Cl@ve (trámites online)",
       "Google Maps / Moovit (transporte ${ciudad.nombre})",
-      "Idealista / Fotocasa (vivienda)",
-      "Aplicación del transporte público local si existe"
+      "Idealista / Fotocasa (vivienda)"
     ],
     "cursos_idiomas": [
       "Escuela Oficial de Idiomas (EOI) de ${ciudad.nombre}",
@@ -372,6 +369,7 @@ RECUERDA:
 - Precios REALES aproximados de 2026
 - Asociaciones REALES si las conoces
 - Sé ESPECÍFICO, no genérico
+- Si no conoces un dato con certeza, omite la frase o el elemento de la lista: nunca copies una instrucción, un texto entre corchetes ni "si aplica" como contenido
 - JSON válido, sin comentarios, sin markdown`;
 
   const maxAttempts = 5;
@@ -387,6 +385,11 @@ RECUERDA:
       totalTokens += response.usage?.total_tokens || 0;
       const content = JSON.parse(response.choices[0].message.content);
       
+      const pendientes = textosSinRellenar(content);
+      if (pendientes.length > 0) {
+        throw new Error(`Texto de plantilla sin rellenar: ${pendientes.join(' | ')}`);
+      }
+
       console.log(`  ✅ Contenido generado (${response.usage?.total_tokens} tokens)`);
       return content;
       
