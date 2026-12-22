@@ -233,7 +233,7 @@ function LandingPageView({ landing }: { landing: LandingPage }) {
       <section className="section-alt">
         <div className="container-base">
           <div className="grid lg:grid-cols-3 gap-16">
-            <div className="lg:col-span-2 space-y-16">
+            <div className="lg:col-span-2 space-y-16 min-w-0 [overflow-wrap:anywhere]">
               {landing.problem_title && landing.problems && landing.problems.length > 0 && (
                 <div>
                   <h2 className="mb-6 md:mb-8 text-xl sm:text-2xl md:text-3xl">
@@ -564,7 +564,7 @@ async function CityView({
       <section className="section-alt">
         <div className="container-narrow">
           <div className="grid lg:grid-cols-3 gap-16">
-            <div className="lg:col-span-2 space-y-16">
+            <div className="lg:col-span-2 space-y-16 min-w-0 [overflow-wrap:anywhere]">
               
               <div>
                 <h2 className="mb-8">
