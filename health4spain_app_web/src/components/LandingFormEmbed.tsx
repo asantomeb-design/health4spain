@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { trackMetaEvent } from '@/lib/meta-pixel';
-import { PAISES_CON_CODIGO, CODIGOS_PARA_OTRO, PAISES } from '@/lib/constants';
+import { PAISES_CON_CODIGO, PREFIJOS, PAISES, nombrePais, pareceTelefonoEspanol } from '@/lib/constants';
 import { getDictionary } from '@/lib/dictionaries';
 import type { Locale } from '@/lib/routes';
 
@@ -55,6 +55,7 @@ export default function LandingFormEmbed({
     mensaje: '',
   });
 
+  const [prefijoElegido, setPrefijoElegido] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
 
   const updateFormData = (field: keyof FormData, value: string) => {
@@ -223,11 +224,9 @@ export default function LandingFormEmbed({
                 onChange={(e) => {
                   const pais = e.target.value;
                   updateFormData('pais_origen', pais);
-                  if (pais && pais !== 'Otro') {
-                    const found = PAISES_CON_CODIGO.find(p => p.pais === pais);
-                    if (found) updateFormData('codigo_pais', found.codigo);
-                  } else if (pais === 'Otro') {
-                    updateFormData('codigo_pais', '');
+                  // El país propone el prefijo; si la persona ya eligió uno, manda el suyo.
+                  if (!prefijoElegido && !pareceTelefonoEspanol(formData.telefono)) {
+                    updateFormData('codigo_pais', PAISES_CON_CODIGO.find(p => p.pais === pais)?.codigo ?? '');
                   }
                 }}
                 className={`form-input-minimal ${errors.pais_origen ? 'border-accent' : ''}`}
@@ -235,7 +234,7 @@ export default function LandingFormEmbed({
                 <option value="">{t.placeholderPais}</option>
                 {PAISES.map((pais) => (
                   <option key={pais} value={pais}>
-                    {pais}
+                    {nombrePais(pais, locale)}
                   </option>
                 ))}
               </select>
@@ -245,22 +244,23 @@ export default function LandingFormEmbed({
             <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-3">
               <div className="min-w-[120px]">
                 <label className="form-label-minimal">{t.labelCodigoPais}</label>
-                {formData.pais_origen && formData.pais_origen !== 'Otro' ? (
-                  <div className="form-input-minimal bg-gray-50 text-gray-700">
-                    {PAISES_CON_CODIGO.find(p => p.pais === formData.pais_origen)?.codigo || formData.codigo_pais}
-                  </div>
-                ) : (
-                  <select
-                    value={formData.codigo_pais}
-                    onChange={(e) => updateFormData('codigo_pais', e.target.value)}
-                    className={`form-input-minimal ${errors.codigo_pais ? 'border-accent' : ''}`}
-                  >
-                    <option value="">{t.placeholderCodigo}</option>
-                    {CODIGOS_PARA_OTRO.map(({ codigo, pais }) => (
-                      <option key={codigo} value={codigo}>{codigo} {pais}</option>
-                    ))}
-                  </select>
-                )}
+                <select
+                  value={formData.codigo_pais}
+                  onChange={(e) => {
+                    setPrefijoElegido(true);
+                    updateFormData('codigo_pais', e.target.value);
+                  }}
+                  autoComplete="tel-country-code"
+                  aria-label={t.labelCodigoPais}
+                  className={`form-input-minimal md:max-w-[180px] ${errors.codigo_pais ? 'border-accent' : ''}`}
+                >
+                  <option value="">{t.placeholderCodigo}</option>
+                  {PREFIJOS.map(({ codigo, paises }) => (
+                    <option key={codigo} value={codigo}>
+                      {codigo} {paises.map((p) => nombrePais(p, locale)).join(', ')}
+                    </option>
+                  ))}
+                </select>
                 {errors.codigo_pais && <p className="text-accent text-sm mt-1">{errors.codigo_pais}</p>}
               </div>
               <div>

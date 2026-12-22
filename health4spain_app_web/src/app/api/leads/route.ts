@@ -101,8 +101,9 @@ export async function POST(request: NextRequest) {
     const emailNorm = body.email.toLowerCase().trim();
 
     // Teléfono: si hay codigo_pais, guardar solo el número; si no, formato legacy (completo)
+    // El 0 inicial (0151…, 06…, 07…) no se marca detrás del prefijo; en Italia sí.
     const telefonoValor = body.codigo_pais
-      ? (body.telefono || '').replace(/\D/g, '').trim()
+      ? (body.telefono || '').replace(/\D/g, '').replace(body.codigo_pais === '+39' ? /^$/ : /^0+/, '')
       : (body.telefono || '').trim();
 
     // Upsert: un lead por persona (email o teléfono), fusionando servicios

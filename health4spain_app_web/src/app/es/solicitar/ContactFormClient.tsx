@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { PAISES_CON_CODIGO, CODIGOS_PARA_OTRO, PAISES } from '@/lib/constants';
+import { PAISES_CON_CODIGO, PREFIJOS, PAISES, nombrePais, pareceTelefonoEspanol } from '@/lib/constants';
 import { getDictionary } from '@/lib/dictionaries';
 import { trackMetaEvent } from '@/lib/meta-pixel';
 import { localePath, type Locale } from '@/lib/routes';
@@ -46,11 +46,6 @@ const SERVICIOS_FALLBACK: ServicioUI[] = [
 ];
 
 const WHATSAPP_URL = 'https://wa.me/34614404562';
-
-// Prefijos: los de los países listados + los de «otro», sin repetir.
-const PREFIJOS: string[] = Array.from(
-  new Set<string>(['+34', ...PAISES_CON_CODIGO.map((p) => p.codigo), ...CODIGOS_PARA_OTRO.map((p) => p.codigo)]),
-);
 
 interface FormData {
   servicios: string[];
@@ -375,17 +370,20 @@ const inputCls = (err?: string) =>
   }`;
 const labelCls = 'block text-sm font-semibold text-[#1D1D1B] mb-1';
 
-function PasoDatos({ f, set, errores, tx, t, pideFecha }: {
+function PasoDatos({ f, set, errores, tx, t, locale, pideFecha }: {
   f: FormData; set: (k: keyof FormData, v: string) => void; errores: Errores; tx: SolicitarTextos;
-  t: ReturnType<typeof getDictionary>['request']; pideFecha: boolean;
+  t: ReturnType<typeof getDictionary>['request']; locale: Locale; pideFecha: boolean;
 }) {
   const [detalles, setDetalles] = useState(Boolean(f.mensaje || f.urgencia));
+  const [prefijoElegido, setPrefijoElegido] = useState(false);
   const urgenciaIds = Object.keys(t.urgencias) as Array<keyof typeof t.urgencias>;
 
   const onPais = (pais: string) => {
     set('pais_origen', pais);
-    const found = PAISES_CON_CODIGO.find((p) => p.pais === pais);
-    if (found) set('codigo_pais', found.codigo);
+    // El país propone el prefijo; si la persona ya eligió uno o su número es español, no se toca.
+    if (!prefijoElegido && !pareceTelefonoEspanol(f.telefono)) {
+      set('codigo_pais', PAISES_CON_CODIGO.find((p) => p.pais === pais)?.codigo ?? '+34');
+    }
   };
 
   const err = (k: keyof FormData) =>
@@ -407,8 +405,8 @@ function PasoDatos({ f, set, errores, tx, t, pideFecha }: {
           <div className="flex gap-2">
             <label htmlFor="f-prefijo" className="sr-only">{tx.labelPrefijo}</label>
             <select id="f-prefijo" autoComplete="tel-country-code" value={f.codigo_pais}
-              onChange={(e) => set('codigo_pais', e.target.value)} className={`${inputCls(errores.codigo_pais)} w-[96px] shrink-0`}>
-              {PREFIJOS.map((c) => <option key={c} value={c}>{c}</option>)}
+              onChange={(e) => { setPrefijoElegido(true); set('codigo_pais', e.target.value); }} className={`${inputCls(errores.codigo_pais)} w-[96px] shrink-0`}>
+              {PREFIJOS.map(({ codigo }) => <option key={codigo} value={codigo}>{codigo}</option>)}
             </select>
             <input id="f-tel" type="tel" inputMode="tel" autoComplete="tel-national" value={f.telefono}
               onChange={(e) => set('telefono', e.target.value.replace(/[^\d ]/g, ''))}
@@ -429,7 +427,7 @@ function PasoDatos({ f, set, errores, tx, t, pideFecha }: {
             <label htmlFor="f-pais" className={labelCls}>{tx.labelPais}</label>
             <select id="f-pais" autoComplete="country-name" value={f.pais_origen} onChange={(e) => onPais(e.target.value)} className={inputCls()}>
               <option value="">{t.placeholderPais}</option>
-              {PAISES.map((p) => <option key={p} value={p}>{p}</option>)}
+              {PAISES.map((p) => <option key={p} value={p}>{nombrePais(p, locale)}</option>)}
             </select>
           </div>
           {pideFecha && (
@@ -717,7 +715,7 @@ export default function ContactFormClient({ ciudades, servicios, locale = 'es' }
 
           {paso === 0 && <PasoServicios servicios={lista} elegidos={f.servicios} onToggle={toggleServicio} tx={tx} error={errores.servicios} />}
           {paso === 1 && <PasoCiudad ciudades={ciudades} elegida={f.ciudad_interes} onElegir={elegirCiudad} tx={tx} otraCiudad={t.otherCity} error={errores.ciudad_interes} />}
-          {paso === 2 && <PasoDatos f={f} set={set} errores={errores} tx={tx} t={t} pideFecha={f.servicios.includes('seguros')} />}
+          {paso === 2 && <PasoDatos f={f} set={set} errores={errores} tx={tx} t={t} locale={locale} pideFecha={f.servicios.includes('seguros')} />}
 
           {errorEnvio && (
             <div className="mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-sm text-red-800" role="alert">
