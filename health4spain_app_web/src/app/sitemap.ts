@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let landingsByLocale: Record<string, { slug: string; updated_at?: string }[]> = {};
   let postsByLocale: Record<string, { slug: string; updated_at?: string }[]> = {};
   let ciudades: { slug: string }[] = [];
+  let fichas: { slug: string; ciudad_base: string; updated_at: string }[] = [];
   // null = no se pudo leer: en ese caso se publican todas, como antes.
   let conContenido: Set<string> | null = null;
 
@@ -46,6 +47,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       conContenido = new Set(contenido.data.map((c) => `${c.idioma}/${c.ciudad_slug}`));
     }
 
+    // Si la tabla aún no existe o falla, no se anuncia ninguna ficha.
+    const { data: fichasPublicadas } = await supabase
+      .from('fichas_profesionales')
+      .select('slug, ciudad_base, updated_at')
+      .eq('estado', 'publicada');
+    fichas = fichasPublicadas || [];
+
     const localeCount = LOCALES.length;
     LOCALES.forEach((l, i) => {
       landingsByLocale[l] = results[i].data || [];
@@ -58,6 +66,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
 
   entries.push({ url: BASE_URL, lastModified: now, changeFrequency: 'weekly', priority: 1 });
+
+  for (const ficha of fichas) {
+    entries.push({
+      url: `${BASE_URL}/es/destinos/${ficha.ciudad_base}/${ficha.slug}`,
+      lastModified: ficha.updated_at,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    });
+  }
 
   for (const locale of LOCALES) {
     const routes = ROUTES[locale];

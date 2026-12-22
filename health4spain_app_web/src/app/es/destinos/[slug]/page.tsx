@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import GuiasCiudad from '@/components/GuiasCiudad';
 import FuentesLanding from '@/components/FuentesLanding';
+import ProfesionalesCiudad from '@/components/ProfesionalesCiudad';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { getServicios, getServicioBySlug } from '@/lib/services';
@@ -548,6 +549,7 @@ async function CityView({
       </section>
 
       <GuiasCiudad slug={slug} nombre={ciudadData.nombre} locale={LOCALE} />
+      <ProfesionalesCiudad slug={slug} nombre={ciudadData.nombre} />
 
       <section className="section-alt">
         <div className="container-narrow">
@@ -1075,6 +1077,7 @@ function CityViewBasic({
       </section>
 
       <GuiasCiudad slug={slug} nombre={ciudadData.nombre} locale={LOCALE} />
+      <ProfesionalesCiudad slug={slug} nombre={ciudadData.nombre} />
 
       <section className="section-alt text-center">
         <div className="container-narrow">
