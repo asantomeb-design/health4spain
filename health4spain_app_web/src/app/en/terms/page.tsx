@@ -19,7 +19,7 @@ export default function TermsPage() {
         <h1 className="mb-12">{t.terms.title}</h1>
 
         <p className="text-gray-600 mb-12">
-          <strong>{t.terms.lastUpdate}:</strong> January 2026
+          <strong>{t.terms.lastUpdate}:</strong> December 2026
         </p>
 
         <div className="space-y-12">
@@ -40,7 +40,7 @@ export default function TermsPage() {
           <section>
             <h2 className="mb-6 text-2xl font-bold">3. For Users</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>Free Service:</strong> The use of Health4Spain is completely free for end users.
+              <strong>Free Service:</strong> The use of Health4Spain is completely free for end users. It is the professional who pays us, for the arranged appointment.
             </p>
             <p className="text-gray-700 leading-relaxed mb-4">
               <strong>No Commitment:</strong> You are not obliged to hire any of the professionals we present to you.
@@ -53,10 +53,10 @@ export default function TermsPage() {
           <section>
             <h2 className="mb-6 text-2xl font-bold">4. For Professionals</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>Verification:</strong> All professionals must pass our verification process before receiving leads.
+              <strong>Verification:</strong> All professionals must pass our verification process before receiving clients.
             </p>
             <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>Commissions:</strong> Professionals pay a commission only when there is conversion (the user hires the service).
+              <strong>Payment per Arranged Appointment:</strong> Professionals pay for the appointment or consultation arranged with the user, whether or not the user goes on to hire them. We take no commission on the sale or on the professional&apos;s fees. The conditions, including cancellations and no-shows, are set out in the contract with each professional. Insurance is governed by separate agreements.
             </p>
             <p className="text-gray-700 leading-relaxed">
               <strong>Professional Conduct:</strong> Professionals must maintain ethical standards and provide accurate information.

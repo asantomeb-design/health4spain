@@ -19,7 +19,7 @@ export default function ConfidentialitePage() {
         <h1 className="mb-12">{t.privacy.title}</h1>
 
         <p className="text-gray-600 mb-12">
-          <strong>{t.privacy.lastUpdate}:</strong> Janvier 2026
+          <strong>{t.privacy.lastUpdate}:</strong> Décembre 2026
         </p>
 
         <div className="space-y-12">
@@ -60,7 +60,7 @@ export default function ConfidentialitePage() {
           <section>
             <h2 className="mb-6 text-2xl font-bold">4. Partage d&apos;Informations</h2>
             <p className="text-gray-700 leading-relaxed">
-              Nous partageons vos informations uniquement avec les professionnels que nous sélectionnons spécifiquement pour votre cas (2-3 professionnels maximum). Nous ne vendons jamais vos données à des tiers à des fins marketing.
+              Nous partageons vos informations uniquement avec les professionnels que nous sélectionnons spécifiquement pour votre cas (2-3 professionnels maximum). Le professionnel nous paie pour le rendez-vous ou la consultation convenus avec vous, que vous fassiez ensuite appel à lui ou non ; pour vous, c&apos;est gratuit. Les assurances relèvent d&apos;accords distincts. Nous ne remettons pas vos données à d&apos;autres entreprises pour qu&apos;elles vous envoient leur publicité.
             </p>
           </section>
 
@@ -75,6 +75,8 @@ export default function ConfidentialitePage() {
               <li>Demander la suppression de vos données</li>
               <li>Vous opposer au traitement de vos données</li>
               <li>Demander la portabilité de vos données</li>
+              <li>Retirer votre consentement à tout moment, sans effet sur ce qui a été fait auparavant</li>
+              <li>Introduire une réclamation auprès de l&apos;Agence espagnole de protection des données (www.aepd.es)</li>
             </ul>
           </section>
 

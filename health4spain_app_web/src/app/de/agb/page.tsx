@@ -19,7 +19,7 @@ export default function AgbPage() {
         <h1 className="mb-12">{t.terms.title}</h1>
 
         <p className="text-gray-600 mb-12">
-          <strong>{t.terms.lastUpdate}:</strong> Januar 2026
+          <strong>{t.terms.lastUpdate}:</strong> Dezember 2026
         </p>
 
         <div className="space-y-12">
@@ -40,7 +40,7 @@ export default function AgbPage() {
           <section>
             <h2 className="mb-6 text-2xl font-bold">3. Für Nutzer</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>Kostenloser Service:</strong> Die Nutzung von Health4Spain ist für Endnutzer völlig kostenlos.
+              <strong>Kostenloser Service:</strong> Die Nutzung von Health4Spain ist für Endnutzer völlig kostenlos. Uns bezahlt die Fachkraft, und zwar für den vereinbarten Termin.
             </p>
             <p className="text-gray-700 leading-relaxed mb-4">
               <strong>Keine Verpflichtung:</strong> Sie sind nicht verpflichtet, einen der von uns vorgestellten Fachleute zu beauftragen.
@@ -53,10 +53,10 @@ export default function AgbPage() {
           <section>
             <h2 className="mb-6 text-2xl font-bold">4. Für Fachleute</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>Verifizierung:</strong> Alle Fachleute müssen unseren Verifizierungsprozess bestehen, bevor sie Leads erhalten.
+              <strong>Verifizierung:</strong> Alle Fachleute müssen unseren Verifizierungsprozess bestehen, bevor sie Kunden erhalten.
             </p>
             <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>Provisionen:</strong> Fachleute zahlen eine Provision nur bei Conversion (der Nutzer beauftragt den Service).
+              <strong>Zahlung pro vereinbartem Termin:</strong> Fachleute zahlen für den mit dem Nutzer vereinbarten Termin oder die vereinbarte Beratung, unabhängig davon, ob der Nutzer sie anschließend beauftragt. Wir erheben keine Provision auf den Verkauf oder auf das Honorar der Fachleute. Die Bedingungen, auch bei Absagen und Nichterscheinen, werden im Vertrag mit den jeweiligen Fachleuten festgelegt. Für Versicherungen gelten gesonderte Vereinbarungen.
             </p>
             <p className="text-gray-700 leading-relaxed">
               <strong>Berufliches Verhalten:</strong> Fachleute müssen ethische Standards einhalten und genaue Informationen liefern.

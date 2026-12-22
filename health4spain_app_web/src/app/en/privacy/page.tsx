@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         <h1 className="mb-12">{t.privacy.title}</h1>
 
         <p className="text-gray-600 mb-12">
-          <strong>{t.privacy.lastUpdate}:</strong> January 2026
+          <strong>{t.privacy.lastUpdate}:</strong> December 2026
         </p>
 
         <div className="space-y-12">
@@ -61,7 +61,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="mb-6 text-2xl font-bold">4. Sharing Information</h2>
             <p className="text-gray-700 leading-relaxed">
-              We share your information only with the professionals we specifically select for your case (2-3 professionals maximum). We never sell your data to third parties for marketing purposes.
+              We share your information only with the professionals we specifically select for your case (2-3 professionals maximum). The professional pays us for the appointment or consultation arranged with you, whether or not you go on to hire them; it is free for you. Separate agreements apply to insurance. We do not hand your data to other companies so they can send you their advertising.
             </p>
           </section>
 
@@ -76,6 +76,8 @@ export default function PrivacyPage() {
               <li>Request deletion of your data</li>
               <li>Object to the processing of your data</li>
               <li>Request data portability</li>
+              <li>Withdraw your consent at any time, without affecting what was done before you withdrew it</li>
+              <li>Lodge a complaint with the Spanish Data Protection Agency (www.aepd.es)</li>
             </ul>
           </section>
 

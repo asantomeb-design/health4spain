@@ -19,7 +19,7 @@ export default function TerminosPage() {
         <h1 className="mb-12">{t.terms.title}</h1>
         
         <p className="text-gray-600 mb-12">
-            <strong>{t.terms.lastUpdate}:</strong> Enero 2026
+            <strong>{t.terms.lastUpdate}:</strong> Diciembre 2026
         </p>
 
         <p className="text-gray-700 leading-relaxed mb-12">
@@ -47,7 +47,7 @@ export default function TerminosPage() {
           <section>
             <h2 className="mb-6 text-2xl font-bold">3. Para Usuarios</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>Servicio Gratuito:</strong> El uso de Health4Spain es completamente gratuito para los usuarios finales.
+              <strong>Servicio Gratuito:</strong> El uso de Health4Spain es completamente gratuito para los usuarios finales. Quien nos paga es el profesional, por la cita concertada.
             </p>
             <p className="text-gray-700 leading-relaxed mb-4">
               <strong>Sin Compromiso:</strong> No estás obligado a contratar con ninguno de los profesionales 
@@ -63,11 +63,13 @@ export default function TerminosPage() {
             <h2 className="mb-6 text-2xl font-bold">4. Para Profesionales</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               <strong>Verificación:</strong> Todos los profesionales deben pasar nuestro proceso de verificación 
-              antes de recibir leads.
+              antes de recibir clientes.
             </p>
             <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>Comisiones:</strong> Los profesionales pagan una comisión solo cuando hay conversión 
-              (el usuario contrata el servicio).
+              <strong>Pago por Cita Concertada:</strong> Los profesionales pagan por la cita o consulta concertada con el usuario, 
+              tanto si después contrata como si no. No cobramos comisión por la venta ni por los honorarios del profesional. 
+              Las condiciones, incluidas las cancelaciones y las ausencias, se fijan en el contrato con cada profesional. 
+              Los seguros se rigen por acuerdos aparte.
             </p>
             <p className="text-gray-700 leading-relaxed">
               <strong>Conducta Profesional:</strong> Los profesionales deben mantener estándares éticos 

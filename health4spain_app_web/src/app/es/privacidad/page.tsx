@@ -19,7 +19,7 @@ export default function PrivacidadPage() {
         <h1 className="mb-12">{t.privacy.title}</h1>
         
         <p className="text-gray-600 mb-12">
-          <strong>{t.privacy.lastUpdate}:</strong> Enero 2026
+          <strong>{t.privacy.lastUpdate}:</strong> Diciembre 2026
         </p>
 
         <div className="space-y-12">
@@ -62,7 +62,8 @@ export default function PrivacidadPage() {
             <h2 className="mb-6 text-2xl font-bold">4. Compartir Información</h2>
             <p className="text-gray-700 leading-relaxed">
               Compartimos tu información únicamente con los profesionales que seleccionamos específicamente 
-              para tu caso (2-3 profesionales máximo). Nunca vendemos tus datos a terceros para fines de marketing.
+              para tu caso (2-3 profesionales máximo). El profesional nos paga por la cita o consulta concertada contigo, 
+              tanto si después lo contratas como si no; para ti es gratis. En seguros se aplican acuerdos aparte. No entregamos tus datos a otras empresas para que te envíen su publicidad.
             </p>
           </section>
 
@@ -77,6 +78,8 @@ export default function PrivacidadPage() {
               <li>Solicitar la eliminación de tus datos</li>
               <li>Oponerte al procesamiento de tus datos</li>
               <li>Solicitar la portabilidad de tus datos</li>
+              <li>Retirar tu consentimiento en cualquier momento, sin que afecte a lo hecho antes de retirarlo</li>
+              <li>Reclamar ante la Agencia Española de Protección de Datos (www.aepd.es)</li>
             </ul>
           </section>
 

@@ -19,7 +19,7 @@ export default function DatenschutzPage() {
         <h1 className="mb-12">{t.privacy.title}</h1>
 
         <p className="text-gray-600 mb-12">
-          <strong>{t.privacy.lastUpdate}:</strong> Januar 2026
+          <strong>{t.privacy.lastUpdate}:</strong> Dezember 2026
         </p>
 
         <div className="space-y-12">
@@ -60,7 +60,7 @@ export default function DatenschutzPage() {
           <section>
             <h2 className="mb-6 text-2xl font-bold">4. Weitergabe von Informationen</h2>
             <p className="text-gray-700 leading-relaxed">
-              Wir geben Ihre Informationen nur an die Fachleute weiter, die wir speziell für Ihren Fall auswählen (maximal 2-3 Fachleute). Wir verkaufen Ihre Daten niemals an Dritte zu Marketingzwecken.
+              Wir geben Ihre Informationen nur an die Fachleute weiter, die wir speziell für Ihren Fall auswählen (maximal 2-3 Fachleute). Die Fachkraft bezahlt uns für den mit Ihnen vereinbarten Termin oder die Beratung, unabhängig davon, ob Sie sie anschließend beauftragen; für Sie ist das kostenlos. Für Versicherungen gelten gesonderte Vereinbarungen. Wir geben Ihre Daten nicht an andere Unternehmen weiter, damit diese Ihnen Werbung schicken.
             </p>
           </section>
 
@@ -75,6 +75,8 @@ export default function DatenschutzPage() {
               <li>Löschung Ihrer Daten</li>
               <li>Widerspruch gegen die Verarbeitung Ihrer Daten</li>
               <li>Datenübertragbarkeit</li>
+              <li>Jederzeitigen Widerruf Ihrer Einwilligung; die zuvor erfolgte Verarbeitung bleibt davon unberührt</li>
+              <li>Beschwerde bei der spanischen Datenschutzbehörde (www.aepd.es)</li>
             </ul>
           </section>
 

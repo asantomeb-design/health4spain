@@ -1806,7 +1806,7 @@ const de: typeof es = {
       { title: 'wer betreut Sie?', desc: 'COASEMED ist Technologie und Marketing: es vermittelt nicht, berät nicht und vergleicht nicht. Ihre Versicherung prüft ein bei der DGSFP registrierter Vermittler, niemals COASEMED direkt.' },
       { title: 'wir verkaufen weder Wohnungen noch Behördenservice', desc: 'Das übernimmt, wer es wirklich macht — Anwalt, Behördenagentur, Immobilienmakler oder ein anderer Partner des Netzwerks. Wir verbinden Sie mit dieser Person, wir machen es nicht selbst.' },
       { title: 'keine Versprechen zu Preis oder Annahme', desc: 'Ihr Antrag wird von einem Berater geprüft, bevor etwas versprochen wird. Hier wird kein Preis festgelegt und keine Deckung garantiert, ohne ihn vorher gesehen zu haben.' },
-      { title: 'Ihre Daten, geschützt', desc: 'Wir halten die DSGVO ein: Ihre Daten werden nur verwendet, um Sie mit der richtigen Person zu verbinden, niemals an Dritte verkauft.' },
+      { title: 'Ihre Daten, geschützt', desc: 'Wir halten die DSGVO ein: Ihre Daten werden nur verwendet, um Sie mit der richtigen Person zu verbinden.' },
     ],
     registryTitle: 'Wer wir sind, im Register', registryCta: 'das vollständige Impressum ansehen',
     readyCta: 'Bereit Für Ihr Neues Leben in Spanien?', readyCtaDesc: 'Schließen Sie sich Hunderten an, die ihren Prozess vereinfacht haben.', startNow: 'Jetzt Starten',

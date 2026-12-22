@@ -19,7 +19,7 @@ export default function ConditionsPage() {
         <h1 className="mb-12">{t.terms.title}</h1>
 
         <p className="text-gray-600 mb-12">
-          <strong>{t.terms.lastUpdate}:</strong> Janvier 2026
+          <strong>{t.terms.lastUpdate}:</strong> Décembre 2026
         </p>
 
         <div className="space-y-12">
@@ -40,7 +40,7 @@ export default function ConditionsPage() {
           <section>
             <h2 className="mb-6 text-2xl font-bold">3. Pour les Utilisateurs</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>Service Gratuit :</strong> L&apos;utilisation de Health4Spain est entièrement gratuite pour les utilisateurs finaux.
+              <strong>Service Gratuit :</strong> L&apos;utilisation de Health4Spain est entièrement gratuite pour les utilisateurs finaux. C&apos;est le professionnel qui nous paie, pour le rendez-vous convenu.
             </p>
             <p className="text-gray-700 leading-relaxed mb-4">
               <strong>Sans Engagement :</strong> Vous n&apos;êtes pas obligé de contracter avec l&apos;un des professionnels que nous vous présentons.
@@ -53,10 +53,10 @@ export default function ConditionsPage() {
           <section>
             <h2 className="mb-6 text-2xl font-bold">4. Pour les Professionnels</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>Vérification :</strong> Tous les professionnels doivent passer notre processus de vérification avant de recevoir des leads.
+              <strong>Vérification :</strong> Tous les professionnels doivent passer notre processus de vérification avant de recevoir des clients.
             </p>
             <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>Commissions :</strong> Les professionnels paient une commission uniquement en cas de conversion (l&apos;utilisateur contracte le service).
+              <strong>Paiement par Rendez-vous Convenu :</strong> Les professionnels paient pour le rendez-vous ou la consultation convenus avec l&apos;utilisateur, que celui-ci fasse ensuite appel à eux ou non. Nous ne prenons aucune commission sur la vente ni sur les honoraires du professionnel. Les conditions, y compris en cas d&apos;annulation ou d&apos;absence, sont fixées dans le contrat avec chaque professionnel. Les assurances relèvent d&apos;accords distincts.
             </p>
             <p className="text-gray-700 leading-relaxed">
               <strong>Conduite Professionnelle :</strong> Les professionnels doivent maintenir des normes éthiques et fournir des informations précises.
