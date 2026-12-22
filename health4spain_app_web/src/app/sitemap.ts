@@ -22,6 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let landingsByLocale: Record<string, { slug: string; updated_at?: string }[]> = {};
   let postsByLocale: Record<string, { slug: string; updated_at?: string }[]> = {};
   let ciudades: { slug: string }[] = [];
+  // null = no se pudo leer: en ese caso se publican todas, como antes.
+  let conContenido: Set<string> | null = null;
 
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
     const supabase = createClient(
@@ -38,6 +40,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ),
       supabase.from('ciudades_catalogo').select('slug'),
     ]);
+
+    const contenido = await supabase
+      .from('ciudades_contenido')
+      .select('ciudad_slug, idioma')
+      .eq('activo', true);
+    if (!contenido.error && contenido.data) {
+      conContenido = new Set(contenido.data.map((c) => `${c.idioma}/${c.ciudad_slug}`));
+    }
 
     const localeCount = LOCALES.length;
     LOCALES.forEach((l, i) => {
@@ -84,7 +94,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     for (const ciudad of ciudades) {
       const alreadyHasLanding = landings.some((l) => l.slug === ciudad.slug);
-      if (!alreadyHasLanding) {
+      // Las ciudades sin contenido propio llevan noindex: fuera del sitemap.
+      const indexable = !conContenido || conContenido.has(`${locale}/${ciudad.slug}`);
+      if (!alreadyHasLanding && indexable) {
         entries.push({
           url: `${BASE_URL}/${locale}/${routes.destinations}/${ciudad.slug}`,
           lastModified: now,
