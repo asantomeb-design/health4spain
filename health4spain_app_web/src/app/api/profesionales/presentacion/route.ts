@@ -37,6 +37,7 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         nombre: txt(b.nombre, 120),
         categoria: txt(b.categoria, 40),
+        otro: txt(b.otro, 300),
         zona: txt(b.zona, 160),
         email: txt(b.email, 160),
         consent: b.consent === true,

@@ -5,13 +5,13 @@ const $=i=>document.getElementById(i),I='/profesionales/img/',calma=matchMedia('
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const marca=(caja,b,a='aria-pressed')=>caja.querySelectorAll('['+a+']').forEach(x=>x.setAttribute(a,x==b));
 const anima=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
-let serv='gestorias',ciudad='murcia',cara=0,tocada=false;
+let serv='gestorias',oficio='',ciudad='murcia',cara=0,tocada=false;
 // Saldo migratorio exterior de 2025 por comunidad: INE, EMCR, nota del 30/11/2026
 const SALDO={"Andalucía": 93273, "Aragón": 21925, "Illes Balears": 14214, "Canarias": 26764, "Castilla y León": 27858, "Cataluña": 109061, "Comunitat Valenciana": 108409, "Galicia": 30500, "Comunidad de Madrid": 78386, "Región de Murcia": 18457, "País Vasco": 21416};
 const ZONA_DE={'san-javier':'mm','san-pedro-pinatar':'mm','torre-pacheco':'mm',murcia:'mu','molina-de-segura':'mu',cartagena:'ct',mazarron:'ct'};
 const opc=()=>$('ciu').selectedOptions[0],nombre=()=>ciudad=='otra'?'tu municipio':opc().textContent,region=()=>ciudad=='otra'?null:opc().parentElement.label;
 let zona='mm';
-const NOM={gestorias:'Gestoría',inmobiliarias:'Inmobiliaria',otro:'Tu servicio'};
+const NOM={gestorias:'Gestoría',inmobiliarias:'Inmobiliaria',otro:'Tu servicio'},oficioNom=()=>serv=='otro'&&oficio&&oficio!='otro'?$('se').selectedOptions[0].textContent:NOM[serv];
 
 // Portada: cada cliente habla en cinco idiomas. El sonido solo empieza si se pide; el texto y la traducción salen siempre.
 const HERO={
@@ -36,7 +36,16 @@ $('len').onclick=e=>{const b=e.target.closest('button');if(!b)return;lengua=b.da
 $('ent').onclick=()=>{sonido=true;boton();habla()};
 $('ent').onpointerenter=e=>{if(e.pointerType=='mouse'&&!$('ent').classList.contains('habla'))habla()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)mudo()});
-$('soy').onclick=e=>{const b=e.target.closest('button');if(!b)return;serv=b.dataset.s;marca($('soy'),b);if($('s'))$('s').value=serv;portada();gente();plaza();telefono();medios()};
+// Los mismos servicios y claves del CRM que la lista de app.js (h4s_categoria_colaborador)
+const S=[['Papeles',[['gestorias','Gestoría'],['abogados_extranjeria','Abogacía y extranjería'],['cuenta_bancaria','Cuenta bancaria']]],['Vivienda',[['inmobiliarias','Inmobiliaria']]],['La casa, estés o no',[['guarda_llaves','Guarda llaves'],['mantenimiento_hogar','Mantenimiento del hogar'],['guardacoches','Guardacoches']]],['La llegada',[['traslados_aeropuerto','Traslados al aeropuerto'],['alquiler_coches','Alquiler de coches'],['telefonia_sim','Teléfono y SIM'],['agencias_viaje','Agencia de viajes']]],['Cuidado',[['clinica_dental','Clínica dental'],['fisioterapia','Fisioterapia'],['optica','Óptica'],['peluqueria_estetica','Peluquería y estética'],['veterinario','Veterinario']]],['Deporte y ocio',[['gimnasios','Gimnasio'],['clubs_deportivos','Club deportivo'],['campos_golf','Golf'],['senderismo','Senderismo'],['yoga','Yoga'],['alpinismo','Alpinismo']]]];
+const lista=fuera=>S.map(([g,l])=>[g,l.filter(x=>!fuera.includes(x[0]))]).filter(x=>x[1].length).map(([g,l])=>`<optgroup label="${g}">${l.map(([k,x])=>`<option value="${k}">${x}</option>`).join('')}</optgroup>`).join('')+'<option value="otro">El mío no está: os lo cuento</option>';
+$('se').innerHTML+=lista(['gestorias','inmobiliarias']);$('s').innerHTML+=lista([]);
+// Lo elegido arriba pasa al formulario; si no está en la lista, allí se escribe
+function servicio(v){$('s').value=v;$('ol').hidden=v!='otro';$('ool').hidden=serv!='otro'||oficio!='otro';$('o').required=v=='otro'}
+$('s').addEventListener('change',()=>servicio($('s').value));
+$('oo').oninput=()=>$('o').value=$('oo').value;$('o').oninput=()=>$('oo').value=$('o').value;
+$('se').onchange=()=>{oficio=$('se').value;servicio(oficio);plaza()};
+$('soy').onclick=e=>{const b=e.target.closest('button');if(!b)return;serv=b.dataset.s;marca($('soy'),b);$('sel').hidden=serv!='otro';servicio(serv=='otro'?oficio:serv);portada();gente();plaza();telefono();medios()};
 function pon(c){if(![...$('ciu').options].some(o=>o.value==c))return;ciudad=c;zona=ZONA_DE[c]||null;$('ciu').value=c;if(tocada)$('zc').value=c;$('zl').hidden=c!='otra';$('z').required=c=='otra';cifra();plaza();medios()}
 $('ciu').onchange=()=>{tocada=true;pon($('ciu').value)};$('zc').onchange=()=>{tocada=true;pon($('zc').value)};
 
@@ -137,7 +146,7 @@ const ZONAS={mm:['Mar Menor','San Pedro del Pinatar, San Javier, Los Alcázares,
 $('mapa').innerHTML=`<svg viewBox="225 236 500 380" role="group" aria-label="Zonas de la Región de Murcia"><path d="${M.resto}" fill="#D5DBF2" stroke="#fff" stroke-width="1.5"/>${Object.keys(ZONAS).map(k=>`<g data-z="${k}" tabindex="0" role="button" aria-label="${ZONAS[k][0]}"><path class="z" d="${M[k]}" stroke="#fff" stroke-width=".8"/><path class="bo" d="${M['b'+k]}" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>`).join('')}</svg>`;
 function plaza(){const z=ZONAS[zona],otro=serv=='otro',ab=z&&!otro;document.querySelectorAll('#mapa g').forEach(g=>{g.classList.toggle('on',g.dataset.z==zona);g.setAttribute('aria-pressed',g.dataset.z==zona)});
  const q=document.querySelector('.fin [data-m=plaza]').getAttribute('href').replace('#','?').split('?'),src=q.find(x=>x.startsWith('src=')),h='/es/profesionales?'+[src,tocada&&'ciudad='+ciudad].filter(Boolean).join('&')+'#apuntarme';
- $('zp').innerHTML=`<p class="est">${ab?'De las primeras plazas':'Lista de espera'}</p><h3>${NOM[serv]} en ${esc(nombre())}</h3><p>${ab?`Una plaza para la zona de ${z[0]}: ${z[1]}. Entra quien cumpla los requisitos, no quien más pague.`:otro?'Empezamos por gestorías e inmobiliarias. Apúntate y te llamamos cuando abramos tu servicio.':'Aquí abrimos cuando haya tres peticiones de tu servicio en 90 días. Apúntate y te llamamos cuando toque.'}</p>${ab?'<p>Si la zona de al lado está libre, puedes atenderla hasta que llegue el suyo.</p>':''}<a class="btn" data-m="plaza" href="${esc(h)}">${ab?'Quiero esta plaza':'Apuntarme a la lista'}</a><p class="sm">Apuntarse no asegura plaza, citas ni fecha.</p>`;ficha()}
+ $('zp').innerHTML=`<p class="est">${ab?'De las primeras plazas':'Lista de espera'}</p><h3>${oficioNom()} en ${esc(nombre())}</h3><p>${ab?`Una plaza para la zona de ${z[0]}: ${z[1]}. Entra quien cumpla los requisitos, no quien más pague.`:otro?'Empezamos por gestorías e inmobiliarias. Apúntate y te llamamos cuando abramos tu servicio.':'Aquí abrimos cuando haya tres peticiones de tu servicio en 90 días. Apúntate y te llamamos cuando toque.'}</p>${ab?'<p>Si la zona de al lado está libre, puedes atenderla hasta que llegue el suyo.</p>':''}<a class="btn" data-m="plaza" href="${esc(h)}">${ab?'Quiero esta plaza':'Apuntarme a la lista'}</a><p class="sm">Apuntarse no asegura plaza, citas ni fecha.</p>`;ficha()}
 const elige=k=>{tocada=true;pon({mm:'san-javier',mu:'murcia',ct:'cartagena'}[k])};
 $('mapa').onclick=e=>{const g=e.target.closest('g');if(g)elige(g.dataset.z)};
 $('mapa').onkeydown=e=>{const g=e.target.closest('g');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();elige(g.dataset.z)}};
@@ -148,7 +157,7 @@ $('idi').innerHTML=['Español','Inglés','Francés','Alemán','Portugués','Ára
 $('idi').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.textContent;idi.has(x)?idi.delete(x):idi.add(x);b.setAttribute('aria-pressed',idi.has(x));ficha()};
 const FRASE={gestorias:'Te digo qué papeles faltan antes de que pidas cita.',inmobiliarias:'Te enseño tres casas, no treinta.',otro:'Te lo explico hasta que lo tengas claro.'},EJ={gestorias:['p-marta','Marta Ejemplo'],inmobiliarias:['p-agente','Andrés Ejemplo'],otro:['p-noor','Noor Ejemplo']};
 function ficha(){const j=EJ[serv],l=[...idi];if(!$('ci').src.endsWith(j[0]+'.webp'))$('ci').src=I+j[0]+'.webp';$('fn').placeholder=j[1];$('ff').placeholder=FRASE[serv];
- $('cn').textContent=$('fn').value.trim()||j[1];$('cs').textContent=NOM[serv]+' en '+nombre();$('cf').textContent='«'+($('ff').value.trim()||FRASE[serv])+'»';
+ $('cn').textContent=$('fn').value.trim()||j[1];$('cs').textContent=oficioNom()+' en '+nombre();$('cf').textContent='«'+($('ff').value.trim()||FRASE[serv])+'»';
  $('cl').textContent=l.length?'Atiende en '+(l.length>1?l.slice(0,-1).join(', ')+' y '+l.at(-1):l[0]).toLowerCase():'Elige al menos un idioma'}
 $('fn').oninput=$('ff').oninput=ficha;
 if(!calma&&matchMedia('(hover:hover)').matches){const c=$('card');c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(1000px) rotateY(${((e.clientX-r.left)/r.width-.5)*9}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg)`};c.onpointerleave=()=>c.style.transform=''}
