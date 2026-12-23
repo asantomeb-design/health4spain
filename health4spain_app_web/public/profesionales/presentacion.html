@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>La silla de enfrente está libre | Health4Spain</title>
+<meta name="description" content="Te sentamos delante a quien acaba de llegar a tu ciudad y busca lo que haces. Pagas la cita, sin comisión por lo que vendas.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-icon.png">
+<!-- 23/12/2026 (Adol): presentación para profesionales. La abre el código QR de la carta (?src= dice de qué zona y
+     servicio). Sin importes: van en el contrato. El texto de la casilla es la prueba del permiso para escribir por
+     correo (LSSI, art. 21): si cambia aquí, cambia también PERMISO en coasemed-web/api/_lib/h4s-presentacion.js. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Ubuntu;font-weight:400;font-display:swap;src:url(/profesionales/fonts/ubuntu-400.woff2) format('woff2')}
+@font-face{font-family:Ubuntu;font-weight:700;font-display:swap;src:url(/profesionales/fonts/ubuntu-700.woff2) format('woff2')}
+:root{color-scheme:light;--b:#2C3F91;--c:#00AEDB;--k:#1D1D1B;--f:#F0F2F9;--g:#555}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--f);color:var(--k);font:18px/1.5 Ubuntu,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%;height:auto}a{color:var(--b)}
+h1{font-size:clamp(46px,9vw,92px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(32px,5.4vw,54px);line-height:1.06;letter-spacing:-.02em;color:var(--b);text-wrap:balance}
+h3{font-size:23px;line-height:1.2;color:var(--b)}
+button,input,select{font:inherit;color:inherit;border-radius:0}:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.w{max-width:1080px;margin:auto;padding-inline:22px}section{padding-block:clamp(52px,8vw,96px)}
+.g{display:grid;gap:36px 60px;align-items:center}@media(min-width:820px){.g{grid-template-columns:1fr 1fr}.g.r>:first-child{order:2}}
+.navy{background:var(--b);color:#fff}.navy h2,.navy h3{color:#fff}.navy a:not(.btn){color:#fff}.white{background:#fff}
+.sm{font-size:15px;color:var(--g)}.li{display:grid;gap:22px}.logo{height:42px;margin-bottom:clamp(34px,6vw,64px)}
+.lead{font-size:clamp(20px,2.6vw,25px);line-height:1.4;margin:22px 0 30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;background:var(--c);color:var(--k);border:0;text-decoration:none;font-weight:700;font-size:19px;cursor:pointer}
+.btn.o{background:none;color:#fff;border:3px solid #fff}.btn[disabled]{opacity:.6;cursor:wait}.bts{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero{padding-block:30px 0;border-bottom:10px solid var(--c)}.hero .t{padding-bottom:44px}.hero img.m{margin:auto;width:min(100%,520px)}@media(min-width:820px){.hero .g{align-items:end}}
+.du{display:grid;gap:14px}.du li{background:#fff;padding:18px 22px;font-weight:700;font-size:20px;width:fit-content;max-width:100%}.du li:nth-child(even){justify-self:end}
+.alto{max-height:460px;width:auto;margin:auto}
+.car{position:relative;width:fit-content;margin:auto}.car b{position:absolute;left:0;right:0;top:4.5%;text-align:center;font-size:29px;line-height:1.1;color:var(--b)}
+.pas{display:grid;gap:26px;margin-top:34px}.pas li{border-top:6px solid var(--c);padding-top:14px}@media(min-width:760px){.pas{grid-template-columns:repeat(3,1fr)}}
+.pay{display:grid}.pay>div{padding:clamp(44px,7vw,84px) 22px}.pay h2{margin-bottom:34px}@media(min-width:820px){.pay{grid-template-columns:1fr 1fr}.pay>div:first-child{padding-left:max(22px,calc((100vw - 1036px)/2));padding-right:50px}.pay>div:last-child{padding-left:50px;padding-right:max(22px,calc((100vw - 1036px)/2))}}
+.navy .cy{color:var(--c)}
+label{display:block;font-weight:700;margin-top:18px}label input,label select{display:block;width:100%;min-height:52px;margin-top:5px;padding:8px 12px;border:2px solid #8b96bf;background:#fff;font-weight:400}
+label.c{display:grid;grid-template-columns:26px 1fr;gap:12px;font-weight:400;font-size:16px}label.c input{width:26px;height:26px;min-height:0;margin:0}
+form .btn{margin-top:22px;width:100%}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{border-left:4px solid #c62828;padding:10px 14px;background:var(--f);margin-top:14px}.hecho{border-left:8px solid var(--c);padding:20px 24px;background:var(--f)}
+footer{padding-block:30px;font-size:15px;color:var(--g)}[hidden]{display:none!important}
+</style></head><body><main>
+<section class="navy hero"><div class="w"><img class="logo" src="/profesionales/img/logo-blanco.svg" alt="Health4Spain" width="75" height="42"><div class="g"><div class="t"><h1>La silla de enfrente está libre</h1><p class="lead">Te sentamos delante a quien acaba de llegar a tu ciudad y busca lo que haces.</p><a class="btn" data-m="plaza" href="/es/profesionales#apuntarme">Quiero mi plaza</a></div><img class="m" src="/profesionales/img/p-mesa.webp" alt="Mesa de un despacho con una silla azul" width="760" height="547"></div></div></section>
+
+<section><div class="w g r"><img class="alto" src="/profesionales/img/p-elin.webp" alt="Una mujer con el móvil y una maleta" width="420" height="1044" loading="lazy"><div><h2>Acaba de llegar y no sabe a quién llamar</h2><ul class="du" style="margin:30px 0 16px"><li>¿Dónde saco el NIE?</li><li>Busco casa cerca del mar</li><li>¿Quién me hace la renta?</li><li>Quiero ser autónomo</li></ul><p class="sm">Basado en peticiones reales. La persona es inventada.</p></div></div></section>
+
+<section class="white"><div class="w"><h2>Nosotros cerramos la cita. Tú la atiendes.</h2><ul class="pas"><li><h3>Pide</h3>Nos cuenta qué necesita y en qué idioma.</li><li><h3>Concertamos</h3>Le damos día y hora en los huecos que tú abras.</li><li><h3>Atiendes</h3>En tu local, en su casa o por videollamada.</li></ul></div></section>
+
+<div class="pay"><div class="navy"><h2>Pagas la cita.</h2><div class="li"><p><b class="cy">La primera va sin coste.</b><br>Si eres el primero de tu servicio en tu zona. Solo te pedimos que nos cuentes cómo ha ido.</p><p><b class="cy">Precio por escrito.</b><br>Lo tienes antes de firmar nada.</p></div></div><div><h2>Lo que vendas es tuyo.</h2><div class="li"><p><b>Sin comisión.</b><br>Ni por tus ventas ni por tus honorarios.</p><p><b>Sin subastas.</b><br>Esa cita es solo tuya. No vendemos el mismo contacto a varios.</p></div></div></div>
+
+<section class="white"><div class="w g"><img class="alto" src="/profesionales/img/p-marta.webp" alt="Una gestora de pie tras su mesa" width="440" height="749" loading="lazy"><div><h2>Así te verá quien llega a tu ciudad</h2><div class="li" style="margin-top:26px"><p><b>Marta Ejemplo, gestoría en Cartagena</b><br>«Te digo qué papeles faltan antes de que pidas cita, no después.»</p><p>Tu cara, tu frase, tus idiomas y tu próxima hora libre. Salir en la página de tu ciudad va incluido.</p></div><p class="sm" style="margin-top:18px">Profesional inventada.</p></div></div></section>
+
+<section><div class="w g r"><img src="/profesionales/img/p-pueblo.webp" alt="Maqueta de un pueblo costero" width="1000" height="501" loading="lazy"><div><h2>Una plaza por servicio en cada zona</h2><p class="lead">Empezamos con un solo profesional por servicio y zona. Abrimos otra plaza solo cuando hay citas para dos.</p><p>Si la zona de al lado está libre, puedes atenderla hasta que llegue el suyo.</p></div></div></section>
+
+<section class="white"><div class="w g"><div class="car"><img class="alto" src="/profesionales/img/p-masc-cartel.webp" alt="La carpeta, mascota de Health4Spain, levanta un cartel" width="480" height="738" loading="lazy"><b aria-hidden="true">LAS COSAS<br>CLARAS</b></div><div><h2>Lo que no te vamos a prometer</h2><div class="li" style="margin-top:28px"><p><b>Ventas.</b> Te sentamos delante a la persona. Convencerla es cosa tuya.</p><p><b>Una avalancha.</b> Estamos empezando. Las primeras citas serán pocas.</p><p><b>Un sello oficial.</b> Health4Spain es una marca de COASEMED, S.L., de San Pedro del Pinatar. No somos un organismo público.</p></div></div></div></section>
+
+<section class="navy"><div class="w"><h2>¿Te guardamos la silla?</h2><p class="lead">Te apuntas sin firmar nada ni dar tu tarjeta. Cuando abramos tu servicio en tu zona, te llamamos.</p><div class="bts"><a class="btn" data-m="plaza" href="/es/profesionales#apuntarme">Quiero mi plaza</a><a class="btn o" data-m="correo" href="#correo">Mándamela por correo</a><a class="btn o" id="wa" data-m="whatsapp" target="_blank" rel="noopener" href="https://wa.me/34614404562">Preguntar por WhatsApp</a></div></div></section>
+
+<section class="white" id="correo"><div class="w g" style="align-items:start"><div><h2>Léela con calma</h2><p class="lead">Te la mandamos por correo y decides cuando quieras.</p></div><div><form id="fo" novalidate>
+<label for="n" style="margin-top:0">Tu nombre y tu empresa<input id="n" autocomplete="name" maxlength="120" required></label>
+<label for="e">Tu correo<input id="e" type="email" autocomplete="email" maxlength="160" required></label>
+<label for="s">Tu servicio<select id="s" required><option value="">Elige uno</option><option value="gestorias">Gestoría</option><option value="inmobiliarias">Inmobiliaria</option><option value="otro">Otro servicio</option></select></label>
+<label for="z">Tu municipio<input id="z" maxlength="160" autocomplete="address-level2" required></label>
+<div class="hp" aria-hidden="true"><label for="empresa_web">No rellenes este campo<input id="empresa_web" tabindex="-1" autocomplete="off"></label></div>
+<label class="c" for="ok"><input type="checkbox" id="ok" required><span>Quiero recibir por correo la presentación de Health4Spain y las novedades sobre las plazas para profesionales. Puedo darme de baja cuando quiera.</span></label>
+<button class="btn" id="b">Mándamela</button><p class="err" id="m" role="alert" hidden></p>
+<p class="sm" style="margin-top:14px">Responsable: COASEMED, S.L. Usamos estos datos solo para lo que has marcado. <a href="https://coasemed.com/legal.html#privacidad" target="_blank" rel="noopener">Privacidad y derechos</a>.</p></form>
+<div class="hecho" id="h" role="status" tabindex="-1" hidden><h3>Apuntado</h3><p style="margin-top:8px">Te la mandamos a ese correo. Si no la ves, mira en la carpeta de no deseado.</p></div></div></div></section>
+<footer><div class="w">Health4Spain es una marca de COASEMED, S.L., CIF B26891572, calle Emilio Castelar 45, San Pedro del Pinatar (Murcia). No es un organismo oficial. Cada profesional presta y cobra su servicio por su cuenta. ¿No quieres que te escribamos más? Dínoslo en <a href="mailto:admin@coasemed.com?subject=No%20me%20contact%C3%A9is%20m%C3%A1s">admin@coasemed.com</a>. <a href="/es/aviso-legal">Aviso legal</a></div></footer>
+</main>
+<script src="/profesionales/antibot.js" data-reto="/api/profesionales" defer></script>
+<script src="/profesionales/medir.js" data-pagina="presentacion" defer></script>
+<script src="/profesionales/presentacion.js" defer></script>
+</body></html>

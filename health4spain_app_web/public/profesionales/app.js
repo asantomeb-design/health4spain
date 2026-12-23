@@ -23,7 +23,7 @@ $('fo').addEventListener('submit',async e=>{e.preventDefault();const f=$('fo'),b
   const r=await fetch('/api/profesionales',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:$('n').value,categoria:$('s').value,zona:$('z').value,atiende:$('d').value,otro:$('s').value=='otro'?$('o').value:'',idiomas:$('i').value,contacto:$('t').value,email:$('e').value,consent:$('ok').checked,empresa_web:$('empresa_web').value,campana:src,...p})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok){if(j.codigo=='reto')ANTIBOT.renovar().catch(()=>{});throw Error(j.error||'')}
-  f.hidden=true;$('h').hidden=false;$('h').focus();
+  window.MEDIR&&MEDIR('enviado');f.hidden=true;$('h').hidden=false;$('h').focus();
  }catch(x){b.disabled=false;b.textContent='Apuntarme';decir(x.message&&x.message.length>12&&!/fetch|network/i.test(x.message)?x.message:'No hemos podido guardar tus datos. Inténtalo de nuevo en unos minutos o escríbenos por WhatsApp.')}
 });
 }
