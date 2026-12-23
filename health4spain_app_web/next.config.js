@@ -148,6 +148,8 @@ const nextConfig = {
       { source: '/es/profesionales', headers: SEGURIDAD_PROFESIONALES },
       { source: '/profesionales/:path*', headers: SEGURIDAD_PROFESIONALES },
       { source: '/api/profesionales', headers: SEGURIDAD_PROFESIONALES },
+      { source: '/es/profesionales/presentacion', headers: SEGURIDAD_PROFESIONALES },
+      { source: '/api/profesionales/:path*', headers: SEGURIDAD_PROFESIONALES },
     ];
   },
   // 10/12/2026 (Taller): guías por perfil en 5 idiomas, un único HTML estático
@@ -157,6 +159,7 @@ const nextConfig = {
     return [
       // Landing de profesionales: HTML estático, sin el menú ni el layout de la web del cliente
       { source: '/es/profesionales', destination: '/profesionales/index.html' },
+      { source: '/es/profesionales/presentacion', destination: '/profesionales/presentacion.html' },
       { source: '/:lang(es|en|de|fr|pt)/guia', destination: '/guia/index.html' },
       { source: '/:lang(es|en|de|fr|pt)/guia/:perfil(estudiar|trabajar|jubilarse|emprender|ya-estoy)', destination: '/guia/index.html' },
     ];
