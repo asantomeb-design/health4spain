@@ -10,17 +10,18 @@ let src=new URLSearchParams(location.search).get('src');
 try{if(src)sessionStorage.setItem('src',src);else src=sessionStorage.getItem('src')}catch{}
 src=src||'directo';
 $('seg').href='https://coasemed.com/colaboradores-seguros.html'+(src=='directo'?'':'?src='+encodeURIComponent(src));
-$('wa').href='https://wa.me/34614404562?text='+encodeURIComponent('Hola, soy profesional y quiero apuntarme a la lista de espera de Health4Spain. Nombre: ___ Servicio: ___ Zona: ___ [origen: '+src+']');
+$('wa').href='https://wa.me/34614404562?text='+encodeURIComponent('Hola, soy profesional y quiero apuntarme a la lista de espera de Health4Spain. Nombre: ___ Servicio: ___ Ciudad: ___ [origen: '+src+']');
 // Los enlaces antiguos a coasemed.com/colaboradores.html#seguros acaban aquí con el ancla: van a su página
 if(location.hash=='#seguros')location.replace($('seg').href);
 $('s').addEventListener('change',()=>{const o=$('s').value=='otro';$('lo').hidden=!o;$('o').required=o});
+CIUDADES.montar($('c'),$('lz'),$('z'));
 const decir=t=>{$('m').textContent=t;$('m').hidden=false};
 $('fo').addEventListener('submit',async e=>{e.preventDefault();const f=$('fo'),b=$('b');$('m').hidden=true;
  if(!f.checkValidity()){f.reportValidity();return}
  b.disabled=true;b.textContent='Enviando…';
  try{
   const p=await ANTIBOT.resolver($('e').value);
-  const r=await fetch('/api/profesionales',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:$('n').value,categoria:$('s').value,zona:$('z').value,zonas_cerca:$('zc').value,atiende:$('d').value,otro:$('s').value=='otro'?$('o').value:'',idiomas:$('i').value,contacto:$('t').value,email:$('e').value,consent:$('ok').checked,empresa_web:$('empresa_web').value,campana:src,...p})});
+  const r=await fetch('/api/profesionales',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:$('n').value,categoria:$('s').value,...CIUDADES.leer($('c'),$('z')),zonas_cerca:$('zc').value,atiende:$('d').value,otro:$('s').value=='otro'?$('o').value:'',idiomas:$('i').value,contacto:$('t').value,email:$('e').value,consent:$('ok').checked,empresa_web:$('empresa_web').value,campana:src,...p})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok){if(j.codigo=='reto')ANTIBOT.renovar().catch(()=>{});throw Error(j.error||'')}
   window.MEDIR&&MEDIR('enviado');f.hidden=true;$('h').hidden=false;$('h').focus();

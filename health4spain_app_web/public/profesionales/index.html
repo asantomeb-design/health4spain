@@ -82,7 +82,8 @@ footer{background:var(--k);color:#d0d0d0;font-size:15px;padding-block:28px}foote
 <label for="n">Tu nombre y tu empresa<input id="n" autocomplete="name" maxlength="120" required></label>
 <label for="s">Tu servicio<select id="s" required><option value="">Elige uno</option></select></label>
 <label for="o" id="lo" hidden>¿Qué servicio ofreces?<input id="o" maxlength="300"></label>
-<label for="z">Tu zona<input id="z" maxlength="160" placeholder="San Javier" required></label>
+<label for="c">Tu ciudad<select id="c" required><option value="">Elige una</option></select></label>
+<label for="z" id="lz" hidden>¿Cuál es tu municipio?<input id="z" maxlength="160"></label>
 <label for="zc">Zonas cercanas que también cubrirías (opcional)<input id="zc" maxlength="160" placeholder="San Pedro del Pinatar, Los Alcázares" aria-describedby="zca"></label>
 <p class="ay" id="zca">Estas zonas las cubres hasta que tengamos a alguien allí.</p>
 <label for="d">Dónde atiendes<select id="d" required><option value="">Elige uno</option><option>En mi local</option><option>Voy a donde esté el cliente</option><option>Por videollamada o teléfono</option><option>De varias formas</option></select></label>
@@ -102,5 +103,6 @@ footer{background:var(--k);color:#d0d0d0;font-size:15px;padding-block:28px}foote
 
 <script src="/profesionales/antibot.js" data-reto="/api/profesionales" defer></script>
 <script src="/profesionales/medir.js" data-pagina="landing" defer></script>
+<script src="/profesionales/ciudades.js" defer></script>
 <script src="/profesionales/app.js" defer></script>
 </body></html>

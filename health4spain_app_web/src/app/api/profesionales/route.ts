@@ -58,6 +58,7 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         nombre: txt(b.nombre, 120),
         categoria: txt(b.categoria, 40),
+        ciudad: txt(b.ciudad, 40),
         zona: txt(b.zona, 160),
         zonas_cerca: txt(b.zonas_cerca, 160),
         idiomas: txt(b.idiomas, 160),
