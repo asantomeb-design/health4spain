@@ -12,5 +12,8 @@ const MUNICIPIOS=[
 ['Galicia',[['a-coruna','A Coruña'],['vigo','Vigo']]],
 ['Illes Balears',[['calvia','Calvià'],['ibiza','Ibiza'],['palma-de-mallorca','Palma de Mallorca']]],
 ['País Vasco',[['bilbao','Bilbao']]]];
+// Ciudades que el cliente puede elegir en el CRM (h4s_ciudad) y que aún no tienen página: solo salen en la landing.
+// Al publicar su página, se pasan a MUNICIPIOS.
+const SIN_PAGINA={'Región de Murcia':['Los Alcázares'],'Andalucía':['Nerja'],'Comunitat Valenciana':['Altea','Calpe','Guardamar del Segura','Jávea','Santa Pola']};
 // En la presentación: rellena los desplegables con data-municipios, delante de «Otro municipio»
 document.querySelectorAll('select[data-municipios]').forEach(s=>s.querySelector('[value=otra]').insertAdjacentHTML('beforebegin',MUNICIPIOS.map(([g,l])=>`<optgroup label="${g}">${l.map(([k,x])=>`<option value="${k}">${x}</option>`).join('')}</optgroup>`).join('')));

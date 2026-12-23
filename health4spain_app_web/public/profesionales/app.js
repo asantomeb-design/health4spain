@@ -23,7 +23,7 @@ $('io').addEventListener('input',idiomas);
 // Municipios: casillas por comunidad. Escriben en #z los nombres separados por comas, que es como los lee el cruce del CRM (h4s_zona_colaborador).
 const llano=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),TODA='Toda España';
 const casilla=(k,x)=>`<label><input type="checkbox" value="${x}" data-k="${k}">${x}</label>`;
-$('zo').innerHTML=casilla('toda',TODA+' (a distancia o me desplazo)').replace(/value="[^"]*"/,`value="${TODA}"`)+MUNICIPIOS.map(([g,l],n)=>`<details${n?'':' open'}><summary>${g}</summary>${l.map(x=>casilla(...x)).join('')}</details>`).join('');
+$('zo').innerHTML=casilla('toda',TODA+' (a distancia o me desplazo)').replace(/value="[^"]*"/,`value="${TODA}"`)+MUNICIPIOS.map(([g,l],n)=>`<details${n?'':' open'}><summary>${g}</summary>${l.concat((SIN_PAGINA[g]||[]).map(x=>['',x])).sort((a,b)=>a[1].localeCompare(b[1],'es')).map(x=>casilla(...x)).join('')}</details>`).join('');
 const cajas=[...$('zo').querySelectorAll('input')],grupos=[...$('zo').querySelectorAll('details')];
 function municipios(){const v=cajas.filter(c=>c.checked).map(c=>c.value).concat($('zx').value.split(/[,;]/).map(x=>x.trim()).filter(Boolean));
  $('z').value=[...new Set(v)].join(', ');$('zt').textContent=$('z').value||'Elige uno o varios';
