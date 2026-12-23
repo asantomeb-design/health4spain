@@ -43,6 +43,8 @@ button,input,select{font:inherit;color:inherit;border-radius:0}:focus-visible{ou
 .ser{display:grid;gap:22px 40px;margin-top:26px}@media(min-width:700px){.ser{grid-template-columns:repeat(3,1fr)}}.ser p{margin-top:4px}
 .fo{display:grid;gap:34px 60px}@media(min-width:860px){.fo{grid-template-columns:1fr 1fr}}.fo img{max-height:380px;margin-top:20px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.err{border-left:4px solid #c62828;padding:10px 14px;background:#fff;margin-top:14px}.hecho{background:#fff;border-left:6px solid var(--c);padding:22px 24px;align-self:start}.wa{margin-top:18px;font-size:16px}label{display:block;font-weight:500;margin-top:16px}label input,label select{display:block;width:100%;min-height:50px;margin-top:4px;padding:8px 12px;border:1px solid #8a94bd;background:#fff}
+.mun{margin-top:16px}.et{display:block;font-weight:500}#zb{display:block;width:100%;min-height:50px;margin-top:4px;padding:8px 44px 8px 12px;border:1px solid #8a94bd;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%231D1D1B' stroke-width='2'%3E%3Cpath d='M1 1l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 12px center;text-align:left;cursor:pointer}
+#zp{border:1px solid #8a94bd;border-top:0;background:#fff;padding:0 12px 14px}#zp>label{margin-top:0;padding-top:12px}#zo{max-height:320px;overflow-y:auto;margin-top:12px;border-block:1px solid var(--l)}#zo summary{padding:11px 4px;font-weight:700;color:var(--b);cursor:pointer}#zo details{border-top:1px solid var(--l)}#zo label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:4px;font-weight:400}#zo label input{flex:none;width:22px;min-height:22px;height:22px;margin:0}#zn{padding-top:10px}
 .idi{border:0;margin-top:16px}.idi legend{font-weight:500;padding:0}#idi{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}#idi button{min-height:46px;padding:4px 14px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:700;cursor:pointer}#idi [aria-pressed=true]{background:var(--b);color:#fff}label.c{display:grid;grid-template-columns:24px 1fr;gap:10px;font-weight:400;font-size:15px}label.c input{width:22px;min-height:22px;margin:2px 0 0}
 footer{background:var(--k);color:#d0d0d0;font-size:15px;padding-block:28px}footer a{color:#fff}
 [hidden]{display:none!important}
@@ -82,7 +84,9 @@ footer{background:var(--k);color:#d0d0d0;font-size:15px;padding-block:28px}foote
 <label for="n">Tu nombre y tu empresa<input id="n" autocomplete="name" maxlength="120" required></label>
 <label for="s">Tu servicio<select id="s" required><option value="">Elige uno</option></select></label>
 <label for="o" id="lo" hidden>¿Qué servicio ofreces?<input id="o" maxlength="300"></label>
-<label for="z">Municipios que atiendes<input id="z" maxlength="160" placeholder="San Javier, San Pedro del Pinatar" required></label>
+<div class="mun" id="mun"><span class="et" id="zl">Municipios que atiendes</span><button type="button" id="zb" aria-expanded="false" aria-controls="zp" aria-labelledby="zl zt"><span id="zt">Elige uno o varios</span></button>
+<div id="zp" hidden><label for="zq">Busca tu municipio<input id="zq" type="search" autocomplete="off" maxlength="60"></label><div id="zo"></div><p class="sm" id="zn" role="status" hidden>No está en la lista. Escríbelo en «Otro municipio».</p>
+<label for="zx">Otro municipio<input id="zx" maxlength="160" placeholder="Los Alcázares, La Unión"></label><button type="button" class="btn" id="zk">Listo</button></div></div><input type="hidden" id="z">
 <label for="d">Dónde atiendes<select id="d" required><option value="">Elige uno</option><option>En mi local</option><option>Voy a donde esté el cliente</option><option>Por videollamada o teléfono</option><option>De varias formas</option></select></label>
 <fieldset class="idi"><legend>Idiomas en los que atiendes</legend><div id="idi"></div><label for="io" id="lio" hidden>¿Qué otro idioma?<input id="io" maxlength="60"></label></fieldset><input type="hidden" id="i">
 <label for="t">Tu WhatsApp<input id="t" type="tel" autocomplete="tel" maxlength="40" required></label>
@@ -100,5 +104,6 @@ footer{background:var(--k);color:#d0d0d0;font-size:15px;padding-block:28px}foote
 
 <script src="/profesionales/antibot.js" data-reto="/api/profesionales" defer></script>
 <script src="/profesionales/medir.js" data-pagina="landing" defer></script>
+<script src="/profesionales/municipios.js" defer></script>
 <script src="/profesionales/app.js" defer></script>
 </body></html>

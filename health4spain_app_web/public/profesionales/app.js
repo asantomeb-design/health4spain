@@ -20,9 +20,30 @@ function idiomas(){const l=[...$('idi').querySelectorAll('[aria-pressed=true]')]
  const v=l.filter(x=>x!='Otro').concat(otro&&$('io').value.trim()||[]).join(', ');$('i').value=v[0]?v[0]+v.slice(1).toLowerCase():''}
 $('idi').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');idiomas()});
 $('io').addEventListener('input',idiomas);
+// Municipios: casillas por comunidad. Escriben en #z los nombres separados por comas, que es como los lee el cruce del CRM (h4s_zona_colaborador).
+const llano=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),TODA='Toda España';
+const casilla=(k,x)=>`<label><input type="checkbox" value="${x}" data-k="${k}">${x}</label>`;
+$('zo').innerHTML=casilla('toda',TODA+' (a distancia o me desplazo)').replace(/value="[^"]*"/,`value="${TODA}"`)+MUNICIPIOS.map(([g,l],n)=>`<details${n?'':' open'}><summary>${g}</summary>${l.map(x=>casilla(...x)).join('')}</details>`).join('');
+const cajas=[...$('zo').querySelectorAll('input')],grupos=[...$('zo').querySelectorAll('details')];
+function municipios(){const v=cajas.filter(c=>c.checked).map(c=>c.value).concat($('zx').value.split(/[,;]/).map(x=>x.trim()).filter(Boolean));
+ $('z').value=[...new Set(v)].join(', ');$('zt').textContent=$('z').value||'Elige uno o varios';
+ grupos.forEach((d,n)=>{const c=d.querySelectorAll(':checked').length;d.firstElementChild.textContent=MUNICIPIOS[n][0]+(c?` (${c})`:'')})}
+function abrir(si){$('zp').hidden=!si;$('zb').setAttribute('aria-expanded',si)}
+$('zb').addEventListener('click',()=>abrir($('zp').hidden));
+$('zk').addEventListener('click',()=>{abrir(false);$('zb').focus()});
+document.addEventListener('click',e=>{if(!$('mun').contains(e.target))abrir(false)});
+$('mun').addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('zp').hidden){abrir(false);$('zb').focus()}if(e.key=='Enter'&&e.target.matches('input'))e.preventDefault()});
+$('zo').addEventListener('change',e=>{const t=e.target;if(t.checked)cajas.forEach(c=>{if((c.value==TODA)!=(t.value==TODA))c.checked=false});if(t.checked&&t.value==TODA)$('zx').value='';municipios()});
+$('zx').addEventListener('input',()=>{if($('zx').value.trim())cajas[0].checked=false;municipios()});
+$('zq').addEventListener('input',()=>{const q=llano($('zq').value);let hay=0;
+ cajas.forEach(c=>{const ve=!q||llano(c.value).includes(q);c.parentElement.hidden=!ve;hay+=ve});
+ grupos.forEach((d,n)=>{const ve=!!d.querySelector('label:not([hidden])');d.hidden=!ve;d.open=q?ve:!n||!!d.querySelector(':checked')});$('zn').hidden=!!hay});
+// La presentación enlaza con ?ciudad=: esa llega ya marcada
+{const c=new URLSearchParams(location.search).get('ciudad'),x=c&&cajas.find(b=>b.dataset.k==c);if(x){x.checked=true;x.closest('details')?.setAttribute('open','');municipios()}}
 const decir=t=>{$('m').textContent=t;$('m').hidden=false};
 $('fo').addEventListener('submit',async e=>{e.preventDefault();const f=$('fo'),b=$('b');$('m').hidden=true;
  if(!f.checkValidity()){f.reportValidity();return}
+ if(!$('z').value){decir('Elige al menos un municipio.');abrir(true);$('zq').focus();return}
  if(!$('i').value){decir('Elige al menos un idioma en el que atiendes.');$('idi').firstElementChild.focus();return}
  b.disabled=true;b.textContent='Enviando…';
  try{
