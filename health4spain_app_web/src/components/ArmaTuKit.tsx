@@ -144,7 +144,7 @@ export default function ArmaTuKit({ ciudad, hrefSalud, hrefSolicitar, locale }: 
     <div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
         <span style={{ fontSize: '0.78rem', color: 'var(--color-gray-muted)', alignSelf: 'center' }}>
-          {ui?.tryExample || 'probarlo rápido con un kit de ejemplo:'}
+          {ui?.tryExample || 'pruébalo con una carpeta de ejemplo:'}
         </span>
         {(Object.keys(KITS_EJEMPLO) as Array<keyof typeof KITS_EJEMPLO>).map((perfil) => (
           <button
@@ -191,7 +191,7 @@ export default function ArmaTuKit({ ciudad, hrefSalud, hrefSolicitar, locale }: 
           <IconoCarpeta />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div className="carpeta-tt">
-              {nombreCarpeta ? `${ui?.kitOfPrefix || 'el kit de'} ${nombreCarpeta}` : (ui?.yourKit || 'tu kit de servicios')}
+              {nombreCarpeta ? `${ui?.kitOfPrefix || 'la carpeta de'} ${nombreCarpeta}` : (ui?.yourKit || 'tu carpeta de servicios')}
             </div>
             <input
               type="text"
@@ -207,8 +207,8 @@ export default function ArmaTuKit({ ciudad, hrefSalud, hrefSolicitar, locale }: 
         </div>
         <div className="carpeta-count">
           {itemsSeleccionados.length === 0
-            ? (ui?.emptyKit || 'nada en el kit todavía — marca lo que necesites en las familias de arriba')
-            : (ui?.servicesInKit(itemsSeleccionados.length) || `${itemsSeleccionados.length} servicio${itemsSeleccionados.length === 1 ? '' : 's'} en tu kit`)}
+            ? (ui?.emptyKit || 'nada en la carpeta todavía — marca lo que necesites en las familias de arriba')
+            : (ui?.servicesInKit(itemsSeleccionados.length) || `${itemsSeleccionados.length} servicio${itemsSeleccionados.length === 1 ? '' : 's'} en tu carpeta`)}
         </div>
         {itemsSeleccionados.length > 0 && (
           <div className="carpeta-list">
@@ -230,7 +230,7 @@ export default function ArmaTuKit({ ciudad, hrefSalud, hrefSolicitar, locale }: 
               fontWeight: 700, padding: '0.75rem 1.4rem', borderRadius: 999, textDecoration: 'none', fontSize: '0.9rem',
             }}
           >
-            {ui?.sendKit || 'enviar mi kit'} →
+            {ui?.sendKit || 'enviar mi carpeta'} →
           </a>
         )}
       </div>
@@ -292,7 +292,7 @@ function FamiliaCard({
         <span style={{ flex: 1 }}>
           <span className="fam-tt">{tFamilia(familia)}</span>
           <span className="fam-sub">
-            {seleccionadosEnFamilia > 0 ? (ui?.selectedPrefix(seleccionadosEnFamilia) || `${seleccionadosEnFamilia} en tu kit · `) : ''}
+            {seleccionadosEnFamilia > 0 ? (ui?.selectedPrefix(seleccionadosEnFamilia) || `${seleccionadosEnFamilia} en tu carpeta · `) : ''}
             {ui?.servicesCount(familia.items.length) || `${familia.items.length} servicios`}
           </span>
         </span>

@@ -58,7 +58,7 @@ export default async function DienstleistungenPage({ searchParams }: { searchPar
             <span className="eyebrow">dienstleistungen{ciudad ? ` · ${ciudad}` : ''}</span>
             <h1>{t.servicesPage.title}</h1>
             <p className="lead">
-              {ciudad ? `das gleiche Service-Kit, für alle, die nach ${ciudad} kommen.` : t.home.servicesSubtitle}
+              {ciudad ? `die gleichen Services, für alle, die nach ${ciudad} kommen.` : t.home.servicesSubtitle}
             </p>
             <div className="hero-ctas">
               <Link href={`/${LOCALE}/${r.request}${qCiudad}`} className="btn">{t.home.requestInfo}</Link>
@@ -125,7 +125,7 @@ export default async function DienstleistungenPage({ searchParams }: { searchPar
             )}
           </div>
 
-          <h2 style={{ marginBottom: '0.3rem' }}>stell dir dein Service-Kit zusammen</h2>
+          <h2 style={{ marginBottom: '0.3rem' }}>füll deinen Ordner</h2>
           <p className="fam-sub" style={{ marginBottom: '1.25rem' }}>
             markiere, was du brauchst, Familie für Familie — wir speichern es in deinem Ordner, und du sendest alles zusammen, wann du willst.
           </p>

@@ -59,7 +59,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: { c
             <span className="eyebrow">services{ciudad ? ` · ${ciudad}` : ''}</span>
             <h1>{t.servicesPage.title}</h1>
             <p className="lead">
-              {ciudad ? `the same kit of services, for anyone arriving in ${ciudad}.` : t.home.servicesSubtitle}
+              {ciudad ? `the same services, for anyone arriving in ${ciudad}.` : t.home.servicesSubtitle}
             </p>
             <div className="hero-ctas">
               <Link href={`/${LOCALE}/${r.request}${qCiudad}`} className="btn">{t.home.requestInfo}</Link>
@@ -126,7 +126,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: { c
             )}
           </div>
 
-          <h2 style={{ marginBottom: '0.3rem' }}>build your services kit</h2>
+          <h2 style={{ marginBottom: '0.3rem' }}>fill your folder</h2>
           <p className="fam-sub" style={{ marginBottom: '1.25rem' }}>
             tick what you need, family by family — we save it to your folder and you send it all together whenever you want.
           </p>

@@ -14,9 +14,16 @@ $('wa').href='https://wa.me/34614404562?text='+encodeURIComponent('Hola, soy pro
 // Los enlaces antiguos a coasemed.com/colaboradores.html#seguros acaban aquí con el ancla: van a su página
 if(location.hash=='#seguros')location.replace($('seg').href);
 $('s').addEventListener('change',()=>{const o=$('s').value=='otro';$('lo').hidden=!o;$('o').required=o});
+// Idiomas: los botones escriben en #i, separados por comas. Sin idioma no se puede asignar una cita, así que hace falta uno.
+$('idi').innerHTML=['Español','Inglés','Francés','Alemán','Portugués','Árabe','Otro'].map(x=>`<button type="button" aria-pressed="false">${x}</button>`).join('');
+function idiomas(){const l=[...$('idi').querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent),otro=l.includes('Otro');$('lio').hidden=!otro;$('io').required=otro;
+ const v=l.filter(x=>x!='Otro').concat(otro&&$('io').value.trim()||[]).join(', ');$('i').value=v[0]?v[0]+v.slice(1).toLowerCase():''}
+$('idi').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');idiomas()});
+$('io').addEventListener('input',idiomas);
 const decir=t=>{$('m').textContent=t;$('m').hidden=false};
 $('fo').addEventListener('submit',async e=>{e.preventDefault();const f=$('fo'),b=$('b');$('m').hidden=true;
  if(!f.checkValidity()){f.reportValidity();return}
+ if(!$('i').value){decir('Elige al menos un idioma en el que atiendes.');$('idi').firstElementChild.focus();return}
  b.disabled=true;b.textContent='Enviando…';
  try{
   const p=await ANTIBOT.resolver($('e').value);

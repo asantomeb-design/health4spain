@@ -13,11 +13,29 @@ const opc=()=>$('ciu').selectedOptions[0],nombre=()=>ciudad=='otra'?'tu municipi
 let zona='mm';
 const NOM={gestorias:'Gestoría',inmobiliarias:'Inmobiliaria',otro:'Tu servicio'};
 
-// Portada
-const HERO={gestorias:['p-elin','Una mujer con el móvil y una maleta','en',"I've just arrived. Where do I get my NIE?",'Acabo de llegar. ¿Dónde saco el NIE?'],
-inmobiliarias:['p-familia','Una familia recién llegada con cajas de mudanza','de','Wir suchen ein Haus in der Nähe vom Meer.','Buscamos una casa cerca del mar.'],
-otro:['p-estudiante','Un estudiante con mochila y libros','fr',"Je viens d'arriver. Par où je commence ?",'Acabo de llegar. ¿Por dónde empiezo?']};
-function portada(){const h=HERO[serv];$('ent').src=I+h[0]+'.webp';$('ent').alt=h[1];$('boc').innerHTML=`<b lang="${h[2]}">${h[3]}</b><span>${h[4]}</span>`;anima($('ent'),'entra');anima($('boc'),'pop')}
+// Portada: cada cliente habla en cinco idiomas. El sonido solo empieza si se pide; el texto y la traducción salen siempre.
+const HERO={
+gestorias:['p-elin','Una mujer con el móvil y una maleta','en',{es:'¡Hola! Acabo de llegar. ¿Dónde saco el NIE?',en:"Hello! I've just arrived. Where do I get my NIE?",fr:"Bonjour ! Je viens d'arriver. Où est-ce que je demande mon NIE ?",de:'Hallo! Ich bin gerade angekommen. Wo bekomme ich meine NIE?',pt:'Olá! Acabei de chegar. Onde é que trato do NIE?'}],
+inmobiliarias:['p-familia','Una familia recién llegada con cajas de mudanza','de',{es:'¡Hola! Buscamos una casa cerca del mar.',en:"Hi! We're looking for a house near the sea.",fr:'Bonjour ! On cherche une maison près de la mer.',de:'Hallo! Wir suchen ein Haus in der Nähe vom Meer.',pt:'Olá! Procuramos uma casa perto do mar.'}],
+otro:['p-estudiante','Un estudiante con mochila y libros','fr',{es:'¡Hola! Acabo de llegar. ¿Por dónde empiezo?',en:"Hi! I've just got here. Where do I start?",fr:"Salut ! Je viens d'arriver. Par où je commence ?",de:'Hallo! Ich bin gerade angekommen. Womit fange ich an?',pt:'Olá! Acabei de chegar. Por onde começo?'}]};
+const LENGUAS={es:'Español',en:'English',fr:'Français',de:'Deutsch',pt:'Português'},voz=new Audio();voz.preload='none';
+let lengua='en',sonido=false,calla=0;
+$('len').innerHTML=Object.entries(LENGUAS).map(([k,n])=>`<button type="button" data-l="${k}" lang="${k}" aria-pressed="false">${n}</button>`).join('');
+function mudo(){clearTimeout(calla);voz.pause();$('ent').classList.remove('habla')}
+// Las palabras aparecen al ritmo de la voz, unas 14 letras por segundo; `tras` espera a que el personaje llegue
+function habla(tras=0){mudo();const f=HERO[serv][3],t=f[lengua];let n=0;
+ $('dice').innerHTML=`<b lang="${lengua}">${t.split(' ').map(p=>{const d=tras+n*.07;n+=p.length+1;return `<i style="animation-delay:${d.toFixed(2)}s">${p}</i>`}).join(' ')}</b>${lengua=='es'?'':`<span>${f.es}</span>`}`;
+ $('boc').style.animationDelay=tras+'s';anima($('boc'),'pop');marca($('len'),$('len').querySelector(`[data-l=${lengua}]`));
+ const gesto=()=>{$('ent').classList.remove('entra');$('ent').classList.add('habla')},fin=()=>$('ent').classList.remove('habla');
+ if(sonido){voz.src=`/profesionales/voz/${serv}-${lengua}.mp3`;voz.onended=fin;gesto();voz.play().catch(fin)}
+ else calla=setTimeout(()=>{gesto();calla=setTimeout(fin,n*70)},tras*1000)}
+function boton(){$('oir').textContent=sonido?'Quitar sonido':'Activar el sonido'}
+function portada(){const h=HERO[serv];mudo();lengua=h[2];$('ent').src=I+h[0]+'.webp';$('ent').alt=h[1];anima($('ent'),'entra');habla(calma?0:.9)}
+$('oir').onclick=()=>{sonido=!sonido;boton();sonido?habla():mudo()};
+$('len').onclick=e=>{const b=e.target.closest('button');if(!b)return;lengua=b.dataset.l;sonido=true;boton();habla()};
+$('ent').onclick=()=>{sonido=true;boton();habla()};
+$('ent').onpointerenter=e=>{if(e.pointerType=='mouse'&&!$('ent').classList.contains('habla'))habla()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)mudo()});
 $('soy').onclick=e=>{const b=e.target.closest('button');if(!b)return;serv=b.dataset.s;marca($('soy'),b);if($('s'))$('s').value=serv;portada();gente();plaza();telefono();medios()};
 function pon(c){if(![...$('ciu').options].some(o=>o.value==c))return;ciudad=c;zona=ZONA_DE[c]||null;$('ciu').value=c;if(tocada)$('zc').value=c;$('zl').hidden=c!='otra';$('z').required=c=='otra';cifra();plaza();medios()}
 $('ciu').onchange=()=>{tocada=true;pon($('ciu').value)};$('zc').onchange=()=>{tocada=true;pon($('zc').value)};
@@ -30,10 +48,23 @@ const RUTA=[
 ['Nos escribe','Necesita a alguien delante','«¿Me ayudáis con esto?»','Por WhatsApp o por el formulario de la web.','Le preguntamos qué necesita, en qué municipio y en qué idioma.','/es/solicitar','Ver el formulario'],
 ['Se sienta contigo','Ya está en tu ciudad','«Tengo cita el jueves a las 10:30»','En tu mesa, en su casa o por videollamada.','Tú recibes la cita cerrada y sabes a qué viene. Es lo que ponemos en marcha contigo.','#agenda','Probar cómo te llega']];
 let paso=-1;
+// La carpeta camina: cada zancada avanza lo que miden sus piernas y, al llegar, junta los pies. Una unidad es una parada.
+const mas=$('mas'),[pTras,brazo,pDel]=mas.querySelectorAll('img');let sitio=0,meta=0,vel=0,fase=0,brio=0,reloj=0;
+function pinta(){const tramo=$('cam').offsetWidth/5,mez=(quieta,anda)=>quieta+(anda-quieta)*brio,c=Math.cos(fase),s2=Math.sin(fase)**2;
+ mas.style.transform=`translateX(${(sitio*tramo).toFixed(1)}px)`;mas.firstElementChild.style.transform=`scaleX(${vel<0?-1:1}) translateY(${(-mez(2.4,3.6*s2)).toFixed(2)}%)`;
+ pDel.style.transform=`rotate(${mez(25,31-31*c).toFixed(1)}deg)`;pTras.style.transform=`rotate(${mez(-27,31*c-31).toFixed(1)}deg)`;brazo.style.transform=`rotate(${mez(0,3*Math.sin(2*fase)).toFixed(1)}deg)`;
+ $('lin').style.transform=`scaleX(${sitio/4})`}
+function camina(t){const dt=Math.min(.04,(t-reloj)/1000);reloj=t;const falta=meta-sitio,d=Math.abs(falta),tope=Math.min(.75+.5*Math.max(0,d-1),Math.sqrt(3.2*d)+.03);
+ vel+=Math.max(-3.5*dt,Math.min(3.5*dt,Math.sign(falta)*tope-vel));const av=vel*dt;
+ if(d<.004||(Math.abs(av)>=d&&av*falta>0)){sitio=meta;vel=0}else sitio+=av;
+ fase+=Math.abs(av)*$('cam').offsetWidth/5/(mas.offsetWidth*.32)*Math.PI;brio+=((vel?Math.min(1,Math.abs(vel)*3):0)-brio)*Math.min(1,dt*9);
+ pinta();if(vel||brio>.01)requestAnimationFrame(camina);else{brio=0;pinta();reloj=0}}
+function irA(i){meta=i;if(calma){sitio=i;pinta()}else if(!reloj){reloj=performance.now();requestAnimationFrame(camina)}}
+addEventListener('resize',pinta);
 $('par').innerHTML=RUTA.map((r,i)=>`<li><button type="button" data-i="${i}">${r[0]}</button></li>`).join('');
 function parada(i){if(i==paso)return;paso=i;const r=RUTA[i],f=r[5][0]=='#'?'':' target="_blank" rel="noopener"';
  [...$('par').querySelectorAll('button')].forEach((b,j)=>{b.classList.toggle('ya',j<i);j==i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
- $('lin').style.transform=`scaleX(${i/4})`;$('mas').style.left=10+i*20+'%';anima($('mas'),'anda');
+ irA(i);
  $('pan').innerHTML=`<div><h3>${r[1]}</h3><p class="q">${r[2]}</p></div><dl><div><dt>Dónde nos encuentra</dt><dd>${r[3]}</dd></div><div><dt>Qué aportamos</dt><dd>${r[4]}</dd></div><div><a href="${r[5]}"${f}>${r[6]}</a></div></dl>`;anima($('pan'),'sube')}
 const ruta=$('recorrido'),fijo=ruta.firstElementChild,largo=()=>ruta.offsetHeight-fijo.offsetHeight;
 $('par').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(largo()>400)scrollTo({top:ruta.offsetTop-66+largo()*(i+.5)/5,behavior:calma?'auto':'smooth'});else parada(i)};
@@ -56,8 +87,8 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;vista=+b.d
 
 // Clientes de ejemplo
 const GENTE=[['p-elin','Elin','Viene a jubilarse',{gestorias:['El NIE y la residencia','Vender o traer su coche','La renta de cada año'],inmobiliarias:['Un alquiler para probar la zona','La compra cerca del mar','La amiga que también quiere venir']}],
-['p-familia','La familia','Viene a trabajar',{gestorias:['El NIE de los tres','El alta de autónomo','Los impuestos de cada trimestre'],inmobiliarias:['Un alquiler cerca del colegio','La compra de su casa','Una más grande cuando crezcan']}],
-['p-estudiante','El estudiante','Viene a estudiar',{gestorias:['Su tarjeta de estudiante','El permiso para trabajar','Su primera renta'],inmobiliarias:['Una habitación','Su primer piso de alquiler','El piso para quedarse']}]];
+['p-familia','Los Weber','Vienen a trabajar',{gestorias:['El NIE de los tres','El alta de autónomo','Los impuestos de cada trimestre'],inmobiliarias:['Un alquiler cerca del colegio','La compra de su casa','Una más grande cuando crezcan']}],
+['p-estudiante','Lucas','Viene a estudiar',{gestorias:['Su tarjeta de estudiante','El permiso para trabajar','Su primera renta'],inmobiliarias:['Una habitación','Su primer piso de alquiler','El piso para quedarse']}]];
 const OTRO=['Lo urgente de la llegada','Lo que necesita cuando ya vive aquí','Los conocidos a los que se lo cuenta'],CUANDO=['Al llegar','Meses después','Con el tiempo'];
 $('caras').innerHTML=GENTE.map((g,i)=>`<button type="button" aria-pressed="${!i}" data-i="${i}"><img src="${I+g[0]}.webp" alt="" loading="lazy"><span>${g[1]}</span></button>`).join('');
 $('caras').onclick=e=>{const b=e.target.closest('button');if(!b)return;cara=+b.dataset.i;marca($('caras'),b);gente()};
