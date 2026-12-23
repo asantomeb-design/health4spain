@@ -1,5 +1,6 @@
 import type { Locale } from './routes';
 import { LOCALES, ROUTES } from './routes';
+import { OPINAR } from './opiniones';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.health4spain.com';
 
@@ -192,6 +193,7 @@ export function organizationJsonLd() {
       // cuenta real: @health4spain.es (el handle sin ".es" no existe/no carga)
       'https://www.instagram.com/health4spain.es',
       'https://www.linkedin.com/company/health4spain',
+      ...(OPINAR.trustpilot ? [OPINAR.trustpilot] : []),
     ],
   };
 }
