@@ -9,6 +9,8 @@ import { getDictionary } from '@/lib/dictionaries';
 import { trackMetaEvent } from '@/lib/meta-pixel';
 import { localePath, type Locale } from '@/lib/routes';
 import { SERVICIOS_ORDER_UI } from '@/lib/servicios-kit-ui';
+import { itemPorSlug } from '@/lib/kit-familias';
+import { KIT_I18N } from '@/lib/kit-familias-i18n';
 import { FAMILIAS_FORM, SOLICITAR_I18N, normalizar, type FamiliaFormId, type SolicitarTextos } from '@/lib/solicitar-i18n';
 import IconoFamilia from '@/components/IconoFamilia';
 import type { IconoFamiliaKey } from '@/lib/kit-familias';
@@ -492,7 +494,13 @@ const TOTAL = 3;
 export default function ContactFormClient({ ciudades, servicios, locale = 'es' }: ContactFormClientProps) {
   const t = getDictionary(locale).request;
   const tx = SOLICITAR_I18N[locale];
-  const lista = servicios && servicios.length > 0 ? servicios : SERVICIOS_FALLBACK;
+  // La agencia de viajes se puede marcar en /servicios y tiene clave en el CRM, pero no fila en servicios_catalogo.
+  const lista = useMemo(() => {
+    const base = servicios && servicios.length > 0 ? servicios : SERVICIOS_FALLBACK;
+    if (base.some((s) => s.slug === 'agencias_viaje')) return base;
+    const nombre = (locale !== 'es' && KIT_I18N[locale].items.agencias_viaje?.label) || itemPorSlug('agencias_viaje')?.label;
+    return nombre ? [...base, { slug: 'agencias_viaje', nombre }] : base;
+  }, [servicios, locale]);
   const nombrePorSlug: Record<string, string> = Object.fromEntries(lista.map((s) => [s.slug, s.nombre]));
   const searchParams = useSearchParams();
   const topRef = useRef<HTMLDivElement>(null);

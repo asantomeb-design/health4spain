@@ -189,6 +189,7 @@ export const FAMILIAS: Familia[] = [
     id: 'movilidad_transporte', nombre: 'Movilidad y transporte', icono: 'coche',
     items: [
       { slug: 'traslados_aeropuerto', label: 'Traslados aeropuerto', paraQue: 'lo primero, nada más aterrizar' },
+      { slug: 'agencias_viaje', label: 'Agencia de viajes', paraQue: 'para venir, y para volver a ver a los tuyos' },
       { slug: 'mudanza_enseres', label: 'Mudanza o transporte de enseres', nuevo: true, rutaReal: 'traslados_aeropuerto' },
       { slug: 'alquiler_coches', label: 'Alquiler de coche', paraQue: 'mientras decides si compras o no' },
       { slug: 'bonos_transporte', label: 'Bono de transporte público', nuevo: true, rutaReal: 'gestorias' },

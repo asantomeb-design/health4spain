@@ -38,9 +38,7 @@ $('len').onclick=e=>{const b=e.target.closest('button');if(!b)return;lengua=b.da
 $('ent').onclick=()=>{sonido=true;boton();habla()};
 $('ent').onpointerenter=e=>{if(e.pointerType=='mouse'&&!$('ent').classList.contains('habla'))habla()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)mudo()});
-// Los mismos servicios y claves del CRM que la lista de app.js (h4s_categoria_colaborador)
-const S=[['Papeles',[['gestorias','Gestoría'],['abogados_extranjeria','Abogacía y extranjería'],['cuenta_bancaria','Cuenta bancaria']]],['Vivienda',[['inmobiliarias','Inmobiliaria']]],['La casa, estés o no',[['guarda_llaves','Guarda llaves'],['mantenimiento_hogar','Mantenimiento del hogar'],['guardacoches','Guardacoches']]],['La llegada',[['traslados_aeropuerto','Traslados al aeropuerto'],['alquiler_coches','Alquiler de coches'],['telefonia_sim','Teléfono y SIM'],['agencias_viaje','Agencia de viajes']]],['Cuidado',[['clinica_dental','Clínica dental'],['fisioterapia','Fisioterapia'],['optica','Óptica'],['peluqueria_estetica','Peluquería y estética'],['veterinario','Veterinario']]],['Deporte y ocio',[['gimnasios','Gimnasio'],['clubs_deportivos','Club deportivo'],['campos_golf','Golf'],['senderismo','Senderismo'],['yoga','Yoga'],['alpinismo','Alpinismo']]]];
-const lista=fuera=>S.map(([g,l])=>[g,l.filter(x=>!fuera.includes(x[0]))]).filter(x=>x[1].length).map(([g,l])=>`<optgroup label="${g}">${l.map(([k,x])=>`<option value="${k}">${x}</option>`).join('')}</optgroup>`).join('')+'<option value="otro">El mío no está: os lo cuento</option>';
+const lista=fuera=>opcionesServicio(fuera)+'<option value="otro">El mío no está: os lo cuento</option>';
 $('se').innerHTML+=lista(['gestorias','inmobiliarias']);$('s').innerHTML+=lista([]);
 // Lo elegido arriba pasa al formulario; si no está en la lista, allí se escribe
 function servicio(v){$('s').value=v;$('ol').hidden=v!='otro';$('ool').hidden=serv!='otro'||oficio!='otro';$('o').required=v=='otro'}

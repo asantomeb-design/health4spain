@@ -14,7 +14,7 @@ export const FAMILIAS_FORM: { id: FamiliaFormId; icono: IconoFamiliaKey; slugs: 
   { id: 'seguros', icono: 'escudo', slugs: ['seguros', 'seguro_hogar', 'seguro_vida', 'seguro_decesos', 'seguro_mascota', 'seguro_accidentes', 'seguro_dental'] },
   { id: 'tramites', icono: 'documento', slugs: ['abogados', 'gestorias', 'cuenta_bancaria'] },
   { id: 'hogar', icono: 'casa', slugs: ['inmobiliarias', 'guarda_llaves', 'mantenimiento_hogar'] },
-  { id: 'movilidad', icono: 'coche', slugs: ['traslados_aeropuerto', 'telefonia_sim', 'alquiler_coches', 'guardacoches'] },
+  { id: 'movilidad', icono: 'coche', slugs: ['traslados_aeropuerto', 'agencias_viaje', 'telefonia_sim', 'alquiler_coches', 'guardacoches'] },
   { id: 'bienestar', icono: 'spa', slugs: ['clinica_dental', 'fisioterapia', 'optica', 'peluqueria_estetica', 'veterinario'] },
   { id: 'ocio', icono: 'pesa', slugs: ['gimnasios', 'clubs_deportivos', 'campos_golf', 'senderismo', 'yoga', 'alpinismo'] },
 ];

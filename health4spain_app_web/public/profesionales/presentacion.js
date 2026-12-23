@@ -13,7 +13,7 @@ $('fo').addEventListener('submit',async e=>{e.preventDefault();const f=$('fo'),b
  b.disabled=true;b.textContent='Enviando…';
  try{
   const p=await ANTIBOT.resolver($('e').value);
-  const r=await fetch('/api/profesionales/presentacion',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:$('n').value,email:$('e').value,categoria:$('s').value,otro:$('s').value=='otro'?$('o').value.trim():'',ciudad:$('zc').value,zona:$('zc').value=='otra'?$('z').value:$('zc').selectedOptions[0].textContent,consent:$('ok').checked,empresa_web:$('empresa_web').value,campana:src,...p})});
+  const r=await fetch('/api/profesionales/presentacion',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:$('n').value,email:$('e').value,...servicioCrm($('s'),$('o').value),ciudad:$('zc').value,zona:$('zc').value=='otra'?$('z').value:$('zc').selectedOptions[0].textContent,consent:$('ok').checked,empresa_web:$('empresa_web').value,campana:src,...p})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok){if(j.codigo=='reto')ANTIBOT.renovar().catch(()=>{});throw Error(j.error||'')}
   window.MEDIR&&MEDIR('enviado');f.hidden=true;$('hc').textContent=$('e').value.trim();$('h').hidden=false;$('h').focus();
