@@ -86,6 +86,9 @@ export function presentacion(f: FichaProfesional, ciudad: string): string {
     `Servicios: ${enumera(f.hace)}. La primera consulta ${f.primera_consulta}.`;
 }
 
+/** Ciudades con la guía que recibe quien opina ya publicada (no son los artículos del blog). Añadir el slug al publicarla. */
+export const CIUDADES_CON_GUIA: string[] = [];
+
 /** Los servicios sanitarios no publican opiniones. */
 const SIN_OPINIONES = ['dental', 'fisioterapia', 'optica'];
 

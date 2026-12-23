@@ -1,5 +1,4 @@
-import { getGuiasDeCiudad } from '@/lib/contenido-local';
-import { fecha, notaMedia, opinionesVisibles, type FichaProfesional, type Opinion } from '@/lib/profesionales';
+import { CIUDADES_CON_GUIA, fecha, notaMedia, opinionesVisibles, type FichaProfesional, type Opinion } from '@/lib/profesionales';
 
 const A_LA_VISTA = 4;
 
@@ -28,24 +27,24 @@ function Tarjeta({ opinion: o, profesional }: { opinion: Opinion; profesional: s
 }
 
 /** Opiniones de clientes, de la más reciente a la más antigua. Sin opiniones, no pinta nada. */
-export default async function OpinionesProfesional({ ficha }: { ficha: FichaProfesional }) {
+export default function OpinionesProfesional({ ficha }: { ficha: FichaProfesional }) {
   const opiniones = opinionesVisibles(ficha);
   if (opiniones.length === 0) return null;
 
   const profesional = ficha.nombre.split(' ')[0];
-  const hayGuia = (await getGuiasDeCiudad(ficha.ciudad_base, 'es', 1)).length > 0;
+  const hayGuia = CIUDADES_CON_GUIA.includes(ficha.ciudad_base);
   const resto = opiniones.slice(A_LA_VISTA);
 
   return (
     <section className="section">
       <div className="container-narrow">
-        <h2>Lo que cuentan quienes ya fueron</h2>
+        <h2>Lo que opinan de {profesional}</h2>
         <p className="mt-4 text-xl">
           <strong className="text-[#2C3F91]">{notaMedia(opiniones)} de 5</strong> con{' '}
           {opiniones.length === 1 ? '1 opinión' : `${opiniones.length} opiniones`}
         </p>
         <p className="mt-2 mb-8 text-gray-600">
-          Solo opina quien acudió a una cita reservada aquí. Publicamos las buenas y las malas.
+          Solo puede opinar quien tuvo una cita concertada con nosotros. Publicamos las buenas y las malas.
           {hayGuia && ' Quien opina recibe una guía de su ciudad, sea cual sea su nota.'}
         </p>
         <ul>
