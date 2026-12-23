@@ -55,7 +55,7 @@ export default async function ServiciosPage({ searchParams }: { searchParams: { 
             <span className="eyebrow">servicios{ciudad ? ` · ${ciudad}` : ''}</span>
             <h1>{t.servicesPage.title}</h1>
             <p className="lead">
-              {ciudad ? `el kit de servicios de siempre, para quien llega a ${ciudad}.` : t.home.servicesSubtitle}
+              {ciudad ? `los servicios de siempre, para quien llega a ${ciudad}.` : t.home.servicesSubtitle}
             </p>
             <div className="hero-ctas">
               <Link href={`/${LOCALE}/${r.request}${qCiudad}`} className="btn">{t.home.requestInfo}</Link>
@@ -149,7 +149,7 @@ export default async function ServiciosPage({ searchParams }: { searchParams: { 
 
           {/* Arma tu kit — familias y sub-servicios, traspaso 1:1 de la
               maqueta validada (src/lib/kit-familias.ts). */}
-          <h2 style={{ marginBottom: '0.3rem' }}>arma tu kit de servicios</h2>
+          <h2 style={{ marginBottom: '0.3rem' }}>completa tu carpeta</h2>
           <p className="fam-sub" style={{ marginBottom: '1.25rem' }}>
             marca lo que necesitas por familia — lo guardamos en tu carpeta y lo envías todo junto cuando quieras.
           </p>

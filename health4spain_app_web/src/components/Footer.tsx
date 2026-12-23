@@ -7,6 +7,7 @@ import { ordenarPorFamilia } from '@/lib/servicios-kit-ui';
 import { LOGO_PATHS } from '@/lib/constants';
 import { ROUTES, type Locale } from '@/lib/routes';
 import { getDictionary } from '@/lib/dictionaries';
+import { TEXTOS_OPINIONES } from '@/lib/opiniones';
 import CookieConsentLink from './CookieConsentLink';
 
 // 03/12/2026 (Taller): el enlace de WhatsApp del footer iba pelado (sin texto
@@ -98,6 +99,7 @@ export default async function Footer({ locale = 'es' }: FooterProps) {
   const empresa = [
     { href: `/${locale}/${r.about}`, label: t.footer.aboutUs },
     { href: `/${locale}/${r.blog}`, label: t.nav.blog },
+    { href: `/${locale}/${r.reviews}`, label: TEXTOS_OPINIONES[locale].pie },
     { href: `/${locale}/${r.contact}`, label: t.nav.contact },
   ];
 

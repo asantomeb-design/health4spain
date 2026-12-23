@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import TeHaSidoUtil from '@/components/TeHaSidoUtil';
 import RecuadroCiudad from '@/components/RecuadroCiudad';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -91,6 +92,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <Link href="/de/anfrage" className="btn-minimal-lg">{t.blog.talkToExpert}</Link>
           </div>
         </RecuadroCiudad>
+        <TeHaSidoUtil locale={locale} />
         {relatedPosts.length > 0 && (
           <div className="mt-20 pt-12 border-t border-gray-200">
             <h3 className="text-2xl font-bold mb-8">{t.blog.relatedArticles}</h3>
