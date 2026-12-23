@@ -1,5 +1,6 @@
 'use client';
 
+import { paginaConEntrada } from '@/lib/entrada';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -543,7 +544,7 @@ export default function ContactFormClient({ ciudades, servicios, locale = 'es' }
       utm_source: readUtm('utm_source'),
       utm_medium: readUtm('utm_medium'),
       utm_campaign: readUtm('utm_campaign'),
-      landing_page: typeof window !== 'undefined' ? window.location.href : '',
+      landing_page: paginaConEntrada(),
     }));
     setCiudadPrecargada(Boolean(ciudadValida));
     setPaso(servs.length && ciudadValida ? 2 : servs.length ? 1 : 0);

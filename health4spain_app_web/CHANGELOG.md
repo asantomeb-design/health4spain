@@ -1,3 +1,4 @@
+- 2026-12-23: feat(medicion): cada solicitud guarda también la página por la que empezó la visita (`entrada=` en `landing_page`, `src/lib/entrada.ts`), en memoria y sin cookies, para medir el retorno de cada artículo (Adol, 23/12).
 - 2026-12-23: feat(profesionales): en la presentación, «Otro servicio» abre un desplegable con los 20 restantes, y lo que no está en la lista se escribe. Llega al CRM para contar la demanda (Adol, 23/12).
 - 2026-12-23: feat(profesionales): la confirmación de la presentación enseña el correo escrito y deja corregirlo (una prueba salió a una dirección con errata).
 - 2026-12-23: feat(profesionales): la carpeta del recorrido va en un lienzo (`#mas` en `presentacion-vida.js`): camina con el pie apoyado, se gira a cámara con un gesto por parada y en la última se sienta ante la mesa (`img/mas-*.webp`); los personajes de la portada ya no se balancean al hablar (Adol, 23/12).

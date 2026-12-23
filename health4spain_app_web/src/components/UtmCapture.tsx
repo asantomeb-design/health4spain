@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { apuntarEntrada } from '@/lib/entrada';
 
 // 04/12/2026 (Taller): hallazgo del barrido de origen en radiografia-web-taller
 // — los CTA internos de Destinos/Servicios hacia /solicitar reconstruyen la
@@ -17,6 +18,7 @@ const KEYS = ['utm_source', 'utm_medium', 'utm_campaign'] as const;
 
 export default function UtmCapture() {
   useEffect(() => {
+    apuntarEntrada();
     try {
       // Ya hay un primer toque guardado en esta sesión: no se pisa con una
       // navegación interna posterior que no lleve UTMs.

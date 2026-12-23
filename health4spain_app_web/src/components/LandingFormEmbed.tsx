@@ -1,5 +1,6 @@
 'use client';
 
+import { paginaConEntrada } from '@/lib/entrada';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { trackMetaEvent } from '@/lib/meta-pixel';
@@ -109,7 +110,7 @@ export default function LandingFormEmbed({
         ciudad: ciudadSlug,
         ciudad_servicio_espana_nombre: ciudadNombre,
         ...formData,
-        landing_page: typeof window !== 'undefined' ? window.location.href : '',
+        landing_page: paginaConEntrada(),
         utm_source: '',
         utm_medium: '',
         utm_campaign: '',
