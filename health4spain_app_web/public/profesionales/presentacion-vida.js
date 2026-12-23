@@ -5,7 +5,9 @@ const $=i=>document.getElementById(i),I='/profesionales/img/',calma=matchMedia('
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const marca=(caja,b,a='aria-pressed')=>caja.querySelectorAll('['+a+']').forEach(x=>x.setAttribute(a,x==b));
 const anima=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
-let serv='gestorias',oficio='',ciudad='murcia',cara=0,tocada=false;
+let serv='gestorias',oficio='',ciudad='murcia',cara=0,tocada=false,elegido=false;
+// Hasta que alguien pulsa su servicio, los ejemplos son neutros: el NIE solo sale a quien elige Gestoría
+const ejemplo=()=>elegido?serv:'otro';
 // Saldo migratorio exterior de 2025 por comunidad: INE, EMCR, nota del 30/11/2026
 const SALDO={"Andalucía": 93273, "Aragón": 21925, "Illes Balears": 14214, "Canarias": 26764, "Castilla y León": 27858, "Cataluña": 109061, "Comunitat Valenciana": 108409, "Galicia": 30500, "Comunidad de Madrid": 78386, "Región de Murcia": 18457, "País Vasco": 21416};
 const ZONA_DE={'san-javier':'mm','san-pedro-pinatar':'mm','torre-pacheco':'mm',murcia:'mu','molina-de-segura':'mu',cartagena:'ct',mazarron:'ct'};
@@ -23,14 +25,14 @@ let lengua='en',sonido=false,calla=0;
 $('len').innerHTML=Object.entries(LENGUAS).map(([k,n])=>`<button type="button" data-l="${k}" lang="${k}" aria-pressed="false">${n}</button>`).join('');
 function mudo(){clearTimeout(calla);voz.pause();$('ent').classList.remove('habla')}
 // Las palabras aparecen al ritmo de la voz, unas 14 letras por segundo; `tras` espera a que el personaje llegue
-function habla(tras=0){mudo();const f=HERO[serv][3],t=f[lengua];let n=0;
+function habla(tras=0){mudo();const f=HERO[ejemplo()][3],t=f[lengua];let n=0;
  $('dice').innerHTML=`<b lang="${lengua}">${t.split(' ').map(p=>{const d=tras+n*.07;n+=p.length+1;return `<i style="animation-delay:${d.toFixed(2)}s">${p}</i>`}).join(' ')}</b>${lengua=='es'?'':`<span>${f.es}</span>`}`;
  $('boc').style.animationDelay=tras+'s';anima($('boc'),'pop');marca($('len'),$('len').querySelector(`[data-l=${lengua}]`));
  const gesto=()=>{$('ent').classList.remove('entra');$('ent').classList.add('habla')},fin=()=>$('ent').classList.remove('habla');
- if(sonido){voz.src=`/profesionales/voz/${serv}-${lengua}.mp3`;voz.onended=fin;gesto();voz.play().catch(fin)}
+ if(sonido){voz.src=`/profesionales/voz/${ejemplo()}-${lengua}.mp3`;voz.onended=fin;gesto();voz.play().catch(fin)}
  else calla=setTimeout(()=>{gesto();calla=setTimeout(fin,n*70)},tras*1000)}
 function boton(){$('oir').textContent=sonido?'Quitar sonido':'Activar el sonido'}
-function portada(){const h=HERO[serv];mudo();lengua=h[2];$('ent').src=I+h[0]+'.webp';$('ent').alt=h[1];anima($('ent'),'entra');habla(calma?0:.9)}
+function portada(){const h=HERO[ejemplo()];mudo();lengua=h[2];$('ent').src=I+h[0]+'.webp';$('ent').alt=h[1];anima($('ent'),'entra');habla(calma?0:.9)}
 $('oir').onclick=()=>{sonido=!sonido;boton();sonido?habla():mudo()};
 $('len').onclick=e=>{const b=e.target.closest('button');if(!b)return;lengua=b.dataset.l;sonido=true;boton();habla()};
 $('ent').onclick=()=>{sonido=true;boton();habla()};
@@ -45,7 +47,7 @@ function servicio(v){$('s').value=v;$('ol').hidden=v!='otro';$('ool').hidden=ser
 $('s').addEventListener('change',()=>servicio($('s').value));
 $('oo').oninput=()=>$('o').value=$('oo').value;$('o').oninput=()=>$('oo').value=$('o').value;
 $('se').onchange=()=>{oficio=$('se').value;servicio(oficio);plaza()};
-$('soy').onclick=e=>{const b=e.target.closest('button');if(!b)return;serv=b.dataset.s;marca($('soy'),b);$('sel').hidden=serv!='otro';servicio(serv=='otro'?oficio:serv);portada();gente();plaza();telefono();medios()};
+$('soy').onclick=e=>{const b=e.target.closest('button');if(!b)return;elegido=true;serv=b.dataset.s;marca($('soy'),b);$('sel').hidden=serv!='otro';servicio(serv=='otro'?oficio:serv);portada();gente();plaza();telefono();medios()};
 function pon(c){if(![...$('ciu').options].some(o=>o.value==c))return;ciudad=c;zona=ZONA_DE[c]||null;$('ciu').value=c;if(tocada)$('zc').value=c;$('zl').hidden=c!='otra';$('z').required=c=='otra';cifra();plaza();medios()}
 $('ciu').onchange=()=>{tocada=true;pon($('ciu').value)};$('zc').onchange=()=>{tocada=true;pon($('zc').value)};
 
@@ -126,17 +128,17 @@ const GENTE=[['p-elin','Elin','Viene a jubilarse',{gestorias:['El NIE y la resid
 const OTRO=['Lo urgente de la llegada','Lo que necesita cuando ya vive aquí','Los conocidos a los que se lo cuenta'],CUANDO=['Al llegar','Meses después','Con el tiempo'];
 $('caras').innerHTML=GENTE.map((g,i)=>`<button type="button" aria-pressed="${!i}" data-i="${i}"><img src="${I+g[0]}.webp" alt="" loading="lazy"><span>${g[1]}</span></button>`).join('');
 $('caras').onclick=e=>{const b=e.target.closest('button');if(!b)return;cara=+b.dataset.i;marca($('caras'),b);gente()};
-function gente(){const g=GENTE[cara],l=g[3][serv]||OTRO;$('vida').innerHTML=`<h3>${g[2]}</h3><ol class="sube">${l.map((t,i)=>`<li><span>${CUANDO[i]}</span>${t}</li>`).join('')}</ol>`}
+function gente(){const g=GENTE[cara],l=g[3][ejemplo()]||OTRO;$('vida').innerHTML=`<h3>${g[2]}</h3><ol class="sube">${l.map((t,i)=>`<li><span>${CUANDO[i]}</span>${t}</li>`).join('')}</ol>`}
 
 // Agenda de prueba
 const DIAS=[['Lunes','Monday'],['Miércoles','Wednesday'],['Jueves','Thursday']],HORAS=['10:30','12:00','17:00'];
 const abiertas=new Set(['1-1','2-0']);let cita=null;
 const PIDE={gestorias:['NIE appointment','Necesita su NIE. Trae el pasaporte.'],inmobiliarias:['Finding a home','Busca alquiler con terraza. Trae su presupuesto.'],otro:['Your appointment','Sabes qué necesita antes de que llegue.']};
 function agenda(){$('cal').innerHTML=`<div class="dia">${DIAS.map(d=>`<b>${d[0]}</b>`).join('')}${HORAS.map((h,j)=>DIAS.map((d,i)=>{const k=i+'-'+j;return `<button type="button" data-k="${k}" class="${cita==k?'oc':''}" aria-pressed="${abiertas.has(k)}" aria-label="${d[0]} a las ${h}${cita==k?', cita cerrada':''}">${h}</button>`}).join('')).join('')}</div>`;
- const n=abiertas.size;$('av').innerHTML=cita?`<div class="pop"><b>Cita cerrada: ${DIAS[cita[0]][0].toLowerCase()}, ${HORAS[cita[2]]}</b><br>Viene Elin, 64 años. Habla inglés. ${PIDE[serv][1]}</div>`:n?`<p>${n==1?'Una hora abierta':n+' horas abiertas'}. El cliente solo ve estas.</p>`:'<p>Sin horas abiertas, el cliente no te ve. Abre alguna.</p>'}
+ const n=abiertas.size;$('av').innerHTML=cita?`<div class="pop"><b>Cita cerrada: ${DIAS[cita[0]][0].toLowerCase()}, ${HORAS[cita[2]]}</b><br>Viene Elin, 64 años. Habla inglés. ${PIDE[ejemplo()][1]}</div>`:n?`<p>${n==1?'Una hora abierta':n+' horas abiertas'}. El cliente solo ve estas.</p>`:'<p>Sin horas abiertas, el cliente no te ve. Abre alguna.</p>'}
 function telefono(){const L=[...abiertas].sort();
  $('tel').innerHTML=cita?`<div class="ok pop"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#1D1D1B" stroke-width="6" aria-hidden="true"><path d="M7 20l8 8 16-18"/></svg></div><h3 lang="en">You're booked</h3><p lang="en">${DIAS[cita[0]][1]}, ${HORAS[cita[2]]}. We'll remind you before you go.</p><button type="button" data-v="1">Empezar otra vez</button><p class="es">Tiene cita y le recordamos el día. A ti te llega el aviso.</p>`
- :`<h3 lang="en">${PIDE[serv][0]}</h3><p lang="en">${L.length?'Choose a time that suits you.':'No times available yet.'}</p>${L.map(k=>`<button type="button" data-k="${k}" lang="en">${DIAS[k[0]][1]}, ${HORAS[k[2]]}</button>`).join('')}<p class="es">El cliente lo ve en su idioma. Toca una hora como si fueras él.</p>`;agenda()}
+ :`<h3 lang="en">${PIDE[ejemplo()][0]}</h3><p lang="en">${L.length?'Choose a time that suits you.':'No times available yet.'}</p>${L.map(k=>`<button type="button" data-k="${k}" lang="en">${DIAS[k[0]][1]}, ${HORAS[k[2]]}</button>`).join('')}<p class="es">El cliente lo ve en su idioma. Toca una hora como si fueras él.</p>`;agenda()}
 $('cal').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k==cita)return;abiertas.has(k)?abiertas.delete(k):abiertas.add(k);telefono();$('cal').querySelector(`[data-k="${k}"]`).focus()};
 $('tel').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v){abiertas.delete(cita);cita=null}else cita=b.dataset.k;telefono()};
 
