@@ -59,6 +59,7 @@ export async function POST(req: NextRequest) {
         nombre: txt(b.nombre, 120),
         categoria: txt(b.categoria, 40),
         zona: txt(b.zona, 160),
+        zonas_cerca: txt(b.zonas_cerca, 160),
         idiomas: txt(b.idiomas, 160),
         contacto: txt(b.contacto, 40),
         email: txt(b.email, 160),

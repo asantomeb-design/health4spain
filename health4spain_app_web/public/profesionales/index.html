@@ -42,7 +42,7 @@ button,input,select{font:inherit;color:inherit;border-radius:0}:focus-visible{ou
 .sit{display:grid;gap:14px;margin-top:26px}.sit li{background:#fff;padding:20px 22px;display:grid;gap:4px}@media(min-width:760px){.sit{grid-template-columns:repeat(2,1fr)}}
 .ser{display:grid;gap:22px 40px;margin-top:26px}@media(min-width:700px){.ser{grid-template-columns:repeat(3,1fr)}}.ser p{margin-top:4px}
 .fo{display:grid;gap:34px 60px}@media(min-width:860px){.fo{grid-template-columns:1fr 1fr}}.fo img{max-height:380px;margin-top:20px}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.err{border-left:4px solid #c62828;padding:10px 14px;background:#fff;margin-top:14px}.hecho{background:#fff;border-left:6px solid var(--c);padding:22px 24px;align-self:start}.wa{margin-top:18px;font-size:16px}label{display:block;font-weight:500;margin-top:16px}label input,label select{display:block;width:100%;min-height:50px;margin-top:4px;padding:8px 12px;border:1px solid #8a94bd;background:#fff}
+.ay{margin-top:6px;font-size:15px}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.err{border-left:4px solid #c62828;padding:10px 14px;background:#fff;margin-top:14px}.hecho{background:#fff;border-left:6px solid var(--c);padding:22px 24px;align-self:start}.wa{margin-top:18px;font-size:16px}label{display:block;font-weight:500;margin-top:16px}label input,label select{display:block;width:100%;min-height:50px;margin-top:4px;padding:8px 12px;border:1px solid #8a94bd;background:#fff}
 label.c{display:grid;grid-template-columns:24px 1fr;gap:10px;font-weight:400;font-size:15px}label.c input{width:22px;min-height:22px;margin:2px 0 0}
 footer{background:var(--k);color:#d0d0d0;font-size:15px;padding-block:28px}footer a{color:#fff}
 [hidden]{display:none!important}
@@ -82,7 +82,9 @@ footer{background:var(--k);color:#d0d0d0;font-size:15px;padding-block:28px}foote
 <label for="n">Tu nombre y tu empresa<input id="n" autocomplete="name" maxlength="120" required></label>
 <label for="s">Tu servicio<select id="s" required><option value="">Elige uno</option></select></label>
 <label for="o" id="lo" hidden>¿Qué servicio ofreces?<input id="o" maxlength="300"></label>
-<label for="z">Municipios que atiendes<input id="z" maxlength="160" placeholder="San Javier, San Pedro del Pinatar" required></label>
+<label for="z">Tu zona<input id="z" maxlength="160" placeholder="San Javier" required></label>
+<label for="zc">Zonas cercanas que también cubrirías (opcional)<input id="zc" maxlength="160" placeholder="San Pedro del Pinatar, Los Alcázares" aria-describedby="zca"></label>
+<p class="ay" id="zca">Estas zonas las cubres hasta que tengamos a alguien allí.</p>
 <label for="d">Dónde atiendes<select id="d" required><option value="">Elige uno</option><option>En mi local</option><option>Voy a donde esté el cliente</option><option>Por videollamada o teléfono</option><option>De varias formas</option></select></label>
 <label for="i">Idiomas en los que atiendes<input id="i" maxlength="160" placeholder="Español, inglés"></label>
 <label for="t">Tu WhatsApp<input id="t" type="tel" autocomplete="tel" maxlength="40" required></label>
