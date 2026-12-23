@@ -96,6 +96,7 @@ td code{font-size:13px;overflow-wrap:anywhere}
 .legal a{color:var(--hd);font-weight:700}
 .stage a,.box a,td a{color:var(--hd)}
 @media(prefers-reduced-motion:no-preference){#guia{transition:opacity .25s ease}#guia.fade{opacity:.2}}
+.util{margin:2.5rem 0 0;padding-top:1.5rem;border-top:1px solid var(--line)}.util b{font-size:1.15rem;margin-right:.6rem}.util button{min-height:44px;padding:0 1.1rem;border:2px solid #2C3F91;background:var(--bg);color:var(--hd);font:inherit;font-weight:700;cursor:pointer;margin:.3rem .4rem .3rem 0}.util button[aria-pressed=true],.util button[type=submit]{background:#2C3F91;color:#fff}.util textarea{display:block;width:100%;box-sizing:border-box;border:2px solid var(--mute);background:var(--bg);color:var(--ink);padding:.7rem;font:inherit;margin:.4rem 0}.util label{display:block;font-weight:700;margin-top:1rem}.util small{display:block;margin:.2rem 0 .8rem}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -112,6 +113,7 @@ td code{font-size:13px;overflow-wrap:anywhere}
 
 <main class="band">
   <div class="wrap" id="guia"></div>
+<div class="wrap"><section class="util" id="util" aria-live="polite"></section></div>
 </main>
 
 
@@ -364,6 +366,20 @@ function show(){
 $('langs').addEventListener('click',e=>{const l=e.target.closest('button')?.dataset.l;if(!l)return;try{localStorage.setItem('h4sGuiaLang',l)}catch(x){}location.hash=l+'-'+cur});
 $('copyUrls')&&$('copyUrls').addEventListener('click',async()=>{const m=$('copyMsg');try{await navigator.clipboard.writeText(LANGS.flatMap(l=>B.map(b=>l.toUpperCase()+' · '+T[l][b.id].tab+': '+url(l,b))).join('\n'));m.textContent='Copiadas.'}catch(e){m.textContent='No se han podido copiar. Selecciónalas en la tabla.'}});
 window.addEventListener('hashchange',()=>{parse();show()});parse();show();
+// 23/12/2026: «¿Te ha sido útil?» anónimo (textos en src/lib/opiniones.ts).
+(()=>{const S={
+es:['¿Te ha sido útil?','Sí','No mucho','¿Qué más añadirías?','¿Qué te ha faltado?','Es anónimo. No pongas nombres ni datos personales. Podemos usar tu idea para mejorar nuestras guías.','Enviar','Gracias. Lo leemos y lo tenemos en cuenta.','No se ha podido enviar. Prueba otra vez.'],
+en:['Was this useful?','Yes','Not really','What else would you add?','What was missing?','It’s anonymous. Please leave out names and personal details. We may use your idea to improve our guides.','Send','Thank you. We read every reply.','That didn’t go through. Please try again.'],
+fr:['Cela vous a-t-il été utile ?','Oui','Pas vraiment','Qu’ajouteriez-vous ?','Que manquait-il ?','C’est anonyme. N’indiquez ni noms ni données personnelles. Nous pouvons utiliser votre idée pour améliorer nos guides.','Envoyer','Merci. Nous lisons chaque réponse.','L’envoi a échoué. Réessayez.'],
+de:['War das hilfreich?','Ja','Nicht wirklich','Was würden Sie ergänzen?','Was hat gefehlt?','Anonym. Bitte keine Namen oder persönlichen Daten angeben. Wir können Ihre Idee nutzen, um unsere Ratgeber zu verbessern.','Senden','Danke. Wir lesen jede Antwort.','Das hat nicht geklappt. Bitte noch einmal versuchen.'],
+pt:['Foi útil?','Sim','Nem por isso','O que acrescentarias?','O que faltou?','É anónimo. Não escrevas nomes nem dados pessoais. Podemos usar a tua ideia para melhorar os nossos guias.','Enviar','Obrigado. Lemos todas as respostas.','Não foi possível enviar. Tenta outra vez.']};
+const c=document.getElementById('util'),t0=Date.now();let id,voto,cual;
+const mandar=texto=>fetch('/api/utilidad',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,origen:'guia',ruta:'/'+lang+'/guia/'+cur,idioma:lang,util:voto,texto,ms:Date.now()-t0})}).then(r=>{if(!r.ok)throw 0});
+function pinta(){const k=lang+cur;if(k===cual)return;cual=k;id=voto=undefined;const s=S[lang]||S.es;c.innerHTML=`<b>${s[0]}</b><button type="button" data-v="1">${s[1]}</button><button type="button" data-v="0">${s[2]}</button><div></div>`}
+c.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const s=S[lang];voto=b.dataset.v==='1';id=id||crypto.randomUUID();c.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+c.querySelector('div').innerHTML=`<form><label for="utilT">${s[voto?3:4]}</label><textarea id="utilT" rows="3" maxlength="600"></textarea><small>${s[5]}</small><button type="submit">${s[6]}</button><span role="alert"></span></form>`;mandar('').catch(()=>{})});
+c.addEventListener('submit',async e=>{e.preventDefault();const s=S[lang],t=c.querySelector('textarea').value.trim();if(!t)return;try{await mandar(t);c.innerHTML='<b>'+s[7]+'</b>'}catch(x){c.querySelector('[role=alert]').textContent=s[8]}});
+pinta();window.addEventListener('hashchange',()=>setTimeout(pinta));})();
 }
 </script>
 </body>

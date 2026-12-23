@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import TeHaSidoUtil from '@/components/TeHaSidoUtil';
 import RecuadroCiudad from '@/components/RecuadroCiudad';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -214,6 +215,7 @@ export default async function BlogPostPage({
               </Link>
             </div>
           </RecuadroCiudad>
+          <TeHaSidoUtil locale={LOCALE} />
 
           {/* Related Articles */}
           {relatedPosts.length > 0 && (
