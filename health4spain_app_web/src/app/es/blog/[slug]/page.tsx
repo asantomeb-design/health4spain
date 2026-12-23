@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { getBlogPost as fetchBlogPost, getBlogPostMeta as fetchBlogPostMeta, getBlogTranslations, getRelatedBlogPosts } from '@/lib/data';
 import type { Locale } from '@/lib/routes';
-import { buildBlogAlternates, buildOpenGraph, buildTwitter, blogPostingJsonLd, JsonLd, resolveBlogImage } from '@/lib/seo';
+import { buildBlogAlternates, buildOpenGraph, buildTwitter, blogPostingJsonLd, faqPageJsonLd, faqsDelArticulo, JsonLd, resolveBlogImage } from '@/lib/seo';
 
 const LOCALE: Locale = 'es';
 
@@ -117,6 +117,7 @@ export default async function BlogPostPage({
   const categoryLabel = categoryLabels[post.category] || post.category;
   const imageUrl = post.featured_image || categoryImages[post.category] || categoryImages['vida-espana'];
 
+  const faqJsonLd = faqPageJsonLd(faqsDelArticulo(post.content));
   const blogJsonLd = blogPostingJsonLd({
     title: post.title,
     description: post.excerpt,
@@ -130,6 +131,7 @@ export default async function BlogPostPage({
   return (
     <>
       <JsonLd data={blogJsonLd} />
+      {faqJsonLd && <JsonLd data={faqJsonLd} />}
       {/* ARTICLE HEADER */}
       <article className="section">
         <div className="container-narrow">

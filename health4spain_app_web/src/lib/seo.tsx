@@ -274,6 +274,46 @@ export function faqPageJsonLd(faqs: { question: string; answer: string }[]) {
   };
 }
 
+const TITULO_PREGUNTAS =
+  /^(preguntas frecuentes|frequently asked questions|questions fréquentes|häufige fragen|perguntas frequentes)/i;
+
+const ENTIDADES: Record<string, string> = {
+  '&nbsp;': ' ',
+  '&quot;': '"',
+  '&#39;': "'",
+  '&eacute;': 'é',
+  '&auml;': 'ä',
+  '&lt;': '<',
+  '&gt;': '>',
+  '&amp;': '&',
+};
+
+function textoPlano(html: string) {
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&(?:nbsp|quot|#39|eacute|auml|lt|gt|amp);/g, (e) => ENTIDADES[e])
+    .replace(/\s+/g, ' ')
+    .replace(/ ([.,;:])/g, '$1')
+    .trim();
+}
+
+/** Saca las preguntas (h3) del apartado de preguntas frecuentes de un artículo. */
+export function faqsDelArticulo(html: string) {
+  const apartado = (html || '')
+    .split(/<h2[^>]*>/i)
+    .slice(1)
+    .find((parte) => TITULO_PREGUNTAS.test(textoPlano(parte.split(/<\/h2>/i)[0])));
+  if (!apartado) return [];
+  return apartado
+    .split(/<h3[^>]*>/i)
+    .slice(1)
+    .map((bloque) => {
+      const [pregunta, ...respuesta] = bloque.split(/<\/h3>/i);
+      return { question: textoPlano(pregunta), answer: textoPlano(respuesta.join(' ')) };
+    })
+    .filter((faq) => faq.question && faq.answer);
+}
+
 export function serviceJsonLd(opts: {
   name: string;
   description: string;
@@ -394,7 +434,7 @@ export function JsonLd({ data }: { data: Record<string, unknown> | null }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
     />
   );
 }

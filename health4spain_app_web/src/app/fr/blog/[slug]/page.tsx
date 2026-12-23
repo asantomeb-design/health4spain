@@ -6,7 +6,7 @@ import { Metadata } from 'next';
 import { getBlogPost as fetchBlogPost, getBlogPostMeta as fetchBlogPostMeta, getBlogTranslations, getRelatedBlogPosts } from '@/lib/data';
 import { getDictionary } from '@/lib/dictionaries';
 import type { Locale } from '@/lib/routes';
-import { buildBlogAlternates, buildOpenGraph, buildTwitter, blogPostingJsonLd, JsonLd, resolveBlogImage } from '@/lib/seo';
+import { buildBlogAlternates, buildOpenGraph, buildTwitter, blogPostingJsonLd, faqPageJsonLd, faqsDelArticulo, JsonLd, resolveBlogImage } from '@/lib/seo';
 
 const LOCALE: Locale = 'fr';
 const t = getDictionary(LOCALE);
@@ -51,6 +51,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const relatedPosts = await getRelatedBlogPosts(post.category, post.slug, LOCALE);
   const categoryLabel = t.blog.categoryLabels[post.category] || post.category;
 
+  const faqJsonLd = faqPageJsonLd(faqsDelArticulo(post.content));
   const blogJsonLd = blogPostingJsonLd({
     title: post.title,
     description: post.excerpt,
@@ -64,6 +65,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   return (
     <>
       <JsonLd data={blogJsonLd} />
+      {faqJsonLd && <JsonLd data={faqJsonLd} />}
       <article className="section">
       <div className="container-narrow">
         <nav className="mb-8 flex items-center gap-2 text-sm text-gray-500">

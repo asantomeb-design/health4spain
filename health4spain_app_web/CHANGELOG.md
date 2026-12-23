@@ -1,3 +1,4 @@
+- 2026-12-23: feat(blog): las preguntas frecuentes de cada artículo salen también como `FAQPage` en los 5 idiomas (`faqsDelArticulo` en `src/lib/seo.tsx`, las lee del propio texto). `JsonLd` escapa `<`.
 - 2026-12-23: feat(medicion): cada solicitud guarda también la página por la que empezó la visita (`entrada=` en `landing_page`, `src/lib/entrada.ts`), en memoria y sin cookies, para medir el retorno de cada artículo (Adol, 23/12).
 - 2026-12-23: feat(profesionales): en la presentación, «Otro servicio» abre un desplegable con los 20 restantes, y lo que no está en la lista se escribe. Llega al CRM para contar la demanda (Adol, 23/12).
 - 2026-12-23: feat(profesionales): la confirmación de la presentación enseña el correo escrito y deja corregirlo (una prueba salió a una dirección con errata).
