@@ -48,19 +48,44 @@ const RUTA=[
 ['Nos escribe','Necesita a alguien delante','«¿Me ayudáis con esto?»','Por WhatsApp o por el formulario de la web.','Le preguntamos qué necesita, en qué municipio y en qué idioma.','/es/solicitar','Ver el formulario'],
 ['Se sienta contigo','Ya está en tu ciudad','«Tengo cita el jueves a las 10:30»','En tu mesa, en su casa o por videollamada.','Tú recibes la cita cerrada y sabes a qué viene. Es lo que ponemos en marcha contigo.','#agenda','Probar cómo te llega']];
 let paso=-1;
-// La carpeta camina: cada zancada avanza lo que miden sus piernas y, al llegar, junta los pies. Una unidad es una parada.
-const mas=$('mas'),[pTras,brazo,pDel]=mas.querySelectorAll('img');let sitio=0,meta=0,vel=0,fase=0,brio=0,reloj=0;
-function pinta(){const tramo=$('cam').offsetWidth/5,mez=(quieta,anda)=>quieta+(anda-quieta)*brio,c=Math.cos(fase),s2=Math.sin(fase)**2;
- mas.style.transform=`translateX(${(sitio*tramo).toFixed(1)}px)`;mas.firstElementChild.style.transform=`scaleX(${vel<0?-1:1}) translateY(${(-mez(2.4,3.6*s2)).toFixed(2)}%)`;
- pDel.style.transform=`rotate(${mez(25,31-31*c).toFixed(1)}deg)`;pTras.style.transform=`rotate(${mez(-27,31*c-31).toFixed(1)}deg)`;brazo.style.transform=`rotate(${mez(0,3*Math.sin(2*fase)).toFixed(1)}deg)`;
+// La carpeta, en un lienzo: camina con el pie apoyado en el suelo, se gira a cámara al llegar y pone el gesto de cada parada;
+// en la última se sienta ante la mesa. Medidas en las unidades del dibujo original (590 de ancho), con el cero en el suelo, bajo su cuerpo.
+const SILLA=[-357,-623,896,672],GESTO=[-246,-535,428,540];
+const mas=$('mas'),lapiz=mas.getContext('2d'),dib={};let sitio=0,meta=0,vel=0,fase=.3,giro=1,lado=1,reloj=0,ve=false;
+['cuerpo','brazo','zapato','g0','g1','g2','g3','silla','sentada'].forEach(n=>{const im=new Image();im.onload=()=>{dib[n]=im;if(!ve||calma)pinta(0)};im.src=I+'mas-'+n+'.webp'});
+const suave=x=>x*x*(3-2*x),pon2=(n,x,y,an,al)=>dib[n]&&lapiz.drawImage(dib[n],x,y,an,al);
+// Un pie: 60 % del ciclo apoyado, retrocediendo a la velocidad del suelo; el resto, por el aire hacia delante
+function pie(u,z){u-=Math.floor(u);if(u<.6){const a=u/.6;return[z*(1-2*a),0,a<.18?-.3*(1-a/.18)*z/85:a>.68?.62*((a-.68)/.32)**2*z/85:0]}
+ const a=(u-.6)/.4;return[z*(2*suave(a)-1),30*Math.sin(Math.PI*a)*z/85,(a<.5?.62*(1-2*a):-.3*(2*a-1))*z/85]}
+function pierna(hx,u,z,alza,color){const[px,sube,r]=pie(u,z),ax=hx-12+px,ay=-sube-(r>0?85*Math.sin(r)+75*Math.cos(r):28*Math.sin(-r)+75*Math.cos(r)),hy=-180-alza;
+ const dx=ax-hx,dy=ay-hy,d=Math.hypot(dx,dy),b=Math.sqrt(Math.max(0,5500-d*d/4))*1.25;
+ lapiz.lineCap='round';lapiz.strokeStyle=color;lapiz.lineWidth=29;lapiz.beginPath();lapiz.moveTo(hx,hy);lapiz.quadraticCurveTo((hx+ax)/2+dy/d*b,(hy+ay)/2-dx/d*b,ax,ay+6);lapiz.stroke();
+ lapiz.save();lapiz.translate(ax,ay);lapiz.rotate(r);pon2('zapato',-32,-16,131,91);lapiz.restore()}
+function andando(rap){const z=30+55*rap,alza=(6-6*Math.cos(4*Math.PI*(fase-.05)))*rap;
+ pierna(-28,fase+.5,z,alza,'#0B47A8');
+ lapiz.save();lapiz.translate(-114,-315-alza);lapiz.rotate(-alza/270);pon2('brazo',-276,-238,590,560);lapiz.restore();
+ pierna(4,fase,z,alza,'#0F55C4');
+ lapiz.save();lapiz.translate(0,-177-alza);lapiz.rotate(.035*rap+.012*rap*Math.sin(4*Math.PI*fase));pon2('cuerpo',-390,-376,590,560);lapiz.restore()}
+function pinta(t){const an=mas.offsetWidth;if(!an)return;const movil=an<640,k=(movil?112:150)/590,al=Math.ceil(640*k),dp=Math.min(2,devicePixelRatio||1);
+ if(mas.width!=Math.round(an*dp)||mas.height!=Math.round(al*dp)){mas.width=Math.round(an*dp);mas.height=Math.round(al*dp);mas.style.height=al+'px'}
+ const tramo=(an-44)/5,x=p=>22+tramo*(p+.5),n=Math.round(sitio),g=suave(giro),vira=Math.abs(Math.cos(Math.PI*g)),resp=calma?0:Math.sin(t/480)*.007;
+ const en=(px,f)=>{lapiz.setTransform(dp*k,0,0,dp*k,dp*px,dp*(al-6*k));f()};
+ lapiz.setTransform(1,0,0,1,0,0);lapiz.clearRect(0,0,mas.width,mas.height);
+ const sx=x(4)-(movil?30:0),sentada=n==4&&g>.5;
+ en(sx,()=>{const e=movil?.88:1;lapiz.scale(e,e);if(!sentada||g<1)pon2('silla',...SILLA);if(sentada){lapiz.globalAlpha=Math.min(1,(g-.5)*4);lapiz.scale(1,1+resp);pon2('sentada',...SILLA);lapiz.globalAlpha=1}});
+ if(!sentada)en(x(sitio)-(movil?30*Math.max(0,sitio-3):0),()=>{if(g<.5){lapiz.scale(vira*lado,1);andando(Math.min(1,Math.abs(vel)*tramo/(.6*590*k)))}
+  else{lapiz.translate(0,-14*Math.sin(Math.PI*Math.min(1,(g-.5)*2)));lapiz.scale(vira*(1-resp),1+resp);pon2('g'+n,...GESTO)}});
  $('lin').style.transform=`scaleX(${sitio/4})`}
-function camina(t){const dt=Math.min(.04,(t-reloj)/1000);reloj=t;const falta=meta-sitio,d=Math.abs(falta),tope=Math.min(.75+.5*Math.max(0,d-1),Math.sqrt(3.2*d)+.03);
- vel+=Math.max(-3.5*dt,Math.min(3.5*dt,Math.sign(falta)*tope-vel));const av=vel*dt;
- if(d<.004||(Math.abs(av)>=d&&av*falta>0)){sitio=meta;vel=0}else sitio+=av;
- fase+=Math.abs(av)*$('cam').offsetWidth/5/(mas.offsetWidth*.32)*Math.PI;brio+=((vel?Math.min(1,Math.abs(vel)*3):0)-brio)*Math.min(1,dt*9);
- pinta();if(vel||brio>.01)requestAnimationFrame(camina);else{brio=0;pinta();reloj=0}}
-function irA(i){meta=i;if(calma){sitio=i;pinta()}else if(!reloj){reloj=performance.now();requestAnimationFrame(camina)}}
-addEventListener('resize',pinta);
+function camina(t){if(!ve){reloj=0;return}const dt=Math.min(.04,(t-reloj)/1000);reloj=t;const falta=meta-sitio,d=Math.abs(falta),tramo=(mas.offsetWidth-44)/5,ancho=mas.offsetWidth<640?112:150;
+ if(d>.001){giro=Math.max(0,giro-dt/.4);if(giro<.5){const v=ancho/tramo,tope=Math.min(v*(.8+.55*Math.max(0,d-1)),Math.sqrt(2.6*v*d)+.02);vel+=Math.max(-2.4*v*dt,Math.min(2.4*v*dt,Math.sign(falta)*tope-vel));
+   const av=vel*dt;if(av*falta>0&&Math.abs(av)>=d){sitio=meta;vel=0}else sitio+=av;
+   const z=30+55*Math.min(1,Math.abs(vel)/(v*.6));fase+=Math.abs(av)*tramo/(ancho/590)*.6/(2*z)}
+  lado+=Math.max(-dt*7,Math.min(dt*7,(vel<0?-1:1)-lado))}
+ else{sitio=meta;vel=0;giro=Math.min(1,giro+dt/.55);if(giro>=1)lado=1}
+ pinta(t);requestAnimationFrame(camina)}
+function irA(i){meta=i;if(calma){sitio=i;pinta(0)}}
+new IntersectionObserver(l=>{ve=l[0].isIntersecting;if(ve&&!calma&&!reloj){reloj=performance.now();requestAnimationFrame(camina)}}).observe($('cam'));
+addEventListener('resize',()=>pinta(0));
 $('par').innerHTML=RUTA.map((r,i)=>`<li><button type="button" data-i="${i}">${r[0]}</button></li>`).join('');
 function parada(i){if(i==paso)return;paso=i;const r=RUTA[i],f=r[5][0]=='#'?'':' target="_blank" rel="noopener"';
  [...$('par').querySelectorAll('button')].forEach((b,j)=>{b.classList.toggle('ya',j<i);j==i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
