@@ -39,6 +39,7 @@ export async function POST(req: NextRequest) {
         categoria: txt(b.categoria, 40),
         otro: txt(b.otro, 300),
         zona: txt(b.zona, 160),
+        ciudad: txt(b.ciudad, 40),
         email: txt(b.email, 160),
         consent: b.consent === true,
         campana: txt(b.campana, 80) || 'directo',

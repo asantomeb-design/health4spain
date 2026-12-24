@@ -23,8 +23,15 @@ const llano=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().t
 const casilla=(k,x)=>`<label><input type="checkbox" value="${x}" data-k="${k}">${x}</label>`;
 $('zo').innerHTML=casilla('toda',TODA+' (a distancia o me desplazo)').replace(/value="[^"]*"/,`value="${TODA}"`)+MUNICIPIOS.map(([g,l],n)=>`<details${n?'':' open'}><summary>${g}</summary>${l.concat((SIN_PAGINA[g]||[]).map(x=>['',x])).sort((a,b)=>a[1].localeCompare(b[1],'es')).map(x=>casilla(...x)).join('')}</details>`).join('');
 const cajas=[...$('zo').querySelectorAll('input')],grupos=[...$('zo').querySelectorAll('details')];
+// Con varios municipios hace falta saber cuál es el suyo: ahí tiene su plaza y ahí cuenta en la lista de espera. Los demás van como cercanos.
+let elegidos=[];
+function principal(){const varios=elegidos.length>1,antes=$('zy').value;$('zyl').hidden=$('zya').hidden=!varios;$('zy').required=varios;
+ $('zy').replaceChildren($('zy').options[0],...elegidos.map(x=>new Option(x,x,false,x==antes)))}
+function zonas(){const zona=elegidos.length>1?$('zy').value:elegidos[0],c=cajas.find(x=>x.value==zona);
+ return{zona,zonas_cerca:elegidos.filter(x=>x!=zona).join(', '),ciudad:zona==TODA?'':c&&c.dataset.k||'otra'}}
 function municipios(){const v=cajas.filter(c=>c.checked).map(c=>c.value).concat($('zx').value.split(/[,;]/).map(x=>x.trim()).filter(Boolean));
- $('z').value=[...new Set(v)].join(', ');$('zt').textContent=$('z').value||'Elige uno o varios';
+ elegidos=[...new Set(v)];principal();
+ $('z').value=elegidos.join(', ');$('zt').textContent=$('z').value||'Elige uno o varios';
  grupos.forEach((d,n)=>{const c=d.querySelectorAll(':checked').length;d.firstElementChild.textContent=MUNICIPIOS[n][0]+(c?` (${c})`:'')})}
 function abrir(si){$('zp').hidden=!si;$('zb').setAttribute('aria-expanded',si)}
 $('zb').addEventListener('click',()=>abrir($('zp').hidden));
@@ -46,7 +53,7 @@ $('fo').addEventListener('submit',async e=>{e.preventDefault();const f=$('fo'),b
  b.disabled=true;b.textContent='Enviando…';
  try{
   const p=await ANTIBOT.resolver($('e').value);
-  const r=await fetch('/api/profesionales',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:$('n').value,...servicioCrm($('s'),$('o').value),zona:$('z').value,atiende:$('d').value,idiomas:$('i').value,contacto:$('t').value,email:$('e').value,consent:$('ok').checked,empresa_web:$('empresa_web').value,campana:src,...p})});
+  const r=await fetch('/api/profesionales',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:$('n').value,...servicioCrm($('s'),$('o').value),...zonas(),atiende:$('d').value,idiomas:$('i').value,contacto:$('t').value,email:$('e').value,consent:$('ok').checked,empresa_web:$('empresa_web').value,campana:src,...p})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok){if(j.codigo=='reto')ANTIBOT.renovar().catch(()=>{});throw Error(j.error||'')}
   window.MEDIR&&MEDIR('enviado');f.hidden=true;$('h').hidden=false;$('h').focus();
